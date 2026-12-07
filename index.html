@@ -1485,6 +1485,225 @@
                 text-overflow: ellipsis;
             }
         }
+        /* Verification Calendar Tab & Controls */
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 3px;
+            border-radius: 6px;
+        }
+        .nav-tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .nav-tab-btn:hover { color: #fff; }
+        .nav-tab-btn.active {
+            background: var(--gold);
+            color: #090a0d;
+        }
+
+        .calendar-view-container {
+            display: none;
+            max-width: 1520px;
+            margin: 16px auto 40px auto;
+            padding: 0 20px;
+        }
+        .calendar-view-container.active { display: block; }
+
+        .cal-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+        }
+        .cal-week-nav { display: flex; align-items: center; gap: 10px; }
+        .cal-week-label {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #fff;
+            min-width: 240px;
+            text-align: center;
+        }
+        .cal-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+        }
+        .cal-leg-item { display: inline-flex; align-items: center; gap: 5px; }
+        .cal-leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 10px;
+        }
+        @media (max-width: 1100px) { .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .cal-grid { grid-template-columns: 1fr; } }
+        .cal-day-col {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .cal-day-hdr {
+            background: #101217;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .cal-day-hdr .cal-day-num { color: #fff; font-family: var(--font-mono); }
+        .cal-day-body { padding: 8px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+
+        .cal-card {
+            border-radius: 6px;
+            padding: 7px 9px;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            font-size: 12px;
+        }
+        .cal-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.45); }
+        .cal-cat-sc_default { background: rgba(29, 78, 216, 0.28); border-left: 3px solid #3b82f6; }
+        .cal-cat-remote { background: rgba(157, 23, 77, 0.34); border-left: 3px solid #db2777; }
+        .cal-cat-hydration { background: rgba(220, 38, 38, 0.26); border-left: 3px solid #ef4444; }
+        .cal-cat-yoga { background: rgba(124, 58, 237, 0.28); border-left: 3px solid #8b5cf6; }
+        .cal-cat-comp_day { background: rgba(56, 189, 248, 0.24); border-left: 3px solid #38bdf8; }
+        .cal-cat-makeup { background: rgba(2, 132, 199, 0.28); border-left: 3px solid #0ea5e9; }
+
+        .cal-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #cbd5e1;
+            margin-bottom: 3px;
+        }
+        .cal-card-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 13px;
+            color: #fff;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cal-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #e2e8f0;
+        }
+        .cal-badge-warn { color: #fbbf24; font-size: 10px; font-weight: 700; }
+
+        .cal-popover {
+            position: fixed;
+            z-index: 2500;
+            width: 310px;
+            max-width: calc(100vw - 24px);
+            background: #141720;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+            padding: 14px;
+            display: none;
+        }
+        .cal-popover.active { display: block; }
+        .cal-popover-arrow {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #141720;
+            border-left: 1px solid #334155;
+            border-top: 1px solid #334155;
+            transform: rotate(-45deg);
+        }
+        .cal-popover-arrow.arrow-right {
+            border-left: none;
+            border-top: none;
+            border-right: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+        }
+        .cal-pop-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .cal-pop-lbl { color: var(--text-muted); }
+        .cal-pop-val { color: #fff; font-family: var(--font-mono); font-weight: 600; }
+
+        .cal-field-group { margin-bottom: 14px; transition: opacity 0.15s ease; }
+        .cal-field-group.dimmed-field { opacity: 0.35; pointer-events: none; }
+        .cal-field-group label {
+            display: block;
+            font-size: 11px;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .cal-input, .cal-select {
+            width: 100%;
+            background: #0d0f14;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: #fff;
+            padding: 8px 10px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+        }
+        .cal-check-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #0d0f14;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 9px 12px;
+            cursor: pointer;
+        }
+        .cal-check-row input { width: 16px; height: 16px; accent-color: var(--gold); }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
@@ -1503,6 +1722,10 @@
         </div>
 
         <div class="header-controls">
+            <div class="nav-tabs" id="mainNavTabs">
+                <button class="nav-tab-btn active" id="tabStandingsBtn" onclick="switchMainTab('standings')">🏆 Standings</button>
+                <button class="nav-tab-btn" id="tabCalendarBtn" onclick="switchMainTab('calendar')">📅 Verification Calendar</button>
+            </div>
             <!-- Export & Share Dropdown (Admin Only) -->
             <div class="dropdown" id="exportShareDropdown" style="display: none;">
                 <button class="btn dropdown-toggle" onclick="toggleDropdown('shareDropdown', event)">
@@ -1625,6 +1848,107 @@
         </section>
 
     </main>
+
+    <!-- Verification Calendar Tab (CQ & Wayne Control Layer) -->
+    <section class="calendar-view-container" id="calendarViewContainer">
+        <div class="cal-toolbar">
+            <div class="cal-week-nav">
+                <button class="btn" onclick="shiftCalendarWeek(-1)">◀ Prev Week</button>
+                <div class="cal-week-label" id="calWeekLabel">Nov 29 – Dec 5, 2026</div>
+                <button class="btn" onclick="shiftCalendarWeek(1)">Next Week ▶</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <select class="cal-select" id="calDriverFilter" onchange="renderVerificationCalendar()" style="width: 190px; padding: 6px 10px; font-size: 12px;">
+                    <option value="ALL">All Drivers</option>
+                </select>
+                <span id="calSyncBadge" style="font-family: var(--font-mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-muted);">
+                    ⏳ Syncing...
+                </span>
+            </div>
+        </div>
+
+        <div class="cal-toolbar" style="padding: 8px 14px;">
+            <div class="cal-legend">
+                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#3b82f6;"></span>S&amp;C Lift / Cond</span>
+                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#db2777;"></span>Remote / On-Own</span>
+                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#0ea5e9;"></span>Make-Up Session</span>
+                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#38bdf8;"></span>Competition Day</span>
+                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#8b5cf6;"></span>Yoga / Shiftwave</span>
+                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#ef4444;"></span>Hydration (USG)</span>
+            </div>
+        </div>
+
+        <div class="cal-grid" id="calGrid"></div>
+    </section>
+
+    <!-- Anchored Calendar Event Popover -->
+    <div class="cal-popover" id="calPopover" onclick="event.stopPropagation()">
+        <div class="cal-popover-arrow" id="calPopoverArrow"></div>
+        <div id="calPopoverContent"></div>
+    </div>
+
+    <!-- Centered Calendar Edit Modal (Dimmed Backdrop) -->
+    <div class="modal-overlay" id="calEditModal" onclick="closeCalEditModal(event)">
+        <div class="modal-card" style="max-width: 460px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <h2 id="calEditTitle" style="font-family: var(--font-display); font-size: 18px; color: var(--gold); text-transform: uppercase;">Edit Session</h2>
+                    <div id="calEditSub" style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);"></div>
+                </div>
+                <button class="modal-close" onclick="closeCalEditModalDirect()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cal-field-group">
+                    <label for="calEditType">Session Type</label>
+                    <select class="cal-select" id="calEditType">
+                        <option value="Lift">Lift</option>
+                        <option value="Conditioning">Conditioning</option>
+                        <option value="Remote / On-Own">Remote / On-Own</option>
+                        <option value="Heat Tolerance">Heat Tolerance</option>
+                    </select>
+                </div>
+
+                <div class="cal-field-group">
+                    <label for="calEditMode">Delivery Mode</label>
+                    <select class="cal-select" id="calEditMode" onchange="onCalModeChange()">
+                        <option value="in_person">In-Person (TPC Weight Room)</option>
+                        <option value="remote">Remote / On-Own / Travel</option>
+                    </select>
+                </div>
+
+                <div class="cal-field-group" id="calEditFormGroup">
+                    <label for="calEditFormPct">Form Completeness % (Coach Verified)</label>
+                    <input class="cal-input" type="number" id="calEditFormPct" min="0" max="100" step="1" oninput="updateCalEditPreview()">
+                </div>
+
+                <div class="cal-field-group" id="calEditHrGroup">
+                    <label>Heart Rate Tracking (Remote Only)</label>
+                    <label class="cal-check-row">
+                        <input type="checkbox" id="calEditHrVerified" onchange="updateCalEditPreview()">
+                        <span style="font-size: 13px; color: #fff;">HR Verified (+10 pts)</span>
+                    </label>
+                </div>
+
+                <div class="cal-field-group">
+                    <label>Make-Up Status</label>
+                    <label class="cal-check-row">
+                        <input type="checkbox" id="calEditMakeup" onchange="updateCalEditPreview()">
+                        <span style="font-size: 13px; color: #fff;">Make-Up Session</span>
+                    </label>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(252,198,0,0.08); border: 1px solid rgba(252,198,0,0.25); border-radius: 6px; margin-bottom: 16px;">
+                    <span style="font-size: 12px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">Calculated Session Points</span>
+                    <span id="calEditPtsPreview" style="font-size: 18px; font-weight: 700; color: var(--gold); font-family: var(--font-mono);">27 pts</span>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button class="btn" onclick="closeCalEditModalDirect()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveCalEditModal()">Save &amp; Update Standings</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Docked Bottom Series Bar -->
     <nav class="bottom-series-bar" id="bottomSeriesBar" style="display: none;">
@@ -1888,6 +2212,1305 @@
     </div>
 
     <script>
+        const CALENDAR_EVENTS = [
+            {
+                        "id": "sc-2026-11-30-0730-julian-dacosta-21",
+                        "date": "2026-11-30",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "Teamworks Actuals verified (0 blanks)"
+            },
+            {
+                        "id": "group-usg-2026-11-30",
+                        "date": "2026-11-30",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "title": "USG Hydration Testing",
+                        "category": "hydration",
+                        "isGroupBlock": true,
+                        "editableCompleteness": false,
+                        "attendees": [
+                                    {
+                                                "athlete": "Blaine Perkins",
+                                                "usg": "1.0172",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Gio Ruggiero",
+                                                "usg": "1.0180",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jaxon Bell",
+                                                "usg": "1.0183",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Julian DaCosta",
+                                                "usg": "1.0203",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Westin Workman",
+                                                "usg": "1.0112",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    }
+                        ]
+            },
+            {
+                        "id": "sc-2026-11-30-0800-sammy-smith-22",
+                        "date": "2026-11-30",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Ran 6 miles",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Ran 6 miles"
+            },
+            {
+                        "id": "sc-2026-11-30-0830-blaine-perkins-27",
+                        "date": "2026-11-30",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Blaine Perkins",
+                        "title": "Blaine Perkins",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room LIFT",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-11-30-0830-gio-ruggiero-23",
+                        "date": "2026-11-30",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-0830-jaxon-bell-24",
+                        "date": "2026-11-30",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-0830-westin-workman-26",
+                        "date": "2026-11-30",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-0900-ben-barnicoat-28",
+                        "date": "2026-11-30",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-0900-john-hunter-nemechek-29",
+                        "date": "2026-11-30",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "John Hunter Nemechek",
+                        "title": "John Hunter Nemechek",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-1100-gavan-boschele-30",
+                        "date": "2026-11-30",
+                        "startTime": "11:00 AM",
+                        "sortTime": "11:00",
+                        "athlete": "Gavan Boschele",
+                        "title": "Gavan Boschele",
+                        "rawType": "Training: On Own/Travel",
+                        "sessionType": "Remote / On-Own",
+                        "location": "",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": ""
+            },
+            {
+                        "id": "sc-2026-11-30-1400-blaine-perkins-35",
+                        "date": "2026-11-30",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Blaine Perkins",
+                        "title": "Blaine Perkins",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-11-30-1400-brent-crews-32",
+                        "date": "2026-11-30",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Brent Crews",
+                        "title": "Brent Crews",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-1400-gio-ruggiero-33",
+                        "date": "2026-11-30",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-1400-jaxon-bell-34",
+                        "date": "2026-11-30",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-11-30-1400-julian-dacosta-36",
+                        "date": "2026-11-30",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "Teamworks Actuals verified (0 blanks)"
+            },
+            {
+                        "id": "sc-2026-11-30-1400-westin-workman-31",
+                        "date": "2026-11-30",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-1500-sammy-smith-37",
+                        "date": "2026-11-30",
+                        "startTime": "3:00 PM",
+                        "sortTime": "15:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room LIFT",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-11-30-1515-jackson-tovo-38",
+                        "date": "2026-11-30",
+                        "startTime": "3:15 PM",
+                        "sortTime": "15:15",
+                        "athlete": "Jackson Tovo",
+                        "title": "Jackson Tovo",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-11-30-1700-ben-barnicoat-39",
+                        "date": "2026-11-30",
+                        "startTime": "5:00 PM",
+                        "sortTime": "17:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Home",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Home"
+            },
+            {
+                        "id": "sc-2026-12-01-0730-ethan-tovo-40",
+                        "date": "2026-12-01",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Ethan Tovo",
+                        "title": "Ethan Tovo",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 87.9,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "29/33 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-0730-jackson-tovo-42",
+                        "date": "2026-12-01",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Jackson Tovo",
+                        "title": "Jackson Tovo",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 87.9,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "29/33 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-0730-julian-dacosta-41",
+                        "date": "2026-12-01",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "Teamworks Actuals verified (0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-01-0830-ben-barnicoat-44",
+                        "date": "2026-12-01",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-0830-blaine-perkins-43",
+                        "date": "2026-12-01",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Blaine Perkins",
+                        "title": "Blaine Perkins",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room LIFT",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-01-0830-gio-ruggiero-46",
+                        "date": "2026-12-01",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-0830-jaxon-bell-47",
+                        "date": "2026-12-01",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-0830-westin-workman-45",
+                        "date": "2026-12-01",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-0900-john-hunter-nemechek-49",
+                        "date": "2026-12-01",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "John Hunter Nemechek",
+                        "title": "John Hunter Nemechek",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-1000-sammy-smith-50",
+                        "date": "2026-12-01",
+                        "startTime": "10:00 AM",
+                        "sortTime": "10:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "TPC: Weight Room IRON MAN PREP",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "TPC: Weight Room IRON MAN PREP"
+            },
+            {
+                        "id": "sc-2026-12-01-1400-blaine-perkins-53",
+                        "date": "2026-12-01",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Blaine Perkins",
+                        "title": "Blaine Perkins",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-01-1400-gio-ruggiero-56",
+                        "date": "2026-12-01",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 86.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "37/43 sets logged (11 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-1400-jaxon-bell-51",
+                        "date": "2026-12-01",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 86.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "37/43 sets logged (11 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-01-1400-julian-dacosta-54",
+                        "date": "2026-12-01",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "Teamworks Actuals verified (0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-01-1400-westin-workman-55",
+                        "date": "2026-12-01",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 86.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "37/43 sets logged (11 exercises)"
+            },
+            {
+                        "id": "group-usg-2026-12-02",
+                        "date": "2026-12-02",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "title": "USG Hydration Testing",
+                        "category": "hydration",
+                        "isGroupBlock": true,
+                        "editableCompleteness": false,
+                        "attendees": [
+                                    {
+                                                "athlete": "Blaine Perkins",
+                                                "usg": "1.0176",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Gio Ruggiero",
+                                                "usg": "1.0136",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jaxon Bell",
+                                                "usg": "1.0100",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Julian DaCosta",
+                                                "usg": "1.0324",
+                                                "status": "Severely Dehydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Westin Workman",
+                                                "usg": "1.0099",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    }
+                        ]
+            },
+            {
+                        "id": "sc-2026-12-02-0800-sammy-smith-59",
+                        "date": "2026-12-02",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Ran 6 miles",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Ran 6 miles"
+            },
+            {
+                        "id": "group-shiftwave-2026-12-02",
+                        "date": "2026-12-02",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "title": "Shiftwave Recovery",
+                        "category": "yoga",
+                        "isGroupBlock": true,
+                        "editableCompleteness": false,
+                        "attendees": [
+                                    {
+                                                "athlete": "Ben Barnicoat",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Blaine Perkins",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Brent Crews",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Cannon McIntosh",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Christopher Bell",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Corey Heim",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Dean Thompson",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Erik Jones",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Ford Koch",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Gio Ruggiero",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Harrison Burton",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Isabella Robusto",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jack Hawksworth",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jade Avedisian",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jake Bollman",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jaxon Bell",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "John Hunter Nemechek",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Julian DaCosta",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Kaz Grala",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Ryan Truex",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Sammy Smith",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Tanner Gray",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Taylor Gray",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Thomas Annunziata",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Tyler Reddick",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Westin Workman",
+                                                "formPct": null
+                                    }
+                        ]
+            },
+            {
+                        "id": "group-yoga-2026-12-02",
+                        "date": "2026-12-02",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "title": "Yoga & Recovery",
+                        "category": "yoga",
+                        "isGroupBlock": true,
+                        "editableCompleteness": false,
+                        "attendees": [
+                                    {
+                                                "athlete": "Blaine Perkins",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Gio Ruggiero",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jaxon Bell",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Julian DaCosta",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Sammy Smith",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Stephanie Fernandes",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Westin Workman",
+                                                "formPct": null
+                                    }
+                        ]
+            },
+            {
+                        "id": "sc-2026-12-03-0800-sammy-smith-60",
+                        "date": "2026-12-03",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Ran 6 miles",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Ran 6 miles"
+            },
+            {
+                        "id": "sc-2026-12-03-0830-gio-ruggiero-62",
+                        "date": "2026-12-03",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "36/36 sets logged (8 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-03-0830-jaxon-bell-61",
+                        "date": "2026-12-03",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "36/36 sets logged (8 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-03-0830-julian-dacosta-63",
+                        "date": "2026-12-03",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "Teamworks Actuals verified (0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-03-0830-westin-workman-64",
+                        "date": "2026-12-03",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "36/36 sets logged (8 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-03-0900-ben-barnicoat-65",
+                        "date": "2026-12-03",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "36/36 sets logged (8 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-03-1400-ben-barnicoat-72",
+                        "date": "2026-12-03",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-03-1400-brent-crews-69",
+                        "date": "2026-12-03",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Brent Crews",
+                        "title": "Brent Crews",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-03-1400-gio-ruggiero-66",
+                        "date": "2026-12-03",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-03-1400-jaxon-bell-70",
+                        "date": "2026-12-03",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-03-1400-julian-dacosta-67",
+                        "date": "2026-12-03",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "Teamworks Actuals verified (0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-03-1400-westin-workman-68",
+                        "date": "2026-12-03",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-04-0800-sammy-smith-73",
+                        "date": "2026-12-04",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Ran 6 miles",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Ran 6 miles"
+            },
+            {
+                        "id": "sc-2026-12-04-0900-ben-barnicoat-74",
+                        "date": "2026-12-04",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": true,
+                        "category": "makeup",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "27/27 sets logged (8 exercises)"
+            },
+            {
+                        "id": "group-comp-2026-12-04",
+                        "date": "2026-12-04",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "title": "Competition Day",
+                        "category": "comp_day",
+                        "isGroupBlock": true,
+                        "editableCompleteness": true,
+                        "attendees": [
+                                    {
+                                                "athlete": "Blaine Perkins",
+                                                "formPct": null,
+                                                "amsMatched": false
+                                    },
+                                    {
+                                                "athlete": "Gio Ruggiero",
+                                                "formPct": 53.8,
+                                                "amsMatched": true
+                                    },
+                                    {
+                                                "athlete": "Jaxon Bell",
+                                                "formPct": 100.0,
+                                                "amsMatched": true
+                                    },
+                                    {
+                                                "athlete": "Julian DaCosta",
+                                                "formPct": null,
+                                                "amsMatched": false
+                                    },
+                                    {
+                                                "athlete": "Westin Workman",
+                                                "formPct": 92.3,
+                                                "amsMatched": true
+                                    }
+                        ]
+            },
+            {
+                        "id": "sc-2026-12-04-1300-blaine-perkins-77",
+                        "date": "2026-12-04",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Blaine Perkins",
+                        "title": "Blaine Perkins",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room LIFT",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": true,
+                        "category": "makeup",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-04-1330-ben-barnicoat-78",
+                        "date": "2026-12-04",
+                        "startTime": "1:30 PM",
+                        "sortTime": "13:30",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": true,
+                        "category": "makeup",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-05-0800-sammy-smith-79",
+                        "date": "2026-12-05",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Ran 6 miles",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Ran 6 miles"
+            }
+];
                 const DRIVERS_DATA = [
             {
                         "pos": 1,
@@ -2312,6 +3935,92 @@
             {
                         "pos": 6,
                         "car": "",
+                        "name": "Sammy Smith",
+                        "series": "NASCAR Xfinity",
+                        "token": "ss_0747",
+                        "score": 115.0,
+                        "maxScore": 295.0,
+                        "gap": -168.7,
+                        "scPts": 102.0,
+                        "recoveryPts": 13.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 102.0,
+                        "sessionsAttended": 6,
+                        "totalSessions": 6,
+                        "completenessPct": 0.0,
+                        "completenessPts": 0.0,
+                        "pips": [
+                                    "partial",
+                                    "partial",
+                                    "partial",
+                                    "partial",
+                                    "partial",
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 11/30",
+                                                "title": "Remote Conditioning 1 (Calendar)",
+                                                "fidelityPct": 0.0,
+                                                "basePts": 17.0,
+                                                "cardPts": 0.0,
+                                                "totalPts": 17.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 11/30",
+                                                "title": "Remote Lift 1 (Calendar)",
+                                                "fidelityPct": 0.0,
+                                                "basePts": 17.0,
+                                                "cardPts": 0.0,
+                                                "totalPts": 17.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/01",
+                                                "title": "Remote Conditioning 2 (Calendar)",
+                                                "fidelityPct": 0.0,
+                                                "basePts": 17.0,
+                                                "cardPts": 0.0,
+                                                "totalPts": 17.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/01",
+                                                "title": "Remote Lift 2 (Calendar)",
+                                                "fidelityPct": 0.0,
+                                                "basePts": 17.0,
+                                                "cardPts": 0.0,
+                                                "totalPts": 17.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Thu 12/03",
+                                                "title": "Remote Conditioning 3 (Calendar)",
+                                                "fidelityPct": 0.0,
+                                                "basePts": 17.0,
+                                                "cardPts": 0.0,
+                                                "totalPts": 17.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Thu 12/03",
+                                                "title": "Remote Lift 3 (Calendar)",
+                                                "fidelityPct": 0.0,
+                                                "basePts": 17.0,
+                                                "cardPts": 0.0,
+                                                "totalPts": 17.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": true,
+                        "polarVerified": false,
+                        "coachNote": "Unable to confirm form completeness. Data unavailable in Teamworks S&C report."
+            },
+            {
+                        "pos": 7,
+                        "car": "",
                         "name": "Ben Barnicoat",
                         "series": "GT3",
                         "token": "bb_337e",
@@ -2376,7 +4085,7 @@
                         "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
             },
             {
-                        "pos": 7,
+                        "pos": 8,
                         "car": "",
                         "name": "Kyle Steckly",
                         "series": "Late Model",
@@ -2442,7 +4151,7 @@
                         "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
             },
             {
-                        "pos": 8,
+                        "pos": 9,
                         "car": "",
                         "name": "Jake Bollman",
                         "series": "ARCA",
@@ -2488,7 +4197,7 @@
                         "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
             },
             {
-                        "pos": 9,
+                        "pos": 10,
                         "car": "",
                         "name": "John Hunter Nemechek",
                         "series": "NASCAR Cup",
@@ -2534,7 +4243,7 @@
                         "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
             },
             {
-                        "pos": 10,
+                        "pos": 11,
                         "car": "",
                         "name": "Jackson Tovo",
                         "series": "Late Model",
@@ -2580,7 +4289,7 @@
                         "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
             },
             {
-                        "pos": 11,
+                        "pos": 12,
                         "car": "",
                         "name": "Kaden Honeycutt",
                         "series": "NASCAR Truck",
@@ -2636,7 +4345,7 @@
                         "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
             },
             {
-                        "pos": 12,
+                        "pos": 13,
                         "car": "",
                         "name": "Gavan Boschele",
                         "series": "ARCA",
@@ -2680,92 +4389,6 @@
                         "isRemote": false,
                         "polarVerified": true,
                         "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
-            },
-            {
-                        "pos": 13,
-                        "car": "",
-                        "name": "Sammy Smith",
-                        "series": "NASCAR Xfinity",
-                        "token": "ss_0747",
-                        "score": 43.0,
-                        "maxScore": 295.0,
-                        "gap": -240.7,
-                        "scPts": 30.0,
-                        "recoveryPts": 13.0,
-                        "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 30.0,
-                        "sessionsAttended": 6,
-                        "totalSessions": 6,
-                        "completenessPct": 0.0,
-                        "completenessPts": 0.0,
-                        "pips": [
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial"
-                        ],
-                        "sessions": [
-                                    {
-                                                "date": "Mon 11/30",
-                                                "title": "Remote Conditioning 1 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 5.0,
-                                                "cardPts": 0.0,
-                                                "totalPts": 5.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Mon 11/30",
-                                                "title": "Remote Lift 1 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 5.0,
-                                                "cardPts": 0.0,
-                                                "totalPts": 5.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Tue 12/01",
-                                                "title": "Remote Conditioning 2 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 5.0,
-                                                "cardPts": 0.0,
-                                                "totalPts": 5.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Tue 12/01",
-                                                "title": "Remote Lift 2 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 5.0,
-                                                "cardPts": 0.0,
-                                                "totalPts": 5.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Thu 12/03",
-                                                "title": "Remote Conditioning 3 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 5.0,
-                                                "cardPts": 0.0,
-                                                "totalPts": 5.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Thu 12/03",
-                                                "title": "Remote Lift 3 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 5.0,
-                                                "cardPts": 0.0,
-                                                "totalPts": 5.0,
-                                                "attended": true
-                                    }
-                        ],
-                        "isRemote": true,
-                        "polarVerified": false,
-                        "coachNote": "Unable to confirm form completeness. Data unavailable in Teamworks S&C report."
             },
             {
                         "pos": 14,
@@ -3935,7 +5558,456 @@
             document.getElementById('rulesModal').classList.remove('active');
         }
 
+        // ============================================================
+        // VERIFICATION CALENDAR & REAL-TIME OVERRIDE ENGINE
+        // ============================================================
+        const CAL_OVERRIDES_KEY = 'tpc_sc_calendar_overrides_v1';
+        let calOverrides = {};
+        let calWeekStart = new Date(2026, 10, 29); // Sun Nov 29, 2026 (Week 1: Nov 29 - Dec 5)
+        let calActiveEventId = null;
+        let calSyncBackend = 'local-only';
+
+        function switchMainTab(tab) {
+            const standingsEl = document.getElementById('mainDashboardView');
+            const calEl = document.getElementById('calendarViewContainer');
+            const infoStrip = document.querySelector('.info-strip');
+            const mobileEl = document.getElementById('mobileViewContainer');
+            const btnS = document.getElementById('tabStandingsBtn');
+            const btnC = document.getElementById('tabCalendarBtn');
+            if (mobileEl) mobileEl.classList.remove('active');
+            closeCalPopover();
+
+            if (tab === 'calendar') {
+                if (standingsEl) standingsEl.style.display = 'none';
+                if (infoStrip) infoStrip.style.display = 'none';
+                if (calEl) calEl.classList.add('active');
+                if (btnS) btnS.classList.remove('active');
+                if (btnC) btnC.classList.add('active');
+                populateCalDriverFilter();
+                renderVerificationCalendar();
+            } else {
+                if (calEl) calEl.classList.remove('active');
+                if (standingsEl) standingsEl.style.display = 'block';
+                if (infoStrip) infoStrip.style.display = 'flex';
+                if (btnC) btnC.classList.remove('active');
+                if (btnS) btnS.classList.add('active');
+            }
+        }
+
+        function formatIsoDate(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function shiftCalendarWeek(deltaWeeks) {
+            calWeekStart = new Date(calWeekStart.getFullYear(), calWeekStart.getMonth(), calWeekStart.getDate() + (deltaWeeks * 7));
+            closeCalPopover();
+            renderVerificationCalendar();
+        }
+
+        function populateCalDriverFilter() {
+            const sel = document.getElementById('calDriverFilter');
+            if (!sel || sel.options.length > 1) return;
+            const names = Array.from(new Set(CALENDAR_EVENTS.filter(e => !e.isGroupBlock && e.athlete).map(e => e.athlete))).sort();
+            names.forEach(n => {
+                const opt = document.createElement('option');
+                opt.value = n;
+                opt.textContent = n;
+                sel.appendChild(opt);
+            });
+        }
+
+        function getMergedCalEvent(ev) {
+            const ov = calOverrides[ev.id] || {};
+            const merged = Object.assign({}, ev, ov);
+            if (!merged.isGroupBlock) {
+                if (merged.mode === 'remote') {
+                    merged.formPct = null;
+                    merged.category = 'remote';
+                } else {
+                    merged.hrVerified = false;
+                    merged.category = merged.isMakeup ? 'makeup' : 'sc_default';
+                }
+            }
+            return merged;
+        }
+
+        function computeCalSessionPoints(ev) {
+            if (ev.isGroupBlock) return null;
+            if (ev.mode === 'remote') {
+                return 17 + (ev.hrVerified ? 10 : 0);
+            }
+            const pct = Math.max(0, Math.min(100, Number(ev.formPct || 0)));
+            return Math.round((10 + (pct / 100) * 17) * 100) / 100;
+        }
+
+        function renderVerificationCalendar() {
+            const grid = document.getElementById('calGrid');
+            const label = document.getElementById('calWeekLabel');
+            if (!grid || !label) return;
+
+            const days = [];
+            for (let i = 0; i < 7; i++) {
+                days.push(new Date(calWeekStart.getFullYear(), calWeekStart.getMonth(), calWeekStart.getDate() + i));
+            }
+            const fmtShort = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            label.textContent = `${fmtShort(days[0])} – ${fmtShort(days[6])}, ${days[6].getFullYear()}`;
+
+            const filterDriver = (document.getElementById('calDriverFilter') || {}).value || 'ALL';
+            const dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+            let html = '';
+            days.forEach((d, idx) => {
+                const iso = formatIsoDate(d);
+                const dayEvents = CALENDAR_EVENTS
+                    .map(getMergedCalEvent)
+                    .filter(e => e.date === iso)
+                    .filter(e => filterDriver === 'ALL' || e.isGroupBlock || e.athlete === filterDriver)
+                    .sort((a, b) => (a.sortTime || '').localeCompare(b.sortTime || ''));
+
+                html += `
+                    <div class="cal-day-col">
+                        <div class="cal-day-hdr">
+                            <span>${dayNames[idx]}</span>
+                            <span class="cal-day-num">${d.getMonth() + 1}/${d.getDate()}</span>
+                        </div>
+                        <div class="cal-day-body">
+                            ${dayEvents.length ? dayEvents.map(ev => renderCalCardHtml(ev)).join('') : '<div style="color:var(--text-muted);font-size:11px;text-align:center;padding:18px 4px;">No events</div>'}
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function renderCalCardHtml(ev) {
+            if (ev.isGroupBlock) {
+                const count = (ev.attendees || []).length;
+                return `
+                    <div class="cal-card cal-cat-${ev.category}" onclick="openCalPopover('${ev.id}', this, event)">
+                        <div class="cal-card-top">
+                            <span>${ev.startTime || ''}</span>
+                            <span>GROUP</span>
+                        </div>
+                        <div class="cal-card-name">${ev.title}</div>
+                        <div class="cal-card-meta">
+                            <span>${count} Present</span>
+                            <span style="color:#94a3b8;">View ▾</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const pts = Math.round(computeCalSessionPoints(ev));
+            const isRemote = ev.mode === 'remote';
+            const leftMetric = isRemote
+                ? `<span style="color:${ev.hrVerified ? 'var(--green)' : 'var(--red)'};">${ev.hrVerified ? '✔ HR' : '✘ HR'}</span>`
+                : (ev.needsVerification && !calOverrides[ev.id]
+                    ? `<span class="cal-badge-warn">⚠ Verify %</span>`
+                    : `<span>${Math.round(ev.formPct || 0)}% Form</span>`);
+
+            return `
+                <div class="cal-card cal-cat-${ev.category}" onclick="openCalPopover('${ev.id}', this, event)">
+                    <div class="cal-card-top">
+                        <span>${ev.startTime || ''}</span>
+                        <span>${ev.isMakeup ? 'MAKE-UP' : ev.sessionType}</span>
+                    </div>
+                    <div class="cal-card-name">${ev.athlete}</div>
+                    <div class="cal-card-meta">
+                        ${leftMetric}
+                        <span style="color:var(--gold);font-weight:700;">${pts} pts</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openCalPopover(evId, cardEl, evt) {
+            if (evt) evt.stopPropagation();
+            const raw = CALENDAR_EVENTS.find(e => e.id === evId);
+            if (!raw) return;
+            const ev = getMergedCalEvent(raw);
+            calActiveEventId = evId;
+
+            const pop = document.getElementById('calPopover');
+            const arrow = document.getElementById('calPopoverArrow');
+            const body = document.getElementById('calPopoverContent');
+
+            if (ev.isGroupBlock) {
+                const groupOv = calOverrides[ev.id] || {};
+                const attOv = groupOv.attendeeForms || {};
+                const rowsHtml = (ev.attendees || []).map(a => {
+                    const val = attOv[a.athlete] !== undefined ? attOv[a.athlete] : (a.formPct !== null && a.formPct !== undefined ? Math.round(a.formPct) : '');
+                    const rightHtml = ev.editableCompleteness
+                        ? `<div style="display:flex;align-items:center;gap:4px;">
+                               <input type="number" min="0" max="100" value="${val}" data-athlete="${a.athlete}" class="cal-input cal-group-pct-input" style="width:62px;padding:3px 6px;font-size:11px;text-align:right;">
+                               <span style="font-size:11px;color:var(--text-muted);">%</span>
+                           </div>`
+                        : `<span style="color:var(--green);font-size:11px;">✔ Present</span>`;
+                    return `
+                        <div class="cal-pop-row" style="align-items:center;">
+                            <span style="color:#fff;">${a.athlete}</span>
+                            ${rightHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                body.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-family:var(--font-display);color:var(--gold);font-size:15px;">${ev.title}</strong>
+                        <button class="modal-close" style="font-size:18px;" onclick="closeCalPopover()">&times;</button>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:8px;">${ev.date} • ${ev.startTime || ''}</div>
+                    <div style="max-height:230px;overflow-y:auto;margin-bottom:8px;">${rowsHtml || '<div style="font-size:12px;color:var(--text-muted);">No attendees logged</div>'}</div>
+                    ${ev.editableCompleteness ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveGroupCompCompleteness('${ev.id}')">Save Form %</button>` : ''}
+                `;
+            } else {
+                const pts = Math.round(computeCalSessionPoints(ev));
+                const modeLabel = ev.mode === 'remote' ? 'Remote / On-Own' : 'In-Person';
+                const compLabel = ev.mode === 'remote' ? 'N/A (Remote)' : `${Math.round(ev.formPct || 0)}%`;
+                const hrLabel = ev.mode === 'remote' ? (ev.hrVerified ? '✔ Verified (+10)' : '✘ Missing (0)') : 'N/A (In-Person)';
+
+                body.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <strong style="font-family:var(--font-display);color:#fff;font-size:16px;">${ev.athlete}</strong>
+                        <button class="modal-close" style="font-size:18px;" onclick="closeCalPopover()">&times;</button>
+                    </div>
+                    <div class="cal-pop-row"><span class="cal-pop-lbl">Date &amp; Time</span><span class="cal-pop-val">${ev.date} • ${ev.startTime}</span></div>
+                    <div class="cal-pop-row"><span class="cal-pop-lbl">Session Type</span><span class="cal-pop-val">${ev.sessionType}</span></div>
+                    <div class="cal-pop-row"><span class="cal-pop-lbl">Mode</span><span class="cal-pop-val">${modeLabel}</span></div>
+                    <div class="cal-pop-row"><span class="cal-pop-lbl">Form Completeness</span><span class="cal-pop-val">${compLabel}</span></div>
+                    <div class="cal-pop-row"><span class="cal-pop-lbl">HR Verified</span><span class="cal-pop-val">${hrLabel}</span></div>
+                    <div class="cal-pop-row"><span class="cal-pop-lbl">Make-Up</span><span class="cal-pop-val">${ev.isMakeup ? 'Yes' : 'No'}</span></div>
+                    <div class="cal-pop-row" style="border-bottom:none;"><span class="cal-pop-lbl">Points</span><span class="cal-pop-val" style="color:var(--gold);">${pts} pts</span></div>
+                    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px;" onclick="openCalEditModal('${ev.id}')">✏️ Edit Session</button>
+                `;
+            }
+
+            pop.classList.add('active');
+            const rect = cardEl.getBoundingClientRect();
+            const popW = pop.offsetWidth || 310;
+            const popH = pop.offsetHeight || 260;
+            const placeRight = rect.right + 14 + popW < window.innerWidth;
+            const left = placeRight ? rect.right + 12 : Math.max(12, rect.left - popW - 12);
+            const top = Math.max(12, Math.min(window.innerHeight - popH - 12, rect.top - 12));
+
+            pop.style.left = `${left}px`;
+            pop.style.top = `${top}px`;
+            arrow.className = 'cal-popover-arrow' + (placeRight ? '' : ' arrow-right');
+            arrow.style.top = `${Math.max(16, Math.min(popH - 28, rect.top - top + 16))}px`;
+            arrow.style.left = placeRight ? '-7px' : `${popW - 6}px`;
+        }
+
+        function closeCalPopover() {
+            const pop = document.getElementById('calPopover');
+            if (pop) pop.classList.remove('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#calPopover') && !e.target.closest('.cal-card')) {
+                closeCalPopover();
+            }
+        });
+
+        function openCalEditModal(evId) {
+            closeCalPopover();
+            const raw = CALENDAR_EVENTS.find(e => e.id === evId);
+            if (!raw) return;
+            const ev = getMergedCalEvent(raw);
+            calActiveEventId = evId;
+
+            document.getElementById('calEditTitle').textContent = `Edit: ${ev.athlete}`;
+            document.getElementById('calEditSub').textContent = `${ev.date} • ${ev.startTime} • ${ev.location || 'TPC'}`;
+            document.getElementById('calEditType').value = ev.sessionType || 'Lift';
+            document.getElementById('calEditMode').value = ev.mode || 'in_person';
+            document.getElementById('calEditFormPct').value = ev.formPct !== null && ev.formPct !== undefined ? Math.round(ev.formPct) : 100;
+            document.getElementById('calEditHrVerified').checked = Boolean(ev.hrVerified);
+            document.getElementById('calEditMakeup').checked = Boolean(ev.isMakeup);
+
+            onCalModeChange();
+            document.getElementById('calEditModal').classList.add('active');
+        }
+
+        function onCalModeChange() {
+            const mode = document.getElementById('calEditMode').value;
+            const formGrp = document.getElementById('calEditFormGroup');
+            const hrGrp = document.getElementById('calEditHrGroup');
+            const formInp = document.getElementById('calEditFormPct');
+            const hrChk = document.getElementById('calEditHrVerified');
+
+            if (mode === 'remote') {
+                formGrp.classList.add('dimmed-field');
+                formInp.disabled = true;
+                hrGrp.classList.remove('dimmed-field');
+                hrChk.disabled = false;
+            } else {
+                formGrp.classList.remove('dimmed-field');
+                formInp.disabled = false;
+                hrGrp.classList.add('dimmed-field');
+                hrChk.disabled = true;
+            }
+            updateCalEditPreview();
+        }
+
+        function updateCalEditPreview() {
+            const mode = document.getElementById('calEditMode').value;
+            const formPct = Math.max(0, Math.min(100, Number(document.getElementById('calEditFormPct').value || 0)));
+            const hrVerified = document.getElementById('calEditHrVerified').checked;
+            const pts = mode === 'remote' ? (17 + (hrVerified ? 10 : 0)) : Math.round(10 + (formPct / 100) * 17);
+            document.getElementById('calEditPtsPreview').textContent = `${pts} pts`;
+        }
+
+        function closeCalEditModal(e) {
+            if (e.target === document.getElementById('calEditModal')) closeCalEditModalDirect();
+        }
+
+        function closeCalEditModalDirect() {
+            document.getElementById('calEditModal').classList.remove('active');
+        }
+
+        async function saveCalEditModal() {
+            if (!calActiveEventId) return;
+            const mode = document.getElementById('calEditMode').value;
+            const formPct = Math.max(0, Math.min(100, Number(document.getElementById('calEditFormPct').value || 0)));
+            calOverrides[calActiveEventId] = {
+                sessionType: document.getElementById('calEditType').value,
+                mode: mode,
+                formPct: mode === 'remote' ? null : formPct,
+                hrVerified: mode === 'remote' ? document.getElementById('calEditHrVerified').checked : false,
+                isMakeup: document.getElementById('calEditMakeup').checked,
+                needsVerification: false,
+                updatedAt: new Date().toISOString(),
+            };
+            closeCalEditModalDirect();
+            await persistCalOverrides();
+            recalculateStandingsFromCalendar();
+            renderVerificationCalendar();
+        }
+
+        async function saveGroupCompCompleteness(evId) {
+            const inputs = document.querySelectorAll('#calPopoverContent .cal-group-pct-input');
+            const attendeeForms = {};
+            inputs.forEach(inp => {
+                const ath = inp.getAttribute('data-athlete');
+                if (ath && inp.value !== '') {
+                    attendeeForms[ath] = Math.max(0, Math.min(100, Number(inp.value)));
+                }
+            });
+            calOverrides[evId] = { attendeeForms, updatedAt: new Date().toISOString() };
+            closeCalPopover();
+            await persistCalOverrides();
+            renderVerificationCalendar();
+        }
+
+        async function persistCalOverrides() {
+            try { localStorage.setItem(CAL_OVERRIDES_KEY, JSON.stringify(calOverrides)); } catch (_) {}
+            try {
+                const res = await fetch('/api/overrides', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ overrides: calOverrides }),
+                });
+                const data = await res.json();
+                calSyncBackend = data.backend || 'local-only';
+                updateSyncBadge();
+            } catch (_) {
+                calSyncBackend = 'local-only';
+                updateSyncBadge();
+            }
+        }
+
+        function updateSyncBadge() {
+            const el = document.getElementById('calSyncBadge');
+            if (!el) return;
+            if (calSyncBackend === 'vercel-kv') {
+                el.textContent = '🟢 Real-Time Cloud Sync';
+                el.style.color = 'var(--green)';
+                el.style.borderColor = 'rgba(16,185,129,0.4)';
+            } else {
+                el.textContent = '🟡 Local Browser Storage';
+                el.style.color = 'var(--gold)';
+                el.style.borderColor = 'rgba(252,198,0,0.4)';
+            }
+        }
+
+        function recalculateStandingsFromCalendar() {
+            if (!Object.keys(calOverrides).length) return;
+            const byAthlete = {};
+            CALENDAR_EVENTS.map(getMergedCalEvent).forEach(ev => {
+                if (ev.isGroupBlock || !ev.athlete) return;
+                if (!byAthlete[ev.athlete]) byAthlete[ev.athlete] = [];
+                byAthlete[ev.athlete].push(ev);
+            });
+
+            DRIVERS_DATA.forEach(d => {
+                const evs = byAthlete[d.name];
+                if (!evs || !evs.length) return;
+                const hasOverride = evs.some(e => Boolean(calOverrides[e.id]));
+                if (!hasOverride) return;
+
+                const scored = evs.map(e => {
+                    const isRem = e.mode === 'remote';
+                    const basePts = isRem ? 17.0 : 10.0;
+                    const pct = isRem ? 0.0 : Math.max(0, Math.min(100, Number(e.formPct || 0)));
+                    const cardPts = isRem ? (e.hrVerified ? 10.0 : 0.0) : Math.round((pct / 100) * 17.0 * 100) / 100;
+                    const totalPts = Math.round((basePts + cardPts) * 100) / 100;
+                    return {
+                        date: e.date.slice(5).replace('-', '/'),
+                        title: e.isMakeup ? `${e.sessionType} (Make-Up)` : e.sessionType,
+                        fidelityPct: isRem ? (e.hrVerified ? 100.0 : 0.0) : pct,
+                        basePts,
+                        cardPts,
+                        totalPts,
+                        attended: true,
+                        isRemote: isRem,
+                    };
+                }).sort((a, b) => b.totalPts - a.totalPts).slice(0, 6);
+
+                d.scPts = Math.round(Math.min(162.0, scored.reduce((acc, s) => acc + s.totalPts, 0)) * 100) / 100;
+                d.sessionsAttended = scored.length;
+                const inPerson = scored.filter(s => !s.isRemote);
+                d.completenessPct = inPerson.length
+                    ? Math.round((inPerson.reduce((acc, s) => acc + s.fidelityPct, 0) / inPerson.length) * 10) / 10
+                    : 0.0;
+                d.sessions = scored;
+                d.pips = scored.map(s => s.fidelityPct >= 85 ? 'full' : 'partial');
+                d.score = Math.round((d.scPts + d.recoveryPts + d.compPts + d.hydrationPts) * 100) / 100;
+            });
+
+            DRIVERS_DATA.sort((a, b) => b.score - a.score);
+            const leader = DRIVERS_DATA.length ? DRIVERS_DATA[0].score : 0;
+            DRIVERS_DATA.forEach((d, i) => {
+                d.pos = i + 1;
+                d.gap = Math.round((d.score - leader) * 10) / 10;
+            });
+
+            renderPodium();
+            renderTable();
+        }
+
+        async function initCalendarSync() {
+            try {
+                const local = localStorage.getItem(CAL_OVERRIDES_KEY);
+                if (local) calOverrides = JSON.parse(local);
+            } catch (_) {}
+            try {
+                const res = await fetch('/api/overrides');
+                const data = await res.json();
+                calSyncBackend = data.backend || 'local-only';
+                if (data.backend === 'vercel-kv' && data.overrides && Object.keys(data.overrides).length) {
+                    calOverrides = data.overrides;
+                    try { localStorage.setItem(CAL_OVERRIDES_KEY, JSON.stringify(calOverrides)); } catch (_) {}
+                }
+            } catch (_) {
+                calSyncBackend = 'local-only';
+            }
+            updateSyncBadge();
+            recalculateStandingsFromCalendar();
+        }
+
         // Initial Load
+        initCalendarSync();
         renderPodium();
         renderTable();
         checkUrlParams();

@@ -6040,12 +6040,12 @@
                 const attOv = groupOv.attendeeForms || {};
                 const rowsHtml = (ev.attendees || []).map(a => {
                     const val = attOv[a.athlete] !== undefined ? attOv[a.athlete] : (a.formPct !== null && a.formPct !== undefined ? Math.round(a.formPct) : '');
-                    const rightHtml = ev.editableCompleteness
+                    const rightHtml = (ev.editableCompleteness && isCoachUnlocked)
                         ? `<div style="display:flex;align-items:center;gap:4px;">
                                <input type="number" min="0" max="100" value="${val}" data-athlete="${a.athlete}" class="cal-input cal-group-pct-input" style="width:62px;padding:3px 6px;font-size:11px;text-align:right;">
                                <span style="font-size:11px;color:var(--text-muted);">%</span>
                            </div>`
-                        : `<span style="color:var(--green);font-size:11px;">✔ Present</span>`;
+                        : (ev.editableCompleteness && val !== '' ? `<span style="color:var(--gold);font-size:11px;">${val}%</span>` : `<span style="color:var(--green);font-size:11px;">✔ Present</span>`);
                     return `
                         <div class="cal-pop-row" style="align-items:center;">
                             <span style="color:#fff;">${a.athlete}</span>
@@ -6061,7 +6061,7 @@
                     </div>
                     <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:8px;">${ev.date} • ${ev.startTime || ''}</div>
                     <div style="max-height:230px;overflow-y:auto;margin-bottom:8px;">${rowsHtml || '<div style="font-size:12px;color:var(--text-muted);">No attendees logged</div>'}</div>
-                    ${ev.editableCompleteness ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveGroupCompCompleteness('${ev.id}')">Save Form %</button>` : ''}
+                    ${(ev.editableCompleteness && isCoachUnlocked) ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveGroupCompCompleteness('${ev.id}')">Save Form %</button>` : ''}
                 `;
             } else {
                 const pts = Math.round(computeCalSessionPoints(ev));
@@ -6081,7 +6081,9 @@
                     <div class="cal-pop-row"><span class="cal-pop-lbl">HR Verified</span><span class="cal-pop-val">${hrLabel}</span></div>
                     <div class="cal-pop-row"><span class="cal-pop-lbl">Make-Up</span><span class="cal-pop-val">${ev.isMakeup ? 'Yes' : 'No'}</span></div>
                     <div class="cal-pop-row" style="border-bottom:none;"><span class="cal-pop-lbl">Points</span><span class="cal-pop-val" style="color:var(--gold);">${pts} pts</span></div>
-                    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px;" onclick="openCalEditModal('${ev.id}')">✏️ Edit Session</button>
+                    ${isCoachUnlocked
+                        ? `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:10px;" onclick="openCalEditModal('${ev.id}')">✏️ Edit Session</button>`
+                        : `<div style="margin-top:10px;text-align:center;font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">🔒 Admin link required to edit</div>`}
                 `;
             }
 
@@ -6112,6 +6114,7 @@
         });
 
         function openCalEditModal(evId) {
+            if (!isCoachUnlocked) return;
             closeCalPopover();
             const raw = CALENDAR_EVENTS.find(e => e.id === evId);
             if (!raw) return;
@@ -6168,7 +6171,7 @@
         }
 
         async function saveCalEditModal() {
-            if (!calActiveEventId) return;
+            if (!isCoachUnlocked || !calActiveEventId) return;
             const mode = document.getElementById('calEditMode').value;
             const formPct = Math.max(0, Math.min(100, Number(document.getElementById('calEditFormPct').value || 0)));
             calOverrides[calActiveEventId] = {
@@ -6187,6 +6190,7 @@
         }
 
         async function saveGroupCompCompleteness(evId) {
+            if (!isCoachUnlocked) return;
             const inputs = document.querySelectorAll('#calPopoverContent .cal-group-pct-input');
             const attendeeForms = {};
             inputs.forEach(inp => {

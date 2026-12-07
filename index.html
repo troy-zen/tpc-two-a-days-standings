@@ -1593,9 +1593,6 @@
         </div>
 
         <div style="padding: 0 20px 20px 20px;">
-            <div id="mobileCoachNoteBox" style="background: rgba(252, 198, 0, 0.08); border-left: 3px solid var(--gold); border-radius: 4px; padding: 12px; font-size: 12px; color: #e5e7eb;">
-                <!-- Populated dynamically -->
-            </div>
             <button class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 14px;" onclick="copyDriverLink()">
                 🔗 Copy My Snapshot Link
             </button>
@@ -1772,7 +1769,7 @@
             </div>
             <div class="modal-body" style="text-align: center;">
                 <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
-                    The timing & scoring board is public to drivers and gym screens, but individual workout card fidelity and Wayne's coaching notes are strictly private.
+                    The timing & scoring board is public to drivers and gym screens, but individual workout card fidelity and points breakdown are strictly private.
                 </p>
 
                 <div id="authStatusBanner" style="margin-bottom: 14px;"></div>
@@ -2576,12 +2573,6 @@
                             }).join('')}
                         </div>
 
-                        <div class="drawer-note">
-                            <div><strong>Wayne's Coaching Observation:</strong> ${d.coachNote}</div>
-                            <div style="font-size: 11px; font-family: var(--font-mono); color: var(--gold); white-space: nowrap;">
-                                ${isQualified ? '✔ On Pace for Shirt' : '⚠ Below 80% Threshold'}
-                            </div>
-                        </div>
                     </div>
                     ` : ''}
                 `;
@@ -2760,7 +2751,6 @@
                 `;
                 document.getElementById('mobileKpiContent').innerHTML = '';
                 document.getElementById('mobileSessionsList').innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 20px; font-size: 12px;">Unlock card above to view workout completion history.</div>';
-                document.getElementById('mobileCoachNoteBox').innerHTML = '<div style="color: var(--text-muted);">Coaching observations are hidden until authenticated.</div>';
                 return;
             }
 
@@ -2768,7 +2758,6 @@
                 document.getElementById('mobileHeroContent').innerHTML = '<div style="padding: 24px; color: var(--text-muted); text-align: center;">Awaiting first Two-a-Days report upload.</div>';
                 document.getElementById('mobileKpiContent').innerHTML = '';
                 document.getElementById('mobileSessionsList').innerHTML = '';
-                document.getElementById('mobileCoachNoteBox').innerHTML = '';
                 return;
             }
             const targetPos = currentAuthDriver ? currentAuthDriver.pos : pos;
@@ -2853,13 +2842,6 @@
                 `;
             }).join('');
 
-            // Coach Note
-            document.getElementById('mobileCoachNoteBox').innerHTML = `
-                <div style="font-family: var(--font-display); font-weight: 700; color: var(--gold); margin-bottom: 4px; text-transform: uppercase;">
-                    Wayne's Coaching Note:
-                </div>
-                <div>${d.coachNote}</div>
-            `;
         }
 
         function copyDriverLink() {
@@ -3215,7 +3197,7 @@
                 `Public Leaderboard: ${baseUrl}\n` +
                 `Current Leader: Westin Workman (294 / 295 pts)\n` +
                 `Cut Line: 80.0% compliance (236.0 pts) for the 2026 Off-Season Shirt.\n\n` +
-                `Tap your private magic link below to view your personalized workout card fidelity and Wayne's coaching notes (no password required).`;
+                `Tap your private magic link below to view your personalized workout card fidelity and points breakdown (no password required).`;
 
             document.getElementById('broadcastTextArea').value = broadcastText;
 
@@ -3245,7 +3227,7 @@
         }
 
         function copySingleAthleteText(name, car, token, link) {
-            const msg = `Hey ${name}, your S&C Two-a-Days card is updated! Tap your private link to check your rank, workout fidelity, and coach note: ${link}`;
+            const msg = `Hey ${name}, your S&C Two-a-Days card is updated! Tap your private link to check your rank, and workout fidelity: ${link}`;
             navigator.clipboard.writeText(msg).then(() => {
                 alert(`Copied direct message for #${car} ${name} to clipboard!`);
             });

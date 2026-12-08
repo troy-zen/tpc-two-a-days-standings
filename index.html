@@ -1780,7 +1780,7 @@
             <div class="week-selector-group">
                 <button class="week-btn active" id="weekBtn1" onclick="selectWeek(1)">Week 1 (295)</button>
                 <button class="week-btn" id="weekBtn2" onclick="selectWeek(2)">Week 2 (590)</button>
-                <button class="week-btn" id="weekBtn3" onclick="selectWeek(3)">Week 3 (885)</button>
+                <button class="week-btn" id="weekBtn3" disabled title="Week 3 has not started yet" style="opacity: 0.35; cursor: not-allowed; pointer-events: none;">Week 3 (885)</button>
             </div>
         </div>
     </div>
@@ -2215,7 +2215,7 @@
     <script>
         const CALENDAR_EVENTS = [
             {
-                        "id": "sc-2026-11-23-0800-kaden-honeycutt-1",
+                        "id": "sc-2026-11-23-0800-kaden-honeycutt",
                         "date": "2026-11-23",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -2235,7 +2235,7 @@
                         "notes": "32/32 sets logged (10 exercises)"
             },
             {
-                        "id": "sc-2026-11-23-0900-gavan-boschele-2",
+                        "id": "sc-2026-11-23-0900-gavan-boschele",
                         "date": "2026-11-23",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -2255,7 +2255,7 @@
                         "notes": "32/32 sets logged (10 exercises)"
             },
             {
-                        "id": "sc-2026-11-23-0900-julian-dacosta-4",
+                        "id": "sc-2026-11-23-0900-julian-dacosta",
                         "date": "2026-11-23",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -2275,7 +2275,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-23-1100-kyle-steckly-6",
+                        "id": "sc-2026-11-23-1100-kyle-steckly",
                         "date": "2026-11-23",
                         "startTime": "11:00 AM",
                         "sortTime": "11:00",
@@ -2295,7 +2295,7 @@
                         "notes": "Teamworks Actuals verified"
             },
             {
-                        "id": "sc-2026-11-24-0800-kyle-steckly-9",
+                        "id": "sc-2026-11-24-0800-kyle-steckly",
                         "date": "2026-11-24",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -2315,7 +2315,7 @@
                         "notes": "Teamworks Actuals verified"
             },
             {
-                        "id": "sc-2026-11-24-0800-westin-workman-8",
+                        "id": "sc-2026-11-24-0800-westin-workman",
                         "date": "2026-11-24",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -2335,7 +2335,7 @@
                         "notes": "25/25 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-24-1000-brent-crews-10",
+                        "id": "sc-2026-11-24-1000-brent-crews",
                         "date": "2026-11-24",
                         "startTime": "10:00 AM",
                         "sortTime": "10:00",
@@ -2355,7 +2355,7 @@
                         "notes": "25/25 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-24-1000-kaden-honeycutt-12",
+                        "id": "sc-2026-11-24-1000-kaden-honeycutt",
                         "date": "2026-11-24",
                         "startTime": "10:00 AM",
                         "sortTime": "10:00",
@@ -2375,7 +2375,7 @@
                         "notes": "25/25 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-24-1100-kyle-steckly-13",
+                        "id": "sc-2026-11-24-1100-kyle-steckly",
                         "date": "2026-11-24",
                         "startTime": "11:00 AM",
                         "sortTime": "11:00",
@@ -2395,7 +2395,7 @@
                         "notes": ""
             },
             {
-                        "id": "sc-2026-11-25-0800-kyle-steckly-14",
+                        "id": "sc-2026-11-25-0800-kyle-steckly",
                         "date": "2026-11-25",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -2415,7 +2415,7 @@
                         "notes": "Teamworks Actuals verified"
             },
             {
-                        "id": "sc-2026-11-25-0900-gavan-boschele-15",
+                        "id": "sc-2026-11-25-0900-gavan-boschele",
                         "date": "2026-11-25",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -2435,7 +2435,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-25-1000-brent-crews-17",
+                        "id": "sc-2026-11-25-1000-brent-crews",
                         "date": "2026-11-25",
                         "startTime": "10:00 AM",
                         "sortTime": "10:00",
@@ -2455,7 +2455,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-25-1000-kaden-honeycutt-16",
+                        "id": "sc-2026-11-25-1000-kaden-honeycutt",
                         "date": "2026-11-25",
                         "startTime": "10:00 AM",
                         "sortTime": "10:00",
@@ -2475,7 +2475,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-25-1500-kaden-honeycutt-18",
+                        "id": "sc-2026-11-25-1500-kaden-honeycutt",
                         "date": "2026-11-25",
                         "startTime": "3:00 PM",
                         "sortTime": "15:00",
@@ -2495,7 +2495,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-26-1100-kyle-steckly-19",
+                        "id": "sc-2026-11-26-1100-kyle-steckly",
                         "date": "2026-11-26",
                         "startTime": "11:00 AM",
                         "sortTime": "11:00",
@@ -2515,7 +2515,7 @@
                         "notes": "Teamworks Actuals verified"
             },
             {
-                        "id": "sc-2026-11-30-0730-julian-dacosta-21",
+                        "id": "sc-2026-11-30-0730-julian-dacosta",
                         "date": "2026-11-30",
                         "startTime": "7:30 AM",
                         "sortTime": "07:30",
@@ -2577,7 +2577,7 @@
                         ]
             },
             {
-                        "id": "sc-2026-11-30-0800-sammy-smith-22",
+                        "id": "sc-2026-11-30-0800-sammy-smith",
                         "date": "2026-11-30",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -2597,7 +2597,7 @@
                         "notes": "Ran 6 miles"
             },
             {
-                        "id": "sc-2026-11-30-0830-blaine-perkins-27",
+                        "id": "sc-2026-11-30-0830-blaine-perkins",
                         "date": "2026-11-30",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -2617,7 +2617,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-30-0830-gio-ruggiero-23",
+                        "id": "sc-2026-11-30-0830-gio-ruggiero",
                         "date": "2026-11-30",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -2637,7 +2637,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-0830-jaxon-bell-24",
+                        "id": "sc-2026-11-30-0830-jaxon-bell",
                         "date": "2026-11-30",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -2657,7 +2657,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-0830-westin-workman-26",
+                        "id": "sc-2026-11-30-0830-westin-workman",
                         "date": "2026-11-30",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -2677,7 +2677,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-0900-ben-barnicoat-28",
+                        "id": "sc-2026-11-30-0900-ben-barnicoat",
                         "date": "2026-11-30",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -2697,7 +2697,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-0900-john-hunter-nemechek-29",
+                        "id": "sc-2026-11-30-0900-john-hunter-nemechek",
                         "date": "2026-11-30",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -2717,7 +2717,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-1100-gavan-boschele-30",
+                        "id": "sc-2026-11-30-1100-gavan-boschele",
                         "date": "2026-11-30",
                         "startTime": "11:00 AM",
                         "sortTime": "11:00",
@@ -2737,7 +2737,7 @@
                         "notes": ""
             },
             {
-                        "id": "sc-2026-11-30-1400-blaine-perkins-35",
+                        "id": "sc-2026-11-30-1400-blaine-perkins",
                         "date": "2026-11-30",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -2757,7 +2757,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-30-1400-brent-crews-32",
+                        "id": "sc-2026-11-30-1400-brent-crews",
                         "date": "2026-11-30",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -2777,7 +2777,7 @@
                         "notes": "26/26 sets logged (6 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-1400-gio-ruggiero-33",
+                        "id": "sc-2026-11-30-1400-gio-ruggiero",
                         "date": "2026-11-30",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -2797,7 +2797,7 @@
                         "notes": "26/26 sets logged (6 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-1400-jaxon-bell-34",
+                        "id": "sc-2026-11-30-1400-jaxon-bell",
                         "date": "2026-11-30",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -2817,7 +2817,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-30-1400-julian-dacosta-36",
+                        "id": "sc-2026-11-30-1400-julian-dacosta",
                         "date": "2026-11-30",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -2837,7 +2837,7 @@
                         "notes": "Teamworks Actuals verified (0 blanks)"
             },
             {
-                        "id": "sc-2026-11-30-1400-westin-workman-31",
+                        "id": "sc-2026-11-30-1400-westin-workman",
                         "date": "2026-11-30",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -2857,7 +2857,7 @@
                         "notes": "26/26 sets logged (6 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-1500-sammy-smith-37",
+                        "id": "sc-2026-11-30-1500-sammy-smith",
                         "date": "2026-11-30",
                         "startTime": "3:00 PM",
                         "sortTime": "15:00",
@@ -2877,7 +2877,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-11-30-1515-jackson-tovo-38",
+                        "id": "sc-2026-11-30-1515-jackson-tovo",
                         "date": "2026-11-30",
                         "startTime": "3:15 PM",
                         "sortTime": "15:15",
@@ -2897,7 +2897,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-11-30-1700-ben-barnicoat-39",
+                        "id": "sc-2026-11-30-1700-ben-barnicoat",
                         "date": "2026-11-30",
                         "startTime": "5:00 PM",
                         "sortTime": "17:00",
@@ -2917,7 +2917,7 @@
                         "notes": "Home"
             },
             {
-                        "id": "sc-2026-12-01-0730-ethan-tovo-40",
+                        "id": "sc-2026-12-01-0730-ethan-tovo",
                         "date": "2026-12-01",
                         "startTime": "7:30 AM",
                         "sortTime": "07:30",
@@ -2937,7 +2937,7 @@
                         "notes": "29/33 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-0730-jackson-tovo-42",
+                        "id": "sc-2026-12-01-0730-jackson-tovo",
                         "date": "2026-12-01",
                         "startTime": "7:30 AM",
                         "sortTime": "07:30",
@@ -2957,7 +2957,7 @@
                         "notes": "29/33 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-0730-julian-dacosta-41",
+                        "id": "sc-2026-12-01-0730-julian-dacosta",
                         "date": "2026-12-01",
                         "startTime": "7:30 AM",
                         "sortTime": "07:30",
@@ -2977,7 +2977,7 @@
                         "notes": "Teamworks Actuals verified (0 blanks)"
             },
             {
-                        "id": "sc-2026-12-01-0830-ben-barnicoat-44",
+                        "id": "sc-2026-12-01-0830-ben-barnicoat",
                         "date": "2026-12-01",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -2997,7 +2997,7 @@
                         "notes": "33/33 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-0830-blaine-perkins-43",
+                        "id": "sc-2026-12-01-0830-blaine-perkins",
                         "date": "2026-12-01",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3017,7 +3017,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-12-01-0830-gio-ruggiero-46",
+                        "id": "sc-2026-12-01-0830-gio-ruggiero",
                         "date": "2026-12-01",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3037,7 +3037,7 @@
                         "notes": "33/33 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-0830-jaxon-bell-47",
+                        "id": "sc-2026-12-01-0830-jaxon-bell",
                         "date": "2026-12-01",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3057,7 +3057,7 @@
                         "notes": "33/33 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-0830-westin-workman-45",
+                        "id": "sc-2026-12-01-0830-westin-workman",
                         "date": "2026-12-01",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3077,7 +3077,7 @@
                         "notes": "33/33 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-0900-john-hunter-nemechek-49",
+                        "id": "sc-2026-12-01-0900-john-hunter-nemechek",
                         "date": "2026-12-01",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -3097,7 +3097,7 @@
                         "notes": "33/33 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-1000-sammy-smith-50",
+                        "id": "sc-2026-12-01-1000-sammy-smith",
                         "date": "2026-12-01",
                         "startTime": "10:00 AM",
                         "sortTime": "10:00",
@@ -3117,7 +3117,7 @@
                         "notes": "TPC: Weight Room IRON MAN PREP"
             },
             {
-                        "id": "sc-2026-12-01-1400-blaine-perkins-53",
+                        "id": "sc-2026-12-01-1400-blaine-perkins",
                         "date": "2026-12-01",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3137,7 +3137,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-12-01-1400-gio-ruggiero-56",
+                        "id": "sc-2026-12-01-1400-gio-ruggiero",
                         "date": "2026-12-01",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3157,7 +3157,7 @@
                         "notes": "37/43 sets logged (11 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-1400-jaxon-bell-51",
+                        "id": "sc-2026-12-01-1400-jaxon-bell",
                         "date": "2026-12-01",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3177,7 +3177,7 @@
                         "notes": "37/43 sets logged (11 exercises)"
             },
             {
-                        "id": "sc-2026-12-01-1400-julian-dacosta-54",
+                        "id": "sc-2026-12-01-1400-julian-dacosta",
                         "date": "2026-12-01",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3197,7 +3197,7 @@
                         "notes": "Teamworks Actuals verified (0 blanks)"
             },
             {
-                        "id": "sc-2026-12-01-1400-westin-workman-55",
+                        "id": "sc-2026-12-01-1400-westin-workman",
                         "date": "2026-12-01",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3259,7 +3259,7 @@
                         ]
             },
             {
-                        "id": "sc-2026-12-02-0800-sammy-smith-59",
+                        "id": "sc-2026-12-02-0800-sammy-smith",
                         "date": "2026-12-02",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -3435,7 +3435,7 @@
                         ]
             },
             {
-                        "id": "sc-2026-12-03-0800-sammy-smith-60",
+                        "id": "sc-2026-12-03-0800-sammy-smith",
                         "date": "2026-12-03",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -3455,7 +3455,7 @@
                         "notes": "Ran 6 miles"
             },
             {
-                        "id": "sc-2026-12-03-0830-gio-ruggiero-62",
+                        "id": "sc-2026-12-03-0830-gio-ruggiero",
                         "date": "2026-12-03",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3475,7 +3475,7 @@
                         "notes": "36/36 sets logged (8 exercises)"
             },
             {
-                        "id": "sc-2026-12-03-0830-jaxon-bell-61",
+                        "id": "sc-2026-12-03-0830-jaxon-bell",
                         "date": "2026-12-03",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3495,7 +3495,7 @@
                         "notes": "36/36 sets logged (8 exercises)"
             },
             {
-                        "id": "sc-2026-12-03-0830-julian-dacosta-63",
+                        "id": "sc-2026-12-03-0830-julian-dacosta",
                         "date": "2026-12-03",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3515,7 +3515,7 @@
                         "notes": "Teamworks Actuals verified (0 blanks)"
             },
             {
-                        "id": "sc-2026-12-03-0830-westin-workman-64",
+                        "id": "sc-2026-12-03-0830-westin-workman",
                         "date": "2026-12-03",
                         "startTime": "8:30 AM",
                         "sortTime": "08:30",
@@ -3535,7 +3535,7 @@
                         "notes": "36/36 sets logged (8 exercises)"
             },
             {
-                        "id": "sc-2026-12-03-0900-ben-barnicoat-65",
+                        "id": "sc-2026-12-03-0900-ben-barnicoat",
                         "date": "2026-12-03",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -3555,7 +3555,7 @@
                         "notes": "36/36 sets logged (8 exercises)"
             },
             {
-                        "id": "sc-2026-12-03-1400-ben-barnicoat-72",
+                        "id": "sc-2026-12-03-1400-ben-barnicoat",
                         "date": "2026-12-03",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3575,7 +3575,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-12-03-1400-brent-crews-69",
+                        "id": "sc-2026-12-03-1400-brent-crews",
                         "date": "2026-12-03",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3595,7 +3595,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-12-03-1400-gio-ruggiero-66",
+                        "id": "sc-2026-12-03-1400-gio-ruggiero",
                         "date": "2026-12-03",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3615,7 +3615,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-03-1400-jaxon-bell-70",
+                        "id": "sc-2026-12-03-1400-jaxon-bell",
                         "date": "2026-12-03",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3635,7 +3635,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-03-1400-julian-dacosta-67",
+                        "id": "sc-2026-12-03-1400-julian-dacosta",
                         "date": "2026-12-03",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3655,7 +3655,7 @@
                         "notes": "Teamworks Actuals verified (0 blanks)"
             },
             {
-                        "id": "sc-2026-12-03-1400-westin-workman-68",
+                        "id": "sc-2026-12-03-1400-westin-workman",
                         "date": "2026-12-03",
                         "startTime": "2:00 PM",
                         "sortTime": "14:00",
@@ -3675,7 +3675,7 @@
                         "notes": "30/30 sets logged (9 exercises)"
             },
             {
-                        "id": "sc-2026-12-04-0800-sammy-smith-73",
+                        "id": "sc-2026-12-04-0800-sammy-smith",
                         "date": "2026-12-04",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -3695,7 +3695,7 @@
                         "notes": "Ran 6 miles"
             },
             {
-                        "id": "sc-2026-12-04-0900-ben-barnicoat-74",
+                        "id": "sc-2026-12-04-0900-ben-barnicoat",
                         "date": "2026-12-04",
                         "startTime": "9:00 AM",
                         "sortTime": "09:00",
@@ -3752,7 +3752,7 @@
                         ]
             },
             {
-                        "id": "sc-2026-12-04-1300-blaine-perkins-77",
+                        "id": "sc-2026-12-04-1300-blaine-perkins",
                         "date": "2026-12-04",
                         "startTime": "1:00 PM",
                         "sortTime": "13:00",
@@ -3772,7 +3772,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-12-04-1330-ben-barnicoat-78",
+                        "id": "sc-2026-12-04-1330-ben-barnicoat",
                         "date": "2026-12-04",
                         "startTime": "1:30 PM",
                         "sortTime": "13:30",
@@ -3792,7 +3792,7 @@
                         "notes": "Whiteboard / Calendar only (verify completeness)"
             },
             {
-                        "id": "sc-2026-12-05-0800-sammy-smith-79",
+                        "id": "sc-2026-12-05-0800-sammy-smith",
                         "date": "2026-12-05",
                         "startTime": "8:00 AM",
                         "sortTime": "08:00",
@@ -3810,6 +3810,486 @@
                         "amsMatched": false,
                         "needsVerification": false,
                         "notes": "Ran 6 miles"
+            },
+            {
+                        "id": "sc-2026-12-07-0730-ethan-tovo",
+                        "date": "2026-12-07",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Ethan Tovo",
+                        "title": "Ethan Tovo",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 80.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "24/30 sets (Browser audit: Lat Pull Down Reps + Seated Lat Raise Intensity blank)"
+            },
+            {
+                        "id": "sc-2026-12-07-0730-jackson-tovo",
+                        "date": "2026-12-07",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Jackson Tovo",
+                        "title": "Jackson Tovo",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 53.3,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "16/30 sets (Browser audit: 14 blank cells in RDL, Lat Pull Down, Prone IYT, Lat Raise)"
+            },
+            {
+                        "id": "sc-2026-12-07-0730-julian-dacosta",
+                        "date": "2026-12-07",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-07-0800-sammy-smith",
+                        "date": "2026-12-07",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Ran 6 miles",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Ran 6 miles"
+            },
+            {
+                        "id": "sc-2026-12-07-0830-blaine-perkins",
+                        "date": "2026-12-07",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Blaine Perkins",
+                        "title": "Blaine Perkins",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room LIFT",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-07-0830-brent-crews",
+                        "date": "2026-12-07",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Brent Crews",
+                        "title": "Brent Crews",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 86.7,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/30 sets (Browser audit: Lat Pull Down S1-S4 Reps blank)"
+            },
+            {
+                        "id": "sc-2026-12-07-0830-dawson-sutton",
+                        "date": "2026-12-07",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Dawson Sutton",
+                        "title": "Dawson Sutton",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-07-0830-gio-ruggiero",
+                        "date": "2026-12-07",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 86.7,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/30 sets (Browser audit: Lat Pull Down S1-S4 Reps blank)"
+            },
+            {
+                        "id": "sc-2026-12-07-0830-jaxon-bell",
+                        "date": "2026-12-07",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-0830-westin-workman",
+                        "date": "2026-12-07",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-0900-ben-barnicoat",
+                        "date": "2026-12-07",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets logged (9 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-0900-john-hunter-nemechek",
+                        "date": "2026-12-07",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "John Hunter Nemechek",
+                        "title": "John Hunter Nemechek",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-07-0900-kiko-porto",
+                        "date": "2026-12-07",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "Kiko Porto",
+                        "title": "Kiko Porto",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "",
+                        "mode": "in_person",
+                        "formPct": 93.3,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "28/30 sets (Browser audit: Lat Pull Down S3-S4 Reps blank)"
+            },
+            {
+                        "id": "sc-2026-12-07-1300-dawson-sutton",
+                        "date": "2026-12-07",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Dawson Sutton",
+                        "title": "Dawson Sutton",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-07-1300-julian-dacosta",
+                        "date": "2026-12-07",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets (Browser Actuals verified; Farmers Walk Intensity blank for all 8)"
+            },
+            {
+                        "id": "sc-2026-12-07-1400-gavan-boschele",
+                        "date": "2026-12-07",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Gavan Boschele",
+                        "title": "Gavan Boschele",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-07-1400-gio-ruggiero",
+                        "date": "2026-12-07",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-1400-jaxon-bell",
+                        "date": "2026-12-07",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-1400-westin-workman",
+                        "date": "2026-12-07",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-1500-brent-crews",
+                        "date": "2026-12-07",
+                        "startTime": "3:00 PM",
+                        "sortTime": "15:00",
+                        "athlete": "Brent Crews",
+                        "title": "Brent Crews",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-1500-kaden-honeycutt",
+                        "date": "2026-12-07",
+                        "startTime": "3:00 PM",
+                        "sortTime": "15:00",
+                        "athlete": "Kaden Honeycutt",
+                        "title": "Kaden Honeycutt",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-07-1500-kyle-steckly",
+                        "date": "2026-12-07",
+                        "startTime": "3:00 PM",
+                        "sortTime": "15:00",
+                        "athlete": "Kyle Steckly",
+                        "title": "Kyle Steckly",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/30 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-07-1515-ethan-tovo",
+                        "date": "2026-12-07",
+                        "startTime": "3:15 PM",
+                        "sortTime": "15:15",
+                        "athlete": "Ethan Tovo",
+                        "title": "Ethan Tovo",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-07-1515-jackson-tovo",
+                        "date": "2026-12-07",
+                        "startTime": "3:15 PM",
+                        "sortTime": "15:15",
+                        "athlete": "Jackson Tovo",
+                        "title": "Jackson Tovo",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "26/26 sets logged (6 exercises)"
             }
 ];
                 const DRIVERS_DATA = [

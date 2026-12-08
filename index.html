@@ -1750,6 +1750,58 @@
             text-transform: uppercase;
             color: #e5e7eb;
         }
+
+        .cal-day-col.cal-day-today {
+            border-color: rgba(252, 198, 0, 0.55);
+            box-shadow: inset 0 0 0 1px rgba(252, 198, 0, 0.18);
+            background: rgba(252, 198, 0, 0.03);
+        }
+        .cal-day-col.cal-day-today .cal-day-hdr {
+            background: rgba(252, 198, 0, 0.14);
+            color: var(--gold);
+            border-bottom-color: rgba(252, 198, 0, 0.35);
+        }
+        .cal-today-pill {
+            font-size: 9px;
+            font-family: var(--font-mono);
+            background: var(--gold);
+            color: #090a0d;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: 800;
+            margin-left: 5px;
+        }
+        .cal-group-list {
+            max-height: 360px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #0d0f14;
+            padding: 6px;
+            margin-bottom: 14px;
+        }
+        .cal-group-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .cal-group-item:last-child { border-bottom: none; }
+        .cal-group-item label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            margin: 0;
+            color: #f3f4f6;
+            font-family: var(--font-body);
+            font-size: 13px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        .cal-group-item input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--gold); }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
@@ -1945,14 +1997,14 @@
     </div>
 
     <!-- Centered Calendar Edit Modal (Dimmed Backdrop) -->
-    <div class="modal-overlay" id="calEditModal" onclick="closeCalEditModal(event)">
+    <div class="modal-overlay" id="calEditModal" onclick="attemptCloseCalEditModal(event)">
         <div class="modal-card" style="max-width: 460px;" onclick="event.stopPropagation()">
             <div class="modal-header">
                 <div>
                     <h2 id="calEditTitle" style="font-family: var(--font-display); font-size: 18px; color: var(--gold); text-transform: uppercase;">Edit Session</h2>
                     <div id="calEditSub" style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);"></div>
                 </div>
-                <button class="modal-close" onclick="closeCalEditModalDirect()">&times;</button>
+                <button class="modal-close" onclick="attemptCloseCalEditModalDirect()">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="cal-field-group">
@@ -2000,7 +2052,7 @@
                 </div>
 
                 <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                    <button class="btn" onclick="closeCalEditModalDirect()">Cancel</button>
+                    <button class="btn" onclick="attemptCloseCalEditModalDirect()">Cancel</button>
                     <button class="btn btn-primary" onclick="saveCalEditModal()">Save &amp; Update Standings</button>
                 </div>
             </div>
@@ -2057,6 +2109,46 @@
 
                 <div id="modalCoachNotes" style="margin-top: 18px; padding: 12px; background: rgba(252, 198, 0, 0.08); border-left: 3px solid var(--gold); border-radius: 4px; font-size: 12px; color: #e5e7eb;">
                     <!-- Wayne's coaching observation -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Centered Group Attendance Edit Modal (Hydration, Yoga, Comp Day) -->
+    <div class="modal-overlay" id="calGroupEditModal" onclick="attemptCloseGroupEditModal(event)">
+        <div class="modal-card" style="max-width: 480px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <h2 id="calGroupEditTitle" style="font-family: var(--font-display); font-size: 18px; color: var(--gold); text-transform: uppercase;">Edit Attendance</h2>
+                    <div id="calGroupEditSub" style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);"></div>
+                </div>
+                <button class="modal-close" onclick="attemptCloseGroupEditModalDirect()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cal-group-list" id="calGroupEditList"></div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button class="btn" onclick="attemptCloseGroupEditModalDirect()">Cancel</button>
+                    <button class="btn btn-primary" onclick="saveCalGroupEditModal()">Save &amp; Update Standings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unsaved Changes Discard Confirmation Modal -->
+    <div class="modal-overlay" id="calDiscardModal" style="z-index: 3500;" onclick="cancelDiscardConfirm()">
+        <div class="modal-card" style="max-width: 380px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 style="font-family: var(--font-display); font-size: 16px; color: var(--gold); text-transform: uppercase;">Unsaved Changes</h2>
+                <button class="modal-close" onclick="cancelDiscardConfirm()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 13px; color: #e5e7eb; margin-bottom: 18px;">
+                    Are you sure you want to close without saving? Any edits you made will be lost.
+                </p>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button class="btn" onclick="cancelDiscardConfirm()">Cancel</button>
+                    <button class="btn" style="background: rgba(239,68,68,0.18); border-color: #ef4444; color: #fca5a5;" onclick="confirmDiscardChanges()">Discard</button>
                 </div>
             </div>
         </div>
@@ -8280,9 +8372,38 @@
         // ============================================================
         const CAL_OVERRIDES_KEY = 'tpc_sc_calendar_overrides_v1';
         let calOverrides = {};
-        let calWeekStart = new Date(2026, 10, 29); // Sun Nov 29, 2026 (Week 1: Nov 29 - Dec 5)
+        function getCurrentWeekSundayEt() {
+            const iso = getTodayEasternIso();
+            const parts = iso.split('-').map(Number);
+            const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+            return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - dt.getDay());
+        }
+        let calWeekStart = getCurrentWeekSundayEt();
         let calActiveEventId = null;
         let calSyncBackend = 'local-only';
+        let calEditSnapshot = null;
+        let calGroupSnapshot = null;
+        let calPendingDiscardTarget = null; // 'session' | 'group'
+
+        function getTodayEasternIso() {
+            try {
+                return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+            } catch (_) {
+                return formatIsoDate(new Date());
+            }
+        }
+
+        function getAllKnownAthletes() {
+            const set = new Set();
+            [DRIVERS_DATA, DRIVERS_DATA_W2, DRIVERS_DATA_W2_ONLY].forEach(arr => {
+                (arr || []).forEach(d => { if (d && d.name) set.add(d.name); });
+            });
+            (CALENDAR_EVENTS || []).forEach(ev => {
+                if (ev.athlete) set.add(ev.athlete);
+                (ev.attendees || []).forEach(a => { if (a && a.athlete) set.add(a.athlete); });
+            });
+            return Array.from(set).sort((a, b) => a.localeCompare(b));
+        }
 
         function switchMainTab(tab) {
             const standingsEl = document.getElementById('mainDashboardView');
@@ -8327,8 +8448,7 @@
         function populateCalDriverFilter() {
             const sel = document.getElementById('calDriverFilter');
             if (!sel || sel.options.length > 1) return;
-            const names = Array.from(new Set(CALENDAR_EVENTS.filter(e => !e.isGroupBlock && e.athlete).map(e => e.athlete))).sort();
-            names.forEach(n => {
+            getAllKnownAthletes().forEach(n => {
                 const opt = document.createElement('option');
                 opt.value = n;
                 opt.textContent = n;
@@ -8336,10 +8456,88 @@
             });
         }
 
+        function getWeekPlaceholders(days) {
+            const placeholders = [];
+            days.forEach((d, idx) => {
+                const iso = formatIsoDate(d);
+                const dayEvents = CALENDAR_EVENTS.filter(e => e.date === iso);
+                // Mon (1) & Thu (4): Hydration Testing
+                if ((idx === 1 || idx === 4) && !dayEvents.some(e => e.category === 'hydration')) {
+                    placeholders.push({
+                        id: `group-usg-${iso}`,
+                        date: iso,
+                        startTime: '7:30 AM',
+                        sortTime: '07:30',
+                        title: 'USG Hydration Testing',
+                        category: 'hydration',
+                        isGroupBlock: true,
+                        isPlaceholder: true,
+                        editableCompleteness: false,
+                        attendees: [],
+                    });
+                }
+                // Wed (3): Yoga & Recovery
+                if (idx === 3 && !dayEvents.some(e => e.id === `group-yoga-${iso}` || (e.title || '').toLowerCase().includes('yoga'))) {
+                    placeholders.push({
+                        id: `group-yoga-${iso}`,
+                        date: iso,
+                        startTime: '9:00 AM',
+                        sortTime: '09:00',
+                        title: 'Yoga & Recovery',
+                        category: 'yoga',
+                        isGroupBlock: true,
+                        isPlaceholder: true,
+                        editableCompleteness: false,
+                        attendees: [],
+                    });
+                }
+                // Fri (5): Competition Day
+                if (idx === 5 && !dayEvents.some(e => e.category === 'comp_day')) {
+                    placeholders.push({
+                        id: `group-comp-${iso}`,
+                        date: iso,
+                        startTime: '9:00 AM',
+                        sortTime: '09:00',
+                        title: 'Competition Day',
+                        category: 'comp_day',
+                        isGroupBlock: true,
+                        isPlaceholder: true,
+                        editableCompleteness: true,
+                        attendees: [],
+                    });
+                }
+            });
+            return placeholders;
+        }
+
+        function findCalEventById(evId) {
+            const found = CALENDAR_EVENTS.find(e => e.id === evId);
+            if (found) return found;
+            // Reconstruct placeholder if clicked from current week
+            const days = [];
+            for (let i = 0; i < 7; i++) {
+                days.push(new Date(calWeekStart.getFullYear(), calWeekStart.getMonth(), calWeekStart.getDate() + i));
+            }
+            return getWeekPlaceholders(days).find(e => e.id === evId) || null;
+        }
+
         function getMergedCalEvent(ev) {
             const ov = calOverrides[ev.id] || {};
             const merged = Object.assign({}, ev, ov);
-            if (!merged.isGroupBlock) {
+            if (merged.isGroupBlock) {
+                if (Array.isArray(ov.attendees)) {
+                    const forms = ov.attendeeForms || {};
+                    merged.attendees = ov.attendees.map(name => ({
+                        athlete: name,
+                        formPct: forms[name] !== undefined ? forms[name] : null,
+                    }));
+                } else if (ov.attendeeForms) {
+                    merged.attendees = (ev.attendees || []).map(a => ({
+                        athlete: a.athlete,
+                        formPct: ov.attendeeForms[a.athlete] !== undefined ? ov.attendeeForms[a.athlete] : a.formPct,
+                    }));
+                }
+            } else {
                 if (merged.mode === 'remote') {
                     merged.formPct = null;
                     merged.category = 'remote';
@@ -8372,22 +8570,26 @@
             const fmtShort = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
             label.textContent = `${fmtShort(days[0])} – ${fmtShort(days[6])}, ${days[6].getFullYear()}`;
 
+            const todayEtIso = getTodayEasternIso();
+            const placeholders = getWeekPlaceholders(days);
+            const combinedEvents = CALENDAR_EVENTS.concat(placeholders);
             const filterDriver = (document.getElementById('calDriverFilter') || {}).value || 'ALL';
             const dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
             let html = '';
             days.forEach((d, idx) => {
                 const iso = formatIsoDate(d);
-                const dayEvents = CALENDAR_EVENTS
+                const isToday = iso === todayEtIso;
+                const dayEvents = combinedEvents
                     .map(getMergedCalEvent)
                     .filter(e => e.date === iso)
                     .filter(e => filterDriver === 'ALL' || e.isGroupBlock || e.athlete === filterDriver)
                     .sort((a, b) => (a.sortTime || '').localeCompare(b.sortTime || ''));
 
                 html += `
-                    <div class="cal-day-col">
+                    <div class="cal-day-col ${isToday ? 'cal-day-today' : ''}">
                         <div class="cal-day-hdr">
-                            <span>${dayNames[idx]}</span>
+                            <span>${dayNames[idx]}${isToday ? '<span class="cal-today-pill">TODAY</span>' : ''}</span>
                             <span class="cal-day-num">${d.getMonth() + 1}/${d.getDate()}</span>
                         </div>
                         <div class="cal-day-body">
@@ -8450,7 +8652,7 @@
 
         function openCalPopover(evId, cardEl, evt) {
             if (evt) evt.stopPropagation();
-            const raw = CALENDAR_EVENTS.find(e => e.id === evId);
+            const raw = findCalEventById(evId);
             if (!raw) return;
             const ev = getMergedCalEvent(raw);
             calActiveEventId = evId;
@@ -8460,16 +8662,10 @@
             const body = document.getElementById('calPopoverContent');
 
             if (ev.isGroupBlock) {
-                const groupOv = calOverrides[ev.id] || {};
-                const attOv = groupOv.attendeeForms || {};
                 const rowsHtml = (ev.attendees || []).map(a => {
-                    const val = attOv[a.athlete] !== undefined ? attOv[a.athlete] : (a.formPct !== null && a.formPct !== undefined ? Math.round(a.formPct) : '');
-                    const rightHtml = (ev.editableCompleteness && isCoachUnlocked)
-                        ? `<div style="display:flex;align-items:center;gap:4px;">
-                               <input type="number" min="0" max="100" value="${val}" data-athlete="${a.athlete}" class="cal-input cal-group-pct-input" style="width:62px;padding:3px 6px;font-size:11px;text-align:right;">
-                               <span style="font-size:11px;color:var(--text-muted);">%</span>
-                           </div>`
-                        : (ev.editableCompleteness && val !== '' ? `<span style="color:var(--gold);font-size:11px;">${val}%</span>` : `<span style="color:var(--green);font-size:11px;">✔ Present</span>`);
+                    const rightHtml = ev.editableCompleteness && a.formPct !== null && a.formPct !== undefined
+                        ? `<span style="color:${getFormCompletenessColor(a.formPct)};font-family:var(--font-mono);font-size:11px;font-weight:700;">${Math.round(a.formPct)}%</span>`
+                        : `<span style="color:var(--green);font-size:11px;">✔ Present</span>`;
                     return `
                         <div class="cal-pop-row" style="align-items:center;">
                             <span style="color:#fff;">${a.athlete}</span>
@@ -8484,8 +8680,10 @@
                         <button class="modal-close" style="font-size:18px;" onclick="closeCalPopover()">&times;</button>
                     </div>
                     <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:8px;">${ev.date} • ${ev.startTime || ''}</div>
-                    <div style="max-height:230px;overflow-y:auto;margin-bottom:8px;">${rowsHtml || '<div style="font-size:12px;color:var(--text-muted);">No attendees logged</div>'}</div>
-                    ${(ev.editableCompleteness && isCoachUnlocked) ? `<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="saveGroupCompCompleteness('${ev.id}')">Save Form %</button>` : ''}
+                    <div style="max-height:230px;overflow-y:auto;margin-bottom:8px;">${rowsHtml || '<div style="font-size:12px;color:var(--text-muted);padding:6px 0;">No attendees logged yet</div>'}</div>
+                    ${isCoachUnlocked
+                        ? `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;" onclick="openCalGroupEditModal('${ev.id}')">✏️ Edit Attendance</button>`
+                        : `<div style="margin-top:8px;text-align:center;font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">🔒 Admin link required to edit</div>`}
                 `;
             } else {
                 const pts = Math.round(computeCalSessionPoints(ev));
@@ -8537,10 +8735,20 @@
             }
         });
 
+        function _getCalEditFormState() {
+            return JSON.stringify({
+                type: document.getElementById('calEditType').value,
+                mode: document.getElementById('calEditMode').value,
+                formPct: document.getElementById('calEditFormPct').value,
+                hrVerified: document.getElementById('calEditHrVerified').checked,
+                isMakeup: document.getElementById('calEditMakeup').checked,
+            });
+        }
+
         function openCalEditModal(evId) {
             if (!isCoachUnlocked) return;
             closeCalPopover();
-            const raw = CALENDAR_EVENTS.find(e => e.id === evId);
+            const raw = findCalEventById(evId);
             if (!raw) return;
             const ev = getMergedCalEvent(raw);
             calActiveEventId = evId;
@@ -8554,6 +8762,7 @@
             document.getElementById('calEditMakeup').checked = Boolean(ev.isMakeup);
 
             onCalModeChange();
+            calEditSnapshot = _getCalEditFormState();
             document.getElementById('calEditModal').classList.add('active');
         }
 
@@ -8586,11 +8795,21 @@
             document.getElementById('calEditPtsPreview').textContent = `${pts} pts`;
         }
 
-        function closeCalEditModal(e) {
-            if (e.target === document.getElementById('calEditModal')) closeCalEditModalDirect();
+        function attemptCloseCalEditModal(e) {
+            if (e.target === document.getElementById('calEditModal')) attemptCloseCalEditModalDirect();
+        }
+
+        function attemptCloseCalEditModalDirect() {
+            if (calEditSnapshot !== null && _getCalEditFormState() !== calEditSnapshot) {
+                calPendingDiscardTarget = 'session';
+                document.getElementById('calDiscardModal').classList.add('active');
+                return;
+            }
+            closeCalEditModalDirect();
         }
 
         function closeCalEditModalDirect() {
+            calEditSnapshot = null;
             document.getElementById('calEditModal').classList.remove('active');
         }
 
@@ -8613,19 +8832,108 @@
             renderVerificationCalendar();
         }
 
-        async function saveGroupCompCompleteness(evId) {
+        function _getGroupEditFormState() {
+            const rows = Array.from(document.querySelectorAll('#calGroupEditList .cal-group-item'));
+            return JSON.stringify(rows.map(row => {
+                const chk = row.querySelector('input[type="checkbox"]');
+                const pctInp = row.querySelector('input[type="number"]');
+                return { a: chk.value, checked: chk.checked, pct: pctInp ? pctInp.value : '' };
+            }));
+        }
+
+        function openCalGroupEditModal(evId) {
             if (!isCoachUnlocked) return;
-            const inputs = document.querySelectorAll('#calPopoverContent .cal-group-pct-input');
+            closeCalPopover();
+            const raw = findCalEventById(evId);
+            if (!raw) return;
+            const ev = getMergedCalEvent(raw);
+            calActiveEventId = evId;
+
+            document.getElementById('calGroupEditTitle').textContent = `Edit: ${ev.title}`;
+            document.getElementById('calGroupEditSub').textContent = `${ev.date} • ${ev.startTime || ''}`;
+
+            const presentMap = {};
+            (ev.attendees || []).forEach(a => {
+                presentMap[a.athlete] = a.formPct !== null && a.formPct !== undefined ? Math.round(a.formPct) : '';
+            });
+
+            const listEl = document.getElementById('calGroupEditList');
+            listEl.innerHTML = getAllKnownAthletes().map(name => {
+                const isChecked = Object.prototype.hasOwnProperty.call(presentMap, name);
+                const pctVal = isChecked ? presentMap[name] : '';
+                const pctInput = ev.editableCompleteness
+                    ? `<div style="display:flex;align-items:center;gap:4px;">
+                           <input type="number" min="0" max="100" value="${pctVal}" placeholder="%" class="cal-input cal-grp-pct" style="width:64px;padding:4px 6px;font-size:12px;text-align:right;">
+                           <span style="font-size:11px;color:var(--text-muted);">%</span>
+                       </div>`
+                    : '';
+                return `
+                    <div class="cal-group-item">
+                        <label>
+                            <input type="checkbox" value="${name}" ${isChecked ? 'checked' : ''}>
+                            <span>${name}</span>
+                        </label>
+                        ${pctInput}
+                    </div>
+                `;
+            }).join('');
+
+            calGroupSnapshot = _getGroupEditFormState();
+            document.getElementById('calGroupEditModal').classList.add('active');
+        }
+
+        function attemptCloseGroupEditModal(e) {
+            if (e.target === document.getElementById('calGroupEditModal')) attemptCloseGroupEditModalDirect();
+        }
+
+        function attemptCloseGroupEditModalDirect() {
+            if (calGroupSnapshot !== null && _getGroupEditFormState() !== calGroupSnapshot) {
+                calPendingDiscardTarget = 'group';
+                document.getElementById('calDiscardModal').classList.add('active');
+                return;
+            }
+            closeGroupEditModalDirect();
+        }
+
+        function closeGroupEditModalDirect() {
+            calGroupSnapshot = null;
+            document.getElementById('calGroupEditModal').classList.remove('active');
+        }
+
+        function cancelDiscardConfirm() {
+            calPendingDiscardTarget = null;
+            document.getElementById('calDiscardModal').classList.remove('active');
+        }
+
+        function confirmDiscardChanges() {
+            document.getElementById('calDiscardModal').classList.remove('active');
+            if (calPendingDiscardTarget === 'session') closeCalEditModalDirect();
+            else if (calPendingDiscardTarget === 'group') closeGroupEditModalDirect();
+            calPendingDiscardTarget = null;
+        }
+
+        async function saveCalGroupEditModal() {
+            if (!isCoachUnlocked || !calActiveEventId) return;
+            const attendees = [];
             const attendeeForms = {};
-            inputs.forEach(inp => {
-                const ath = inp.getAttribute('data-athlete');
-                if (ath && inp.value !== '') {
-                    attendeeForms[ath] = Math.max(0, Math.min(100, Number(inp.value)));
+            document.querySelectorAll('#calGroupEditList .cal-group-item').forEach(row => {
+                const chk = row.querySelector('input[type="checkbox"]');
+                const pctInp = row.querySelector('input[type="number"]');
+                if (chk && chk.checked) {
+                    attendees.push(chk.value);
+                    if (pctInp && pctInp.value !== '') {
+                        attendeeForms[chk.value] = Math.max(0, Math.min(100, Number(pctInp.value)));
+                    }
                 }
             });
-            calOverrides[evId] = { attendeeForms, updatedAt: new Date().toISOString() };
-            closeCalPopover();
+            calOverrides[calActiveEventId] = {
+                attendees,
+                attendeeForms,
+                updatedAt: new Date().toISOString(),
+            };
+            closeGroupEditModalDirect();
             await persistCalOverrides();
+            recalculateStandingsFromCalendar();
             renderVerificationCalendar();
         }
 

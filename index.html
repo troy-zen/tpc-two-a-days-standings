@@ -1822,7 +1822,7 @@
             Rules &amp; Scoring
             </button>
         <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">
-            80% Qualifying Threshold ? Cumulative Season Standings
+            80% Qualifying Threshold • Cumulative Season Standings
         </div>
     </div>
 
@@ -1869,10 +1869,6 @@
 
         <!-- Overall Championship Podium (Constant Across Weekly Views) -->
         <section class="overall-podium-panel">
-            <div class="overall-podium-hdr">
-                <span style="color: var(--gold);">Overall Championship Podium ? Cumulative Through Week 2</span>
-                <span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 11px;">Season Max: 590 PTS ? Cut Line: 472 PTS</span>
-            </div>
             <div class="podium-grid" id="podiumStrip" style="margin-bottom: 0;">
                 <!-- Dynamically populated from cumulative overall standings -->
             </div>
@@ -1881,7 +1877,7 @@
         <!-- Weekly / Overall Leaderboard Breakdown Switcher -->
         <div class="board-scope-bar">
             <div class="board-scope-title" id="boardScopeTitle">
-                Overall Cumulative Standings ? Through Week 2 (590 Max)
+                Overall Cumulative Standings • Through Week 2 (590 Max)
             </div>
             <div class="week-selector-group">
                 <button class="week-btn active" id="scopeBtnOverall" onclick="selectViewScope('overall')">Overall (590)</button>
@@ -7299,9 +7295,9 @@
             });
             const titleEl = document.getElementById('boardScopeTitle');
             if (titleEl) {
-                if (scope === 'w1') titleEl.textContent = 'Week 1 Points Breakdown ? Nov 30 - Dec 6 (295 Max)';
-                else if (scope === 'w2') titleEl.textContent = 'Week 2 Points Breakdown ? Dec 7 - Dec 13 (295 Max)';
-                else titleEl.textContent = 'Overall Cumulative Standings ? Through Week 2 (590 Max)';
+                if (scope === 'w1') titleEl.textContent = 'Week 1 Points Breakdown • Nov 30 – Dec 6 (295 Max)';
+                else if (scope === 'w2') titleEl.textContent = 'Week 2 Points Breakdown • Dec 7 – Dec 13 (295 Max)';
+                else titleEl.textContent = 'Overall Cumulative Standings • Through Week 2 (590 Max)';
             }
             const pill = document.getElementById('cutlineRulePill');
             if (pill) {
@@ -7310,7 +7306,7 @@
             const ticker = document.getElementById('tickerText');
             if (ticker) {
                 const active = getActiveDrivers();
-                ticker.innerHTML = `<strong>OFF-SEASON S&C:</strong> ${getScopeShortLabel()} ? Cut Line: 80% (${Math.round(getCutlineThreshold())} pts) ? Max: ${Math.round(getMaxPossible())} pts ? Leader: ${(active.length ? active[0].name + ' (' + Math.round(active[0].score) + ' pts)' : 'TBD')}`;
+                ticker.innerHTML = `<strong>OFF-SEASON S&C:</strong> ${getScopeShortLabel()} • Cut Line: 80% (${Math.round(getCutlineThreshold())} pts) • Max: ${Math.round(getMaxPossible())} pts • Leader: ${(active.length ? active[0].name + ' (' + Math.round(active[0].score) + ' pts)' : 'TBD')}`;
             }
             renderPodium();
             renderTable();
@@ -7359,7 +7355,7 @@
                             </div>
                             <div class="podium-stats">
                                 <span>${d.sessionsAttended}/${d.totalSessions} Attended</span>
-                                <span>?</span>
+                                <span>•</span>
                                 <span>${d.completenessPct}% Logged</span>
                             </div>
                         </div>

@@ -7448,7 +7448,6 @@
                             </div>
                             <div class="driver-series">
                                 <span>${d.sessionsAttended}/${d.totalSessions} Sessions</span>
-                                ${d.isRemote ? (d.polarVerified ? `<span style="font-size: 10px; color: var(--cyan); font-family: var(--font-mono); font-weight: 600;">📡 Remote (Polar ✔)</span>` : `<span style="font-size: 10px; color: var(--red); font-family: var(--font-mono); font-weight: 600;">📡 Remote (Polar -5pt ⚠)</span>`) : ''}
                                 <div class="cutline-progress-wrap" title="${goalProgress}% toward 80% shirt goal">
                                     <div class="cutline-progress-bar ${isQualified ? 'qualified' : ''}" style="width: ${goalProgress}%;"></div>
                                 </div>
@@ -7490,7 +7489,6 @@
                         <div class="drawer-header">
                             <div class="drawer-title">
                                 <span>${d.name.toUpperCase()} — Granular Points & Departmental Breakdown</span>
-                                ${d.isRemote ? (d.polarVerified ? `<span style="font-size: 11px; color: var(--cyan); font-family: var(--font-mono);">📡 Two-a-Days Remote (Polar Verified ✔)</span>` : `<span style="font-size: 11px; color: var(--red); font-family: var(--font-mono);">📡 Two-a-Days Remote (Polar Missing -5pt ⚠)</span>`) : `<span style="font-size: 11px; color: var(--green); font-family: var(--font-mono);">🏢 TPC In-Gym Resident</span>`}
                             </div>
                             <div style="display: flex; gap: 8px;">
                                 <button class="btn" style="padding: 2px 8px; font-size: 10px;" onclick="openDriverMobileDirect(${d.pos})">📱 Open Mobile View</button>

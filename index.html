@@ -1782,7 +1782,7 @@
                         <span style="font-size: 14px;">🖼️</span>
                         <div>
                             <div>Export 1-Page Canva Slide (PNG)</div>
-                            <div class="dropdown-item-desc">1920×1080 single-slide layout for weight room TV</div>
+                            <div class="dropdown-item-desc">3840×2160 4K single-slide layout for weight room TV & Canva</div>
                         </div>
                     </div>
                     <div class="dropdown-item" onclick="openExportModal(); closeAllDropdowns();">
@@ -7950,6 +7950,9 @@
                 alert("html2canvas library is loading or offline.");
                 return;
             }
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (_) {}
+            }
             const maxPts = Math.round(getMaxPossible());
             const cutPts = Math.round(getCutlineThreshold());
             const activeExport = getActiveDrivers();
@@ -7959,6 +7962,9 @@
 
             const qualifiedCount = activeExport.filter(x => Math.round(x.score) >= cutPts).length;
             const belowCount = activeExport.length - qualifiedCount;
+            const badgeText = currentScope === 'w1'
+                ? 'WEEK 1 RECAP • NOV 30 – DEC 6'
+                : (currentScope === 'w2' ? 'WEEK 2 • DEC 7 – DEC 13' : 'OVERALL • THROUGH WEEK 2');
 
             let rowsHtml = '';
             let cutRendered = false;
@@ -7968,14 +7974,18 @@
                 const qual = sc >= cutPts;
                 if (!cutRendered && !qual) {
                     rowsHtml += `
-                        <div style="height: 34px; background: linear-gradient(90deg, rgba(252,198,0,0.14) 0%, rgba(239,68,68,0.10) 100%); border-top: 2px dashed #fcc600; border-bottom: 2px dashed #fcc600; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 700; color: #fcc600; letter-spacing: 1px;">
-                            <span>⚡ 2026 OFF-SEASON T-SHIRT CUT LINE — 80% THRESHOLD (${cutPts} PTS • WEEK ${currentWeek})</span>
-                            <span style="display: flex; gap: 14px; font-size: 12px;"><span style="color: #10b981;">▲ ${qualifiedCount} QUALIFYING</span><span style="color: #ef4444;">${belowCount} BELOW CUT LINE ▼</span></span>
+                        <div style="height: 38px; background: linear-gradient(90deg, rgba(252,198,0,0.14) 0%, rgba(239,68,68,0.10) 100%); border-top: 2px dashed #fcc600; border-bottom: 2px dashed #fcc600; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 700; color: #fcc600; letter-spacing: 1px;">
+                            <span>⚡ 2026 OFF-SEASON T-SHIRT CUT LINE — 80% THRESHOLD (${cutPts} PTS • ${getScopeShortLabel()})</span>
+                            <span style="display: flex; gap: 14px; font-size: 14px;"><span style="color: #10b981;">▲ ${qualifiedCount} QUALIFYING</span><span style="color: #ef4444;">${belowCount} BELOW CUT LINE ▼</span></span>
                         </div>`;
                     cutRendered = true;
                 }
                 const isP1 = d.pos === 1;
                 const attPct = d.totalSessions > 0 ? Math.round((d.sessionsAttended / d.totalSessions) * 100) : 0;
+                const fidPct = Math.round(d.completenessPct || 0);
+                const compHtml = (fidPct === 0 && d.sessionsAttended > 0)
+                    ? '<span style="color: #6b7280;">—</span>'
+                    : `${fidPct}%`;
                 const paceHtml = qual
                     ? `<span style="color: #10b981;">✔ +${sc - cutPts} pts</span>`
                     : `<span style="color: #ef4444;">Needs +${cutPts - sc}</span>`;
@@ -7983,14 +7993,14 @@
                     ? `<span style="color: #fcc600; font-family: 'Chakra Petch', sans-serif;">LEADER</span>`
                     : `<span>${gap}</span>`;
                 rowsHtml += `
-                    <div style="flex: 1; display: grid; grid-template-columns: 80px minmax(360px, 1.8fr) 180px 170px 150px 180px 170px; align-items: center; padding: 0 28px; border-bottom: 1px solid rgba(35,40,52,0.8); background: ${isP1 ? 'rgba(252,198,0,0.06)' : (!qual ? 'rgba(239,68,68,0.03)' : 'transparent')}; ${isP1 ? 'border-left: 4px solid #fcc600;' : ''}">
-                        <div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 19px; color: ${isP1 ? '#fcc600' : '#9ca3af'};">P${d.pos}</div>
-                        <div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 0.6px; color: #fff;">${d.name.toUpperCase()}</div>
-                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700;">${paceHtml}</div>
-                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;"><span style="font-size: 20px; color: #fcc600;">${sc}</span><span style="font-size: 13px; color: #8e96a8; margin-left: 3px;">/${maxPts}</span></div>
-                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #d1d5db;">${gapHtml}</div>
-                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #d1d5db;">${attPct}% (${d.sessionsAttended}/${d.totalSessions})</div>
-                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #d1d5db;">${Math.round(d.completenessPct)}%</div>
+                    <div style="flex: 1; display: grid; grid-template-columns: 84px minmax(360px, 1.7fr) 195px 185px 155px 195px 215px; align-items: center; padding: 0 28px; border-bottom: 1px solid rgba(35,40,52,0.8); background: ${isP1 ? 'rgba(252,198,0,0.06)' : (!qual ? 'rgba(239,68,68,0.03)' : 'transparent')}; ${isP1 ? 'border-left: 4px solid #fcc600;' : ''}">
+                        <div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 22px; color: ${isP1 ? '#fcc600' : '#9ca3af'};">P${d.pos}</div>
+                        <div style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: 0.6px; color: #fff;">${d.name.toUpperCase()}</div>
+                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;">${paceHtml}</div>
+                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;"><span style="font-size: 25px; color: #fcc600;">${sc}</span><span style="font-size: 16px; color: #8e96a8; margin-left: 3px;">/${maxPts}</span></div>
+                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #d1d5db;">${gapHtml}</div>
+                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 19px; color: #d1d5db;">${attPct}% (${d.sessionsAttended}/${d.totalSessions})</div>
+                        <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 19px; color: #d1d5db;">${compHtml}</div>
                     </div>`;
             });
 
@@ -8002,16 +8012,15 @@
                         <img src="${logoSrc}" style="height: 44px; width: auto;">
                         <div>
                             <div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: 1.5px; text-transform: uppercase; color: #fff;">Driver <span style="color: #fcc600;">Standings</span></div>
-                            <div style="font-size: 13px; color: #8e96a8; margin-top: 4px; letter-spacing: 0.6px;">Off-Season Two-a-Days</div>
+                            <div style="font-size: 14px; color: #8e96a8; margin-top: 4px; letter-spacing: 0.6px;">Off-Season Two-a-Days</div>
                         </div>
                     </div>
-                    <div style="display: flex; gap: 12px; align-items: center; font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 700;">
-                        <div style="background: #151821; border: 1px solid #2f3647; padding: 7px 14px; border-radius: 6px;">WEEK ${currentWeek} • MAX ${maxPts} PTS</div>
-                        <div style="background: rgba(252,198,0,0.08); border: 1px solid #fcc600; color: #fcc600; padding: 7px 14px; border-radius: 6px;">⚡ 80% CUT LINE = ${cutPts} PTS</div>
+                    <div style="display: flex; gap: 12px; align-items: center; font-family: 'Chakra Petch', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0.8px;">
+                        <div style="background: rgba(252,198,0,0.08); border: 1.5px solid #fcc600; color: #fcc600; padding: 10px 20px; border-radius: 8px;">${badgeText}</div>
                     </div>
                 </div>
                 <div style="flex: 1; background: #12141a; border: 1px solid #232834; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;">
-                    <div style="height: 40px; display: grid; grid-template-columns: 80px minmax(360px, 1.8fr) 180px 170px 150px 180px 170px; align-items: center; padding: 0 28px; background: #101217; border-bottom: 2px solid #232834; font-family: 'Chakra Petch', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8e96a8;">
+                    <div style="height: 40px; display: grid; grid-template-columns: 84px minmax(360px, 1.7fr) 195px 185px 155px 195px 215px; align-items: center; padding: 0 28px; background: #101217; border-bottom: 2px solid #232834; font-family: 'Chakra Petch', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8e96a8;">
                         <div>Pos</div><div>Driver</div><div style="text-align:right;">Cut-Line Pace</div><div style="text-align:right;">Score</div><div style="text-align:right;">Interval</div><div style="text-align:right;">Attendance</div><div style="text-align:right;">Form Completeness</div>
                     </div>
                     <div style="flex: 1; display: flex; flex-direction: column;">${rowsHtml}</div>
@@ -8019,9 +8028,10 @@
             `;
             document.body.appendChild(wrapper);
             try {
-                const canvas = await html2canvas(wrapper, { width: 1920, height: 1080, scale: 1, backgroundColor: '#090a0d', useCORS: true, logging: false });
+                const canvas = await html2canvas(wrapper, { width: 1920, height: 1080, scale: 2, backgroundColor: '#090a0d', useCORS: true, logging: false });
                 const link = document.createElement('a');
-                link.download = `TPC_Driver_Standings_Canva_W${currentWeek}.png`;
+                const fileScope = currentScope === 'w1' ? 'W1' : (currentScope === 'w2' ? 'W2' : 'Overall');
+                link.download = `TPC_Driver_Standings_Canva_${fileScope}_4K.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             } finally {

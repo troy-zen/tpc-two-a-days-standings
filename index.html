@@ -1633,7 +1633,16 @@
             font-size: 11px;
             color: #e2e8f0;
         }
-        .cal-badge-warn { color: #fbbf24; font-size: 10px; font-weight: 700; }
+        .cal-badge-warn {
+            color: #fbbf24;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
 
         .cal-popover {
             position: fixed;
@@ -1835,13 +1844,6 @@
                         <div>
                             <div>Export 1-Page Canva Slide (PNG)</div>
                             <div class="dropdown-item-desc">3840×2160 4K single-slide layout for weight room TV & Canva</div>
-                        </div>
-                    </div>
-                    <div class="dropdown-item" onclick="openExportModal(); closeAllDropdowns();">
-                        <span style="font-size: 14px;">📸</span>
-                        <div>
-                            <div>Export TV Slides (PNG)</div>
-                            <div class="dropdown-item-desc">Single slide or batch of all 7 series</div>
                         </div>
                     </div>
                     <div class="dropdown-item" onclick="openTeamworksModal(); closeAllDropdowns();">
@@ -4090,14 +4092,14 @@
                         "sessionType": "Lift",
                         "location": "TPC: Weight Room",
                         "mode": "in_person",
-                        "formPct": 0.0,
+                        "formPct": 100.0,
                         "hrVerified": false,
                         "isMakeup": false,
                         "category": "sc_default",
                         "isGroupBlock": false,
                         "amsMatched": false,
-                        "needsVerification": true,
-                        "notes": "Whiteboard / Calendar only (verify completeness)"
+                        "needsVerification": false,
+                        "notes": "TPC: Weight Room"
             },
             {
                         "id": "sc-2026-12-07-0830-gio-ruggiero",
@@ -4230,14 +4232,14 @@
                         "sessionType": "Conditioning",
                         "location": "TPC: Weight Room, CONDITIONING",
                         "mode": "in_person",
-                        "formPct": 0.0,
+                        "formPct": 100.0,
                         "hrVerified": false,
                         "isMakeup": false,
                         "category": "sc_default",
                         "isGroupBlock": false,
                         "amsMatched": false,
-                        "needsVerification": true,
-                        "notes": "Whiteboard / Calendar only (verify completeness)"
+                        "needsVerification": false,
+                        "notes": "TPC: Weight Room, CONDITIONING"
             },
             {
                         "id": "sc-2026-12-07-1300-julian-dacosta",
@@ -4874,76 +4876,76 @@
                         "recoveryPts": 13.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 162.0,
+                        "attendancePts": 60.0,
                         "sessionsAttended": 6,
                         "totalSessions": 6,
-                        "completenessPct": 0.0,
-                        "completenessPts": 0.0,
+                        "completenessPct": 100.0,
+                        "completenessPts": 102.0,
                         "pips": [
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial"
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full"
                         ],
                         "sessions": [
                                     {
                                                 "date": "Mon 11/30",
-                                                "title": "Remote Conditioning 1 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Conditioning 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Mon 11/30",
-                                                "title": "Remote Lift 1 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Lift 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Tue 12/01",
-                                                "title": "Remote Conditioning 2 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Conditioning 2 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Tue 12/01",
-                                                "title": "Remote Lift 2 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Lift 2 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Thu 12/03",
-                                                "title": "Remote Conditioning 3 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Conditioning 3 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Thu 12/03",
-                                                "title": "Remote Lift 3 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Lift 3 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     }
                         ],
-                        "isRemote": true,
+                        "isRemote": false,
                         "polarVerified": true,
                         "coachNote": ""
             },
@@ -5505,6 +5507,52 @@
             {
                         "pos": 1,
                         "car": "",
+                        "name": "Dawson Sutton",
+                        "series": "DEVELOPMENT",
+                        "token": "ds_f78a",
+                        "score": 54.0,
+                        "maxScore": 295.0,
+                        "gap": 0.0,
+                        "scPts": 54.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 34.0,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 2,
+                        "car": "",
                         "name": "Jaxon Bell",
                         "series": "GT4",
                         "token": "jb_10bd",
@@ -5549,7 +5597,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 2,
+                        "pos": 3,
                         "car": "",
                         "name": "Julian DaCosta",
                         "series": "ARCA",
@@ -5595,7 +5643,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 3,
+                        "pos": 4,
                         "car": "",
                         "name": "Westin Workman",
                         "series": "GT4",
@@ -5641,7 +5689,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 4,
+                        "pos": 5,
                         "car": "",
                         "name": "Kiko Porto",
                         "series": "GT4",
@@ -5687,7 +5735,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 5,
+                        "pos": 6,
                         "car": "",
                         "name": "Brent Crews",
                         "series": "NASCAR O'Reilly",
@@ -5733,7 +5781,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 6,
+                        "pos": 7,
                         "car": "",
                         "name": "Gio Ruggiero",
                         "series": "NASCAR Truck",
@@ -5779,7 +5827,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 7,
+                        "pos": 8,
                         "car": "",
                         "name": "Ethan Tovo",
                         "series": "Late Model",
@@ -5825,7 +5873,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 8,
+                        "pos": 9,
                         "car": "",
                         "name": "Jackson Tovo",
                         "series": "Late Model",
@@ -5871,7 +5919,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 9,
+                        "pos": 10,
                         "car": "",
                         "name": "Ben Barnicoat",
                         "series": "GT3",
@@ -5907,7 +5955,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 10,
+                        "pos": 11,
                         "car": "",
                         "name": "Blaine Perkins",
                         "series": "DEVELOPMENT",
@@ -5943,7 +5991,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 11,
+                        "pos": 12,
                         "car": "",
                         "name": "Kaz Grala",
                         "series": "Reserve Driver",
@@ -5979,7 +6027,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 12,
+                        "pos": 13,
                         "car": "",
                         "name": "Kyle Steckly",
                         "series": "Late Model",
@@ -6015,7 +6063,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 13,
+                        "pos": 14,
                         "car": "",
                         "name": "Sammy Smith",
                         "series": "NASCAR Xfinity",
@@ -6027,26 +6075,26 @@
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 27.0,
+                        "attendancePts": 10.0,
                         "sessionsAttended": 1,
                         "totalSessions": 6,
-                        "completenessPct": 0.0,
-                        "completenessPts": 0.0,
+                        "completenessPct": 100.0,
+                        "completenessPts": 17.0,
                         "pips": [
-                                    "partial"
+                                    "full"
                         ],
                         "sessions": [
                                     {
                                                 "date": "Mon 12/07",
-                                                "title": "Remote Running 12/07 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Running 12/07 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     }
                         ],
-                        "isRemote": true,
+                        "isRemote": false,
                         "polarVerified": true,
                         "coachNote": ""
             }
@@ -6595,86 +6643,86 @@
                         "recoveryPts": 13.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 189.0,
+                        "attendancePts": 70.0,
                         "sessionsAttended": 7,
                         "totalSessions": 12,
-                        "completenessPct": 0.0,
-                        "completenessPts": 0.0,
+                        "completenessPct": 100.0,
+                        "completenessPts": 119.0,
                         "pips": [
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial",
-                                    "partial"
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full"
                         ],
                         "sessions": [
                                     {
                                                 "date": "Mon 11/30",
-                                                "title": "Remote Conditioning 1 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Conditioning 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Mon 11/30",
-                                                "title": "Remote Lift 1 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Lift 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Tue 12/01",
-                                                "title": "Remote Conditioning 2 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Conditioning 2 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Tue 12/01",
-                                                "title": "Remote Lift 2 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Lift 2 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Thu 12/03",
-                                                "title": "Remote Conditioning 3 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Conditioning 3 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Thu 12/03",
-                                                "title": "Remote Lift 3 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Lift 3 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     },
                                     {
                                                 "date": "Mon 12/07",
-                                                "title": "Remote Running 12/07 (Calendar)",
-                                                "fidelityPct": 0.0,
-                                                "basePts": 27.0,
-                                                "cardPts": 0.0,
+                                                "title": "Running 12/07 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
                                     }
                         ],
-                        "isRemote": true,
+                        "isRemote": false,
                         "polarVerified": true,
                         "coachNote": ""
             },
@@ -7067,6 +7115,52 @@
             {
                         "pos": 13,
                         "car": "",
+                        "name": "Dawson Sutton",
+                        "series": "DEVELOPMENT",
+                        "token": "ds_f78a",
+                        "score": 54.0,
+                        "maxScore": 590.0,
+                        "gap": -308.3,
+                        "scPts": 54.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 12,
+                        "completenessPct": 100.0,
+                        "completenessPts": 34.0,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 14,
+                        "car": "",
                         "name": "Jake Bollman",
                         "series": "ARCA",
                         "token": "jb_5278",
@@ -7111,7 +7205,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 14,
+                        "pos": 15,
                         "car": "",
                         "name": "John Hunter Nemechek",
                         "series": "NASCAR Cup",
@@ -7157,7 +7251,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 15,
+                        "pos": 16,
                         "car": "",
                         "name": "Kaz Grala",
                         "series": "Reserve Driver",
@@ -7203,7 +7297,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 16,
+                        "pos": 17,
                         "car": "",
                         "name": "Kaden Honeycutt",
                         "series": "NASCAR Truck",
@@ -7259,7 +7353,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 17,
+                        "pos": 18,
                         "car": "",
                         "name": "Gavan Boschele",
                         "series": "ARCA",
@@ -7305,7 +7399,7 @@
                         "coachNote": ""
             },
             {
-                        "pos": 18,
+                        "pos": 19,
                         "car": "",
                         "name": "Jade Avedisian",
                         "series": "Late Model",
@@ -8632,7 +8726,7 @@
             const leftMetric = isRemote
                 ? `<span style="color:${ev.hrVerified ? 'var(--green)' : 'var(--red)'};">${ev.hrVerified ? '✔ HR' : '✘ HR'}</span>`
                 : (ev.needsVerification && !calOverrides[ev.id]
-                    ? `<span class="cal-badge-warn">⚠ Verify %</span>`
+                    ? `<span class="cal-badge-warn">\u26a0 VERIFY %</span>`
                     : `<span style="color:${getFormCompletenessColor(ev.formPct || 0)};font-weight:700;">${Math.round(ev.formPct || 0)}% Form</span>`);
 
             return `

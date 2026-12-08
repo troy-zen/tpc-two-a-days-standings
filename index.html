@@ -8148,6 +8148,9 @@
 
             const qualifiedCount = activeExport.filter(x => Math.round(x.score) >= cutPts).length;
             const belowCount = activeExport.length - qualifiedCount;
+            const exportDateIso = getTodayEasternIso();
+            const exportDateParts = exportDateIso.split('-').map(Number);
+            const exportDateLabel = new Date(exportDateParts[0], exportDateParts[1] - 1, exportDateParts[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             const badgeText = currentScope === 'w1'
                 ? 'WEEK 1 RECAP • NOV 30 – DEC 6'
                 : (currentScope === 'w2' ? 'WEEK 2 • DEC 7 – DEC 13' : 'OVERALL • THROUGH WEEK 2');
@@ -8198,7 +8201,7 @@
                         <img src="${logoSrc}" style="height: 44px; width: auto;">
                         <div>
                             <div style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: 1.5px; text-transform: uppercase; color: #fff;">Driver <span style="color: #fcc600;">Standings</span></div>
-                            <div style="font-size: 14px; color: #8e96a8; margin-top: 4px; letter-spacing: 0.6px;">Off-Season Two-a-Days</div>
+                            <div style="font-size: 14px; color: #8e96a8; margin-top: 4px; letter-spacing: 0.6px;">Off-Season Two-a-Days • Exported ${exportDateLabel}</div>
                         </div>
                     </div>
                     <div style="display: flex; gap: 12px; align-items: center; font-family: 'Chakra Petch', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: 0.8px;">
@@ -8217,7 +8220,7 @@
                 const canvas = await html2canvas(wrapper, { width: 1920, height: 1080, scale: 2, backgroundColor: '#090a0d', useCORS: true, logging: false });
                 const link = document.createElement('a');
                 const fileScope = currentScope === 'w1' ? 'W1' : (currentScope === 'w2' ? 'W2' : 'Overall');
-                link.download = `TPC_Driver_Standings_Canva_${fileScope}_4K.png`;
+                link.download = `TPC_Driver_Standings_Canva_${fileScope}_${exportDateIso}_4K.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             } finally {
@@ -9071,7 +9074,28 @@
                 byAthlete[ev.athlete].push(ev);
             });
 
+            const extraGroupPts = {};
+            Object.entries(calOverrides).forEach(([evId, ov]) => {
+                if (!Array.isArray(ov.attendees)) return;
+                const dateMatch = evId.match(/(\d{4}-\d{2}-\d{2})/);
+                const evDate = dateMatch ? dateMatch[1] : '';
+                if (!evDate || evDate < minDate || evDate > maxDate) return;
+                ov.attendees.forEach(name => {
+                    if (!extraGroupPts[name]) extraGroupPts[name] = { usg: 0, yoga: 0, comp: 0 };
+                    if (evId.startsWith('group-usg-')) extraGroupPts[name].usg += 25;
+                    else if (evId.startsWith('group-yoga-')) extraGroupPts[name].yoga += 10;
+                    else if (evId.startsWith('group-comp-')) extraGroupPts[name].comp += 20;
+                });
+            });
+
             dataset.forEach(d => {
+                const grp = extraGroupPts[d.name];
+                if (grp) {
+                    if (grp.usg) d.hydrationPts = Math.min(100 * weekLimit, (d.hydrationPts || 0) + grp.usg);
+                    if (grp.yoga) d.recoveryPts = Math.min(13 * weekLimit, (d.recoveryPts || 0) + grp.yoga);
+                    if (grp.comp) d.compPts = Math.min(20 * weekLimit, (d.compPts || 0) + grp.comp);
+                    d.score = Math.round((d.scPts + d.recoveryPts + d.compPts + d.hydrationPts) * 100) / 100;
+                }
                 const evs = byAthlete[d.name];
                 if (!evs || !evs.length) return;
                 if (!evs.some(e => Boolean(calOverrides[e.id]))) return;

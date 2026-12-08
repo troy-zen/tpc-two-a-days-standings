@@ -1705,6 +1705,51 @@
             cursor: pointer;
         }
         .cal-check-row input { width: 16px; height: 16px; accent-color: var(--gold); }
+
+        .overall-podium-panel {
+            background: linear-gradient(180deg, rgba(252, 198, 0, 0.06) 0%, rgba(16, 19, 26, 0.96) 100%);
+            border: 1px solid #2a3140;
+            border-top: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 14px 18px 16px 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        .overall-podium-hdr {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .board-scope-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            padding: 10px 14px;
+            background: rgba(18, 20, 26, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .board-scope-title {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #e5e7eb;
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
@@ -1776,12 +1821,8 @@
             </svg>
             Rules &amp; Scoring
             </button>
-        <div class="filter-group">
-            <div class="week-selector-group">
-                <button class="week-btn active" id="weekBtn1" onclick="selectWeek(1)">Week 1 (295)</button>
-                <button class="week-btn" id="weekBtn2" onclick="selectWeek(2)">Week 2 (590)</button>
-                <button class="week-btn" id="weekBtn3" disabled title="Week 3 has not started yet" style="opacity: 0.35; cursor: not-allowed; pointer-events: none;">Week 3 (885)</button>
-            </div>
+        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">
+            80% Qualifying Threshold ? Cumulative Season Standings
         </div>
     </div>
 
@@ -1826,10 +1867,29 @@
     <!-- Main Desktop / Gym Display Content -->
     <main class="main-container" id="mainDashboardView">
 
-        <!-- Top 3 Leaders / Podium Strip -->
-        <section class="podium-grid" id="podiumStrip">
-            <!-- Dynamically populated -->
+        <!-- Overall Championship Podium (Constant Across Weekly Views) -->
+        <section class="overall-podium-panel">
+            <div class="overall-podium-hdr">
+                <span style="color: var(--gold);">?? Overall Championship Podium ? Cumulative Through Week 2</span>
+                <span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 11px;">Season Max: 590 PTS ? Cut Line: 472 PTS</span>
+            </div>
+            <div class="podium-grid" id="podiumStrip" style="margin-bottom: 0;">
+                <!-- Dynamically populated from cumulative overall standings -->
+            </div>
         </section>
+
+        <!-- Weekly / Overall Leaderboard Breakdown Switcher -->
+        <div class="board-scope-bar">
+            <div class="board-scope-title" id="boardScopeTitle">
+                ?? Overall Cumulative Standings ? Through Week 2 (590 Max)
+            </div>
+            <div class="week-selector-group">
+                <button class="week-btn active" id="scopeBtnOverall" onclick="selectViewScope('overall')">Overall (590)</button>
+                <button class="week-btn" id="scopeBtnW1" onclick="selectViewScope('w1')">Week 1 (295)</button>
+                <button class="week-btn" id="scopeBtnW2" onclick="selectViewScope('w2')">Week 2 (295)</button>
+                <button class="week-btn" id="scopeBtnW3" disabled title="Week 3 has not started yet" style="opacity: 0.35; cursor: not-allowed; pointer-events: none;">Week 3 (295)</button>
+            </div>
+        </div>
 
         <!-- NASCAR Timing & Scoring Board -->
         <section class="board-container">
@@ -5353,6 +5413,556 @@
             }
 ];
 
+        const DRIVERS_DATA_W2_ONLY = [
+            {
+                        "pos": 1,
+                        "car": "",
+                        "name": "Jaxon Bell",
+                        "series": "GT4",
+                        "token": "jb_10bd",
+                        "score": 54.0,
+                        "maxScore": 295.0,
+                        "gap": 0.0,
+                        "scPts": 54.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 34.0,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 2,
+                        "car": "",
+                        "name": "Julian DaCosta",
+                        "series": "ARCA",
+                        "token": "jd_cc81",
+                        "score": 54.0,
+                        "maxScore": 295.0,
+                        "gap": 0.0,
+                        "scPts": 54.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 34.0,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 3,
+                        "car": "",
+                        "name": "Westin Workman",
+                        "series": "GT4",
+                        "token": "ww_9b42",
+                        "score": 54.0,
+                        "maxScore": 295.0,
+                        "gap": 0.0,
+                        "scPts": 54.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 34.0,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 4,
+                        "car": "",
+                        "name": "Kiko Porto",
+                        "series": "GT4",
+                        "token": "kp_cc2b",
+                        "score": 52.86,
+                        "maxScore": 295.0,
+                        "gap": -1.1,
+                        "scPts": 52.86,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 96.6,
+                        "completenessPts": 32.9,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 93.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 15.9,
+                                                "totalPts": 25.9,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 5,
+                        "car": "",
+                        "name": "Brent Crews",
+                        "series": "NASCAR O'Reilly",
+                        "token": "bc_6d14",
+                        "score": 51.74,
+                        "maxScore": 295.0,
+                        "gap": -2.3,
+                        "scPts": 51.74,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 93.3,
+                        "completenessPts": 31.7,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 86.7,
+                                                "basePts": 10.0,
+                                                "cardPts": 14.7,
+                                                "totalPts": 24.7,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 6,
+                        "car": "",
+                        "name": "Gio Ruggiero",
+                        "series": "NASCAR Truck",
+                        "token": "gr_3e59",
+                        "score": 51.74,
+                        "maxScore": 295.0,
+                        "gap": -2.3,
+                        "scPts": 51.74,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 93.3,
+                        "completenessPts": 31.7,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 86.7,
+                                                "basePts": 10.0,
+                                                "cardPts": 14.7,
+                                                "totalPts": 24.7,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 7,
+                        "car": "",
+                        "name": "Ethan Tovo",
+                        "series": "Late Model",
+                        "token": "et_94ca",
+                        "score": 50.6,
+                        "maxScore": 295.0,
+                        "gap": -3.4,
+                        "scPts": 50.6,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 90.0,
+                        "completenessPts": 30.6,
+                        "pips": [
+                                    "full",
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 80.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.6,
+                                                "totalPts": 23.6,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 8,
+                        "car": "",
+                        "name": "Jackson Tovo",
+                        "series": "Late Model",
+                        "token": "jt_0329",
+                        "score": 46.06,
+                        "maxScore": 295.0,
+                        "gap": -7.9,
+                        "scPts": 46.06,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 76.6,
+                        "completenessPts": 26.1,
+                        "pips": [
+                                    "full",
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 53.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 9.1,
+                                                "totalPts": 19.1,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 9,
+                        "car": "",
+                        "name": "Ben Barnicoat",
+                        "series": "GT3",
+                        "token": "bb_337e",
+                        "score": 27.0,
+                        "maxScore": 295.0,
+                        "gap": -27.0,
+                        "scPts": 27.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 10.0,
+                        "sessionsAttended": 1,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 17.0,
+                        "pips": [
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 10,
+                        "car": "",
+                        "name": "Blaine Perkins",
+                        "series": "DEVELOPMENT",
+                        "token": "bp_2d75",
+                        "score": 27.0,
+                        "maxScore": 295.0,
+                        "gap": -27.0,
+                        "scPts": 27.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 10.0,
+                        "sessionsAttended": 1,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 17.0,
+                        "pips": [
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 11,
+                        "car": "",
+                        "name": "Kaz Grala",
+                        "series": "Reserve Driver",
+                        "token": "kg_0d77",
+                        "score": 27.0,
+                        "maxScore": 295.0,
+                        "gap": -27.0,
+                        "scPts": 27.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 10.0,
+                        "sessionsAttended": 1,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 17.0,
+                        "pips": [
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 12,
+                        "car": "",
+                        "name": "Kyle Steckly",
+                        "series": "Late Model",
+                        "token": "ks_c22c",
+                        "score": 27.0,
+                        "maxScore": 295.0,
+                        "gap": -27.0,
+                        "scPts": 27.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 10.0,
+                        "sessionsAttended": 1,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 17.0,
+                        "pips": [
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": "Below 80% cut line. Needs points from makeups and hydration consistency."
+            },
+            {
+                        "pos": 13,
+                        "car": "",
+                        "name": "Sammy Smith",
+                        "series": "NASCAR Xfinity",
+                        "token": "ss_0747",
+                        "score": 27.0,
+                        "maxScore": 295.0,
+                        "gap": -27.0,
+                        "scPts": 27.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 27.0,
+                        "sessionsAttended": 1,
+                        "totalSessions": 6,
+                        "completenessPct": 0.0,
+                        "completenessPts": 0.0,
+                        "pips": [
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Remote Running 12/07 (Calendar)",
+                                                "fidelityPct": 0.0,
+                                                "basePts": 27.0,
+                                                "cardPts": 0.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": true,
+                        "polarVerified": true,
+                        "coachNote": "Unable to confirm form completeness. Data unavailable in Teamworks S&C report."
+            }
+];
         const DRIVERS_DATA_W2 = [
             {
                         "pos": 1,
@@ -6644,40 +7254,63 @@
             }
 ];
         // Global State & Scoring Constants (CQ 295 pt System)
-        let currentWeek = 1;
+        let currentScope = 'overall'; // 'overall' | 'w1' | 'w2'
+        let currentWeek = 2; // Multiplier for denominator max (2 for overall, 1 for single-week views)
         const WEEKLY_MAX_PTS = 295.0;
         const CUTLINE_RATIO = 0.80; // 80.0% qualifying cut line
 
         function getMaxPossible() {
-            return WEEKLY_MAX_PTS * currentWeek;
+            return WEEKLY_MAX_PTS * (currentScope === 'overall' ? 2 : 1);
         }
 
         function getCutlineThreshold() {
             return getMaxPossible() * CUTLINE_RATIO;
         }
+
+        function getOverallDrivers() {
+            return DRIVERS_DATA_W2.length ? DRIVERS_DATA_W2 : DRIVERS_DATA;
+        }
+
         function getActiveDrivers() {
-            return (currentWeek === 2 && DRIVERS_DATA_W2.length) ? DRIVERS_DATA_W2 : DRIVERS_DATA;
+            if (currentScope === 'w1') return DRIVERS_DATA;
+            if (currentScope === 'w2') return DRIVERS_DATA_W2_ONLY;
+            return getOverallDrivers();
+        }
+
+        function getScopeShortLabel() {
+            if (currentScope === 'w1') return 'WEEK 1';
+            if (currentScope === 'w2') return 'WEEK 2';
+            return 'OVERALL (W1?W2)';
         }
 
         let currentFilter = 'ALL';
         let expandedDrivers = new Set();
         let formColumnHidden = false;
-        let selectedMobileDriverPos = 2; // Default to Isabella Robusto
+        let selectedMobileDriverPos = 2;
 
-        function selectWeek(weekNum) {
-            if (weekNum === 3) return;
-            currentWeek = weekNum;
-            document.querySelectorAll('.week-btn').forEach((b, idx) => {
-                if (idx + 1 === weekNum) b.classList.add('active');
-                else b.classList.remove('active');
+        function selectViewScope(scope) {
+            if (scope === 'w3') return;
+            currentScope = scope;
+            currentWeek = (scope === 'overall') ? 2 : 1;
+            const btnMap = { overall: 'scopeBtnOverall', w1: 'scopeBtnW1', w2: 'scopeBtnW2' };
+            Object.entries(btnMap).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('active', k === scope);
             });
+            const titleEl = document.getElementById('boardScopeTitle');
+            if (titleEl) {
+                if (scope === 'w1') titleEl.textContent = '?? Week 1 Points Breakdown ? Nov 30 ? Dec 6 (295 Max)';
+                else if (scope === 'w2') titleEl.textContent = '?? Week 2 Points Breakdown ? Dec 7 ? Dec 13 (295 Max)';
+                else titleEl.textContent = '?? Overall Cumulative Standings ? Through Week 2 (590 Max)';
+            }
             const pill = document.getElementById('cutlineRulePill');
             if (pill) {
-                pill.innerText = `⚡ 80% Cut Line = ${Math.round(getCutlineThreshold())} pts (W${currentWeek})`;
+                pill.innerText = `? 80% Cut Line = ${Math.round(getCutlineThreshold())} pts (${getScopeShortLabel()})`;
             }
             const ticker = document.getElementById('tickerText');
             if (ticker) {
-                ticker.innerHTML = `<strong>OFF-SEASON S&C:</strong> Week ${currentWeek} • Cohort: 19 Drivers • Cut Line: 80% (${Math.round(getCutlineThreshold())} pts) • Max: ${Math.round(getMaxPossible())} pts • Leader: ${(getActiveDrivers().length ? getActiveDrivers()[0].name + ' (' + Math.round(getActiveDrivers()[0].score) + ' pts)' : 'TBD')}`;
+                const active = getActiveDrivers();
+                ticker.innerHTML = `<strong>OFF-SEASON S&C:</strong> ${getScopeShortLabel()} ? Cut Line: 80% (${Math.round(getCutlineThreshold())} pts) ? Max: ${Math.round(getMaxPossible())} pts ? Leader: ${(active.length ? active[0].name + ' (' + Math.round(active[0].score) + ' pts)' : 'TBD')}`;
             }
             renderPodium();
             renderTable();
@@ -6701,15 +7334,16 @@
             "Thu AM (Full Body Armor)"
         ];
 
-        // Render Top 3 Leaders (Podium)
+        // Render Top 3 Overall Leaders (Constant Podium)
         function renderPodium() {
             const strip = document.getElementById('podiumStrip');
-            const active = getActiveDrivers();
-            if (!active.length) {
+            const overall = getOverallDrivers();
+            if (!overall.length) {
                 strip.innerHTML = '';
                 return;
             }
-            const top3 = active.slice(0, 3);
+            const overallMax = DRIVERS_DATA_W2.length ? 590 : 295;
+            const top3 = overall.slice(0, 3);
 
             let html = '';
             top3.forEach((d, idx) => {
@@ -6717,7 +7351,7 @@
                 const isP1 = idx === 0;
 
                 html += `
-                    <div class="podium-card ${isP1 ? 'p1' : ''}" onclick="toggleDriverRow(${d.pos}, event)">
+                    <div class="podium-card ${isP1 ? 'p1' : ''}" onclick="selectViewScope('overall')">
                         <div class="podium-rank">${rankText}</div>
                         <div class="podium-info">
                             <div class="podium-name">
@@ -6725,13 +7359,13 @@
                             </div>
                             <div class="podium-stats">
                                 <span>${d.sessionsAttended}/${d.totalSessions} Attended</span>
-                                <span>•</span>
+                                <span>?</span>
                                 <span>${d.completenessPct}% Logged</span>
                             </div>
                         </div>
                         <div class="podium-score">
                             <div class="podium-score-val">${Math.round(d.score)}</div>
-                            <div class="podium-score-max">/ ${Math.round(getMaxPossible())} PTS</div>
+                            <div class="podium-score-max">/ ${overallMax} PTS</div>
                         </div>
                     </div>
                 `;
@@ -8022,11 +8656,11 @@
             }
         }
 
-        function _recalcDataset(dataset, maxDate, weekLimit) {
+        function _recalcDataset(dataset, minDate, maxDate, weekLimit) {
             if (!dataset || !dataset.length || !Object.keys(calOverrides).length) return;
             const byAthlete = {};
             CALENDAR_EVENTS.map(getMergedCalEvent).forEach(ev => {
-                if (ev.isGroupBlock || !ev.athlete || ev.date < '2026-11-30' || ev.date > maxDate) return;
+                if (ev.isGroupBlock || !ev.athlete || ev.date < minDate || ev.date > maxDate) return;
                 if (!byAthlete[ev.athlete]) byAthlete[ev.athlete] = [];
                 byAthlete[ev.athlete].push(ev);
             });
@@ -8075,8 +8709,9 @@
 
         function recalculateStandingsFromCalendar() {
             if (!Object.keys(calOverrides).length) return;
-            _recalcDataset(DRIVERS_DATA, '2026-12-06', 1);
-            _recalcDataset(DRIVERS_DATA_W2, '2026-12-13', 2);
+            _recalcDataset(DRIVERS_DATA, '2026-11-23', '2026-12-06', 1);
+            _recalcDataset(DRIVERS_DATA_W2_ONLY, '2026-12-07', '2026-12-13', 1);
+            _recalcDataset(DRIVERS_DATA_W2, '2026-11-23', '2026-12-13', 2);
             renderPodium();
             renderTable();
         }

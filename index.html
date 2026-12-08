@@ -7761,6 +7761,14 @@
             grid.innerHTML = html;
         }
 
+        function getFormCompletenessColor(pct) {
+            const p = Number(pct || 0);
+            if (p >= 90) return '#34d399';
+            if (p >= 80) return '#facc15';
+            if (p >= 60) return '#fb923c';
+            return '#f87171';
+        }
+
         function renderCalCardHtml(ev) {
             if (ev.isGroupBlock) {
                 const count = (ev.attendees || []).length;
@@ -7785,7 +7793,7 @@
                 ? `<span style="color:${ev.hrVerified ? 'var(--green)' : 'var(--red)'};">${ev.hrVerified ? '✔ HR' : '✘ HR'}</span>`
                 : (ev.needsVerification && !calOverrides[ev.id]
                     ? `<span class="cal-badge-warn">⚠ Verify %</span>`
-                    : `<span>${Math.round(ev.formPct || 0)}% Form</span>`);
+                    : `<span style="color:${getFormCompletenessColor(ev.formPct || 0)};font-weight:700;">${Math.round(ev.formPct || 0)}% Form</span>`);
 
             return `
                 <div class="cal-card cal-cat-${ev.category}" onclick="openCalPopover('${ev.id}', this, event)">
@@ -7855,7 +7863,7 @@
                     <div class="cal-pop-row"><span class="cal-pop-lbl">Date &amp; Time</span><span class="cal-pop-val">${ev.date} • ${ev.startTime}</span></div>
                     <div class="cal-pop-row"><span class="cal-pop-lbl">Session Type</span><span class="cal-pop-val">${ev.sessionType}</span></div>
                     <div class="cal-pop-row"><span class="cal-pop-lbl">Mode</span><span class="cal-pop-val">${modeLabel}</span></div>
-                    <div class="cal-pop-row"><span class="cal-pop-lbl">Form Completeness</span><span class="cal-pop-val">${compLabel}</span></div>
+                    <div class="cal-pop-row"><span class="cal-pop-lbl">Form Completeness</span><span class="cal-pop-val" style="${ev.mode !== 'remote' ? 'color:' + getFormCompletenessColor(ev.formPct || 0) : ''}">${compLabel}</span></div>
                     <div class="cal-pop-row"><span class="cal-pop-lbl">HR Verified</span><span class="cal-pop-val">${hrLabel}</span></div>
                     <div class="cal-pop-row"><span class="cal-pop-lbl">Make-Up</span><span class="cal-pop-val">${ev.isMakeup ? 'Yes' : 'No'}</span></div>
                     <div class="cal-pop-row" style="border-bottom:none;"><span class="cal-pop-lbl">Points</span><span class="cal-pop-val" style="color:var(--gold);">${pts} pts</span></div>

@@ -3628,10 +3628,6 @@
                                                 "formPct": null
                                     },
                                     {
-                                                "athlete": "Stephanie Fernandes",
-                                                "formPct": null
-                                    },
-                                    {
                                                 "athlete": "Westin Workman",
                                                 "formPct": null
                                     }
@@ -8548,13 +8544,14 @@
         }
 
         function getAllKnownAthletes() {
+            const staff = new Set(['stephanie fernandes', 'caitlin quinn', 'wayne newman', 'allie means', 'troy helenihi']);
             const set = new Set();
             [DRIVERS_DATA, DRIVERS_DATA_W2, DRIVERS_DATA_W2_ONLY].forEach(arr => {
-                (arr || []).forEach(d => { if (d && d.name) set.add(d.name); });
+                (arr || []).forEach(d => { if (d && d.name && !staff.has(d.name.toLowerCase())) set.add(d.name); });
             });
             (CALENDAR_EVENTS || []).forEach(ev => {
-                if (ev.athlete) set.add(ev.athlete);
-                (ev.attendees || []).forEach(a => { if (a && a.athlete) set.add(a.athlete); });
+                if (ev.athlete && !staff.has(ev.athlete.toLowerCase())) set.add(ev.athlete);
+                (ev.attendees || []).forEach(a => { if (a && a.athlete && !staff.has(a.athlete.toLowerCase())) set.add(a.athlete); });
             });
             return Array.from(set).sort((a, b) => a.localeCompare(b));
         }

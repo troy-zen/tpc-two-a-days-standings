@@ -10547,8 +10547,67 @@
             }
         }
 
+        function _snapshotBaselines(dataset) {
+            (dataset || []).forEach(d => {
+                if (d._hasBaseline) return;
+                d._hasBaseline = true;
+                d._baseScPts = Number(d.scPts || 0);
+                d._baseRecoveryPts = Number(d.recoveryPts || 0);
+                d._baseCompPts = Number(d.compPts || 0);
+                d._baseHydrationPts = Number(d.hydrationPts || 0);
+                d._baseAttendancePts = Number(d.attendancePts || 0);
+                d._baseCompletenessPts = Number(d.completenessPts || 0);
+                d._baseSessionsAttended = Number(d.sessionsAttended || 0);
+                d._baseCompletenessPct = Number(d.completenessPct || 0);
+                d._basePips = Array.isArray(d.pips) ? [...d.pips] : [];
+                d._baseSessions = Array.isArray(d.sessions) ? d.sessions.map(s => Object.assign({}, s)) : [];
+            });
+        }
+
+        function _ensureAthleteInDataset(dataset, name, maxScore) {
+            if (dataset.some(d => d.name === name)) return;
+            const ref = [DRIVERS_DATA_W2, DRIVERS_DATA, DRIVERS_DATA_W2_ONLY].flat().find(x => x && x.name === name);
+            dataset.push({
+                pos: dataset.length + 1,
+                car: ref ? ref.car : '',
+                name,
+                series: ref ? ref.series : 'DEVELOPMENT',
+                token: ref ? ref.token : '',
+                score: 0,
+                maxScore,
+                gap: 0,
+                scPts: 0,
+                recoveryPts: 0,
+                compPts: 0,
+                hydrationPts: 0,
+                attendancePts: 0,
+                sessionsAttended: 0,
+                totalSessions: maxScore >= 590 ? 12 : 6,
+                completenessPct: 0,
+                completenessPts: 0,
+                pips: [],
+                sessions: [],
+                isRemote: false,
+                polarVerified: true,
+                coachNote: '',
+                _hasBaseline: true,
+                _baseScPts: 0,
+                _baseRecoveryPts: 0,
+                _baseCompPts: 0,
+                _baseHydrationPts: 0,
+                _baseAttendancePts: 0,
+                _baseCompletenessPts: 0,
+                _baseSessionsAttended: 0,
+                _baseCompletenessPct: 0,
+                _basePips: [],
+                _baseSessions: [],
+            });
+        }
+
         function _recalcDataset(dataset, minDate, maxDate, weekLimit) {
-            if (!dataset || !dataset.length || !Object.keys(calOverrides).length) return;
+            if (!dataset) return;
+            _snapshotBaselines(dataset);
+
             const byAthlete = {};
             CALENDAR_EVENTS.map(getMergedCalEvent).forEach(ev => {
                 if (ev.isGroupBlock || !ev.athlete || ev.date < minDate || ev.date > maxDate) return;
@@ -10558,23 +10617,36 @@
 
             const extraGroupPts = {};
             Object.entries(calOverrides).forEach(([evId, ov]) => {
-                const ovAttList = Array.isArray(ov && ov.addedAttendees) ? ov.addedAttendees : (Array.isArray(ov && ov.attendees) ? ov.attendees : null);
-                if (evId === '__customEvents' || !ov || !ovAttList || !ovAttList.length) return;
+                if (evId === '__customEvents' || !ov) return;
                 const dateMatch = evId.match(/(\d{4}-\d{2}-\d{2})/);
                 const evDate = dateMatch ? dateMatch[1] : '';
                 if (!evDate || evDate < minDate || evDate > maxDate) return;
+
+                const addedList = Array.isArray(ov.addedAttendees)
+                    ? ov.addedAttendees
+                    : (Array.isArray(ov.attendees) ? ov.attendees : []);
+                const removedList = Array.isArray(ov.removedAttendees) ? ov.removedAttendees : [];
                 const ptsMap = ov.attendeePts || {};
-                ovAttList.forEach(name => {
+
+                addedList.forEach(name => {
                     if (!extraGroupPts[name]) extraGroupPts[name] = { usg: 0, yoga: 0, comp: 0, sc: 0 };
                     if (evId.startsWith('group-usg-')) extraGroupPts[name].usg += Number(ptsMap[name] !== undefined ? ptsMap[name] : 50);
                     else if (evId.startsWith('group-yoga-')) extraGroupPts[name].yoga += 10;
                     else if (evId.startsWith('group-comp-')) extraGroupPts[name].comp += 20;
+                });
+
+                removedList.forEach(name => {
+                    if (!extraGroupPts[name]) extraGroupPts[name] = { usg: 0, yoga: 0, comp: 0, sc: 0 };
+                    if (evId.startsWith('group-usg-')) extraGroupPts[name].usg -= 50;
+                    else if (evId.startsWith('group-yoga-')) extraGroupPts[name].yoga -= 10;
+                    else if (evId.startsWith('group-comp-')) extraGroupPts[name].comp -= 20;
                 });
             });
 
             getCustomCalEvents().forEach(ev => {
                 if (!ev.date || ev.date < minDate || ev.date > maxDate) return;
                 (ev.attendees || []).forEach(a => {
+                    _ensureAthleteInDataset(dataset, a.athlete, 295 * weekLimit);
                     if (!extraGroupPts[a.athlete]) extraGroupPts[a.athlete] = { usg: 0, yoga: 0, comp: 0, sc: 0 };
                     const pts = Number(a.pts || 0);
                     if (ev.ptsTarget === 'hydration') extraGroupPts[a.athlete].usg += pts;
@@ -10584,45 +10656,67 @@
                 });
             });
 
+            Object.keys(extraGroupPts).forEach(name => {
+                if (extraGroupPts[name].usg > 0 || extraGroupPts[name].yoga > 0 || extraGroupPts[name].comp > 0 || extraGroupPts[name].sc > 0) {
+                    _ensureAthleteInDataset(dataset, name, 295 * weekLimit);
+                }
+            });
+
             dataset.forEach(d => {
+                // Start cleanly from immutable baseline on every recalculation
+                d.scPts = d._baseScPts;
+                d.recoveryPts = d._baseRecoveryPts;
+                d.compPts = d._baseCompPts;
+                d.hydrationPts = d._baseHydrationPts;
+                d.attendancePts = d._baseAttendancePts;
+                d.completenessPts = d._baseCompletenessPts;
+                d.sessionsAttended = d._baseSessionsAttended;
+                d.completenessPct = d._baseCompletenessPct;
+                d.pips = [...d._basePips];
+                d.sessions = d._baseSessions.map(s => Object.assign({}, s));
+
+                // Apply S&C session overrides first (before adding custom S&C make-up events)
+                const evs = byAthlete[d.name];
+                if (evs && evs.length && evs.some(e => Boolean(calOverrides[e.id]))) {
+                    const scored = evs.map(e => {
+                        const isRem = e.mode === 'remote';
+                        const basePts = isRem ? 17.0 : 10.0;
+                        const pct = isRem ? 0.0 : Math.max(0, Math.min(100, Number(e.formPct || 0)));
+                        const cardPts = isRem ? (e.hrVerified ? 10.0 : 0.0) : Math.round((pct / 100) * 17.0 * 100) / 100;
+                        const totalPts = Math.round((basePts + cardPts) * 100) / 100;
+                        return {
+                            date: e.date.slice(5).replace('-', '/'),
+                            title: e.isMakeup ? `${e.sessionType} (Make-Up)` : e.sessionType,
+                            fidelityPct: isRem ? (e.hrVerified ? 100.0 : 0.0) : pct,
+                            basePts,
+                            cardPts,
+                            totalPts,
+                            attended: true,
+                            isRemote: isRem,
+                        };
+                    }).sort((a, b) => b.totalPts - a.totalPts).slice(0, 6 * weekLimit);
+
+                    d.scPts = Math.round(Math.min(162.0 * weekLimit, scored.reduce((acc, s) => acc + s.totalPts, 0)) * 100) / 100;
+                    d.attendancePts = Math.round(scored.reduce((acc, s) => acc + s.basePts, 0) * 10) / 10;
+                    d.completenessPts = Math.round(scored.reduce((acc, s) => acc + s.cardPts, 0) * 10) / 10;
+                    d.sessionsAttended = scored.length;
+                    const inPerson = scored.filter(s => !s.isRemote);
+                    d.completenessPct = inPerson.length
+                        ? Math.round((inPerson.reduce((acc, s) => acc + s.fidelityPct, 0) / inPerson.length) * 10) / 10
+                        : 0.0;
+                    d.sessions = scored;
+                    d.pips = scored.map(s => s.fidelityPct >= 85 ? 'full' : 'partial');
+                }
+
+                // Apply group attendance & custom Add-Event deltas on top of clean baseline
                 const grp = extraGroupPts[d.name];
                 if (grp) {
-                    if (grp.usg) d.hydrationPts = Math.min(100 * weekLimit, (d.hydrationPts || 0) + grp.usg);
-                    if (grp.yoga) d.recoveryPts = Math.min(13 * weekLimit, (d.recoveryPts || 0) + grp.yoga);
-                    if (grp.comp) d.compPts = Math.min(20 * weekLimit, (d.compPts || 0) + grp.comp);
-                    if (grp.sc) d.scPts = Math.min(162 * weekLimit, (d.scPts || 0) + grp.sc);
-                    d.score = Math.round((d.scPts + d.recoveryPts + d.compPts + d.hydrationPts) * 100) / 100;
+                    if (grp.usg) d.hydrationPts = Math.max(0, Math.min(100 * weekLimit, d.hydrationPts + grp.usg));
+                    if (grp.yoga) d.recoveryPts = Math.max(0, Math.min(13 * weekLimit, d.recoveryPts + grp.yoga));
+                    if (grp.comp) d.compPts = Math.max(0, Math.min(20 * weekLimit, d.compPts + grp.comp));
+                    if (grp.sc) d.scPts = Math.max(0, Math.min(162 * weekLimit, d.scPts + grp.sc));
                 }
-                const evs = byAthlete[d.name];
-                if (!evs || !evs.length) return;
-                if (!evs.some(e => Boolean(calOverrides[e.id]))) return;
 
-                const scored = evs.map(e => {
-                    const isRem = e.mode === 'remote';
-                    const basePts = isRem ? 17.0 : 10.0;
-                    const pct = isRem ? 0.0 : Math.max(0, Math.min(100, Number(e.formPct || 0)));
-                    const cardPts = isRem ? (e.hrVerified ? 10.0 : 0.0) : Math.round((pct / 100) * 17.0 * 100) / 100;
-                    const totalPts = Math.round((basePts + cardPts) * 100) / 100;
-                    return {
-                        date: e.date.slice(5).replace('-', '/'),
-                        title: e.isMakeup ? `${e.sessionType} (Make-Up)` : e.sessionType,
-                        fidelityPct: isRem ? (e.hrVerified ? 100.0 : 0.0) : pct,
-                        basePts,
-                        cardPts,
-                        totalPts,
-                        attended: true,
-                        isRemote: isRem,
-                    };
-                }).sort((a, b) => b.totalPts - a.totalPts).slice(0, 6 * weekLimit);
-
-                d.scPts = Math.round(Math.min(162.0 * weekLimit, scored.reduce((acc, s) => acc + s.totalPts, 0)) * 100) / 100;
-                d.sessionsAttended = scored.length;
-                const inPerson = scored.filter(s => !s.isRemote);
-                d.completenessPct = inPerson.length
-                    ? Math.round((inPerson.reduce((acc, s) => acc + s.fidelityPct, 0) / inPerson.length) * 10) / 10
-                    : 0.0;
-                d.sessions = scored;
-                d.pips = scored.map(s => s.fidelityPct >= 85 ? 'full' : 'partial');
                 d.score = Math.round((d.scPts + d.recoveryPts + d.compPts + d.hydrationPts) * 100) / 100;
             });
 
@@ -10635,7 +10729,6 @@
         }
 
         function recalculateStandingsFromCalendar() {
-            if (!Object.keys(calOverrides).length) return;
             _recalcDataset(DRIVERS_DATA, '2026-11-23', '2026-12-06', 1);
             _recalcDataset(DRIVERS_DATA_W2_ONLY, '2026-12-07', '2026-12-13', 1);
             _recalcDataset(DRIVERS_DATA_W2, '2026-11-23', '2026-12-13', 2);

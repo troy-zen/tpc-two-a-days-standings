@@ -2158,6 +2158,25 @@
         </div>
     </div>
 
+    <!-- Empty Non-Placeholder Event Removal Confirmation Modal -->
+    <div class="modal-overlay" id="calEmptyEventModal" style="z-index: 3500;" onclick="keepEmptyCalEvent()">
+        <div class="modal-card" style="max-width: 390px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 style="font-family: var(--font-display); font-size: 16px; color: var(--gold); text-transform: uppercase;">Remove empty event?</h2>
+                <button class="modal-close" onclick="keepEmptyCalEvent()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="calEmptyEventText" style="font-size: 13px; color: #e5e7eb; margin-bottom: 18px;">
+                    This event now has 0 participants. Would you like to remove it from the calendar?
+                </p>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button class="btn" onclick="keepEmptyCalEvent()">Keep Event</button>
+                    <button class="btn" style="background: rgba(239,68,68,0.18); border-color: #ef4444; color: #fca5a5;" onclick="confirmRemoveEmptyCalEvent()">Remove Event</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- Centered Add/Edit Custom Event Modal (Retroactive Make-Ups, etc.) -->
     <div class="modal-overlay" id="calAddEventModal" onclick="attemptCloseAddEventModal(event)">
@@ -9980,6 +9999,11 @@
                 const dayEvents = combinedEvents
                     .map(getMergedCalEvent)
                     .filter(e => e.date === iso)
+                    .filter(e => {
+                        if (e.hidden) return false;
+                        if (e.isGroupBlock && !e.isPlaceholder && !e.isCustomEvent && !(e.attendees || []).length && e.hidden !== false) return false;
+                        return true;
+                    })
                     .filter(e => filterDriver === 'ALL' || e.isGroupBlock || e.athlete === filterDriver)
                     .sort((a, b) => (a.sortTime || '').localeCompare(b.sortTime || ''));
 
@@ -10480,14 +10504,17 @@
             calOverrides.__customEvents = list;
 
             const weekEnd = new Date(calWeekStart.getFullYear(), calWeekStart.getMonth(), calWeekStart.getDate() + 6);
-            if (dateStr < formatIsoDate(calWeekStart) || dateStr > formatIsoDate(weekEnd)) {
-                const [yy, mm, dd] = dateStr.split('-').map(Number);
+            if (date < formatIsoDate(calWeekStart) || date > formatIsoDate(weekEnd)) {
+                const [yy, mm, dd] = date.split('-').map(Number);
                 const evDay = new Date(yy, mm - 1, dd);
                 calWeekStart = new Date(evDay.getFullYear(), evDay.getMonth(), evDay.getDate() - evDay.getDay());
             }
             closeAddEventModalDirect();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            if (!attendees.length) {
+                promptEmptyCalEvent(evObj.id, true, evObj.title);
+            }
             await persistCalOverrides();
         }
 
@@ -10500,9 +10527,44 @@
             await persistCalOverrides();
         }
 
+        let calPendingEmptyEvent = null;
+        function promptEmptyCalEvent(evId, isCustom, title) {
+            calPendingEmptyEvent = { id: evId, isCustom: Boolean(isCustom) };
+            const txt = document.getElementById('calEmptyEventText');
+            if (txt) txt.textContent = `${title || 'This event'} now has 0 participants. Would you like to remove it from the calendar?`;
+            document.getElementById('calEmptyEventModal').classList.add('active');
+        }
+        function keepEmptyCalEvent() {
+            if (calPendingEmptyEvent && !calPendingEmptyEvent.isCustom && calOverrides[calPendingEmptyEvent.id]) {
+                calOverrides[calPendingEmptyEvent.id].hidden = false;
+                renderVerificationCalendar();
+                persistCalOverrides();
+            }
+            calPendingEmptyEvent = null;
+            document.getElementById('calEmptyEventModal').classList.remove('active');
+        }
+        async function confirmRemoveEmptyCalEvent() {
+            if (calPendingEmptyEvent) {
+                const { id, isCustom } = calPendingEmptyEvent;
+                if (isCustom) {
+                    calOverrides.__customEvents = getCustomCalEvents().filter(e => e.id !== id);
+                } else if (calOverrides[id]) {
+                    calOverrides[id].hidden = true;
+                }
+                calPendingEmptyEvent = null;
+                document.getElementById('calEmptyEventModal').classList.remove('active');
+                recalculateStandingsFromCalendar();
+                renderVerificationCalendar();
+                await persistCalOverrides();
+                return;
+            }
+            document.getElementById('calEmptyEventModal').classList.remove('active');
+        }
+
         async function saveCalGroupEditModal() {
             if (!isCoachUnlocked || !calActiveEventId) return;
-            const rawEv = CALENDAR_EVENTS.find(e => e.id === calActiveEventId);
+            const evId = calActiveEventId;
+            const rawEv = CALENDAR_EVENTS.find(e => e.id === evId);
             const reportSet = new Set((rawEv && rawEv.attendees ? rawEv.attendees : []).map(a => a.athlete));
             const attendees = [];
             const addedAttendees = [];
@@ -10540,6 +10602,9 @@
             closeGroupEditModalDirect();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            if (rawEv && !rawEv.isPlaceholder && !attendees.length) {
+                promptEmptyCalEvent(evId, false, rawEv.title);
+            }
             await persistCalOverrides();
         }
 
@@ -10794,7 +10859,7 @@
         }
 
         function _isCalModalOpen() {
-            return ['calEditModal', 'calGroupEditModal', 'calAddEventModal'].some(id => {
+            return ['calEditModal', 'calGroupEditModal', 'calAddEventModal', 'calEmptyEventModal'].some(id => {
                 const el = document.getElementById(id);
                 return el && el.classList.contains('active');
             });

@@ -9929,6 +9929,10 @@
                         pts: ptsMap[a.athlete] !== undefined ? ptsMap[a.athlete] : a.pts,
                     }));
                 }
+            } else if (merged.isCustomEvent) {
+                if (merged.eventKind === 'hydration_makeup' || merged.ptsTarget === 'hydration') {
+                    merged.category = 'hydration';
+                }
             } else {
                 if (merged.mode === 'remote') {
                     merged.formPct = null;
@@ -10332,7 +10336,7 @@
 
 
         const ADD_EVENT_PRESETS = {
-            hydration_makeup: { title: 'Hydration Make-Up', category: 'makeup', ptsTarget: 'hydration', defaultPts: 100 },
+            hydration_makeup: { title: 'Hydration Make-Up', category: 'hydration', ptsTarget: 'hydration', defaultPts: 100 },
             sc_makeup: { title: 'S&C Make-Up', category: 'makeup', ptsTarget: 'sc', defaultPts: 27 },
             yoga: { title: 'Yoga / Recovery', category: 'yoga', ptsTarget: 'recovery', defaultPts: 10 },
             comp_day: { title: 'Competition Day', category: 'comp_day', ptsTarget: 'comp', defaultPts: 20 },
@@ -10796,6 +10800,7 @@
             }
             updateSyncBadge();
             recalculateStandingsFromCalendar();
+            renderVerificationCalendar();
         }
 
         // Initial Load

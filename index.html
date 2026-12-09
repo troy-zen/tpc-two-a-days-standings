@@ -10917,9 +10917,9 @@
                 d.sessions = d._baseSessions.map(s => Object.assign({}, s));
 
                 // Apply S&C session overrides first (before adding custom S&C make-up events)
-                const evs = byAthlete[d.name];
-                if (evs && evs.length && evs.some(e => Boolean(calOverrides[e.id]))) {
-                    const scored = evs.map(e => {
+                const evs = (byAthlete[d.name] || []).filter(e => e.amsMatched || Boolean(calOverrides[e.id]));
+                if (evs.length && evs.some(e => Boolean(calOverrides[e.id]))) {
+                    const toScored = (e) => {
                         const isRem = e.mode === 'remote';
                         const basePts = isRem ? 17.0 : 10.0;
                         const pct = isRem ? 0.0 : Math.max(0, Math.min(100, Number(e.formPct || 0)));
@@ -10934,10 +10934,16 @@
                             totalPts,
                             attended: true,
                             isRemote: isRem,
+                            _iso: e.date,
                         };
-                    }).sort((a, b) => b.totalPts - a.totalPts).slice(0, 6 * weekLimit);
+                    };
+                    const w1Cap = evs.filter(e => e.date <= '2026-12-06').map(toScored).sort((a, b) => b.totalPts - a.totalPts).slice(0, 6);
+                    const w2Cap = evs.filter(e => e.date >= '2026-12-07').map(toScored).sort((a, b) => b.totalPts - a.totalPts).slice(0, 6);
+                    const scored = w1Cap.concat(w2Cap);
+                    const w1Sc = Math.min(162.0, w1Cap.reduce((acc, s) => acc + s.totalPts, 0));
+                    const w2Sc = Math.min(162.0, w2Cap.reduce((acc, s) => acc + s.totalPts, 0));
 
-                    d.scPts = Math.round(Math.min(162.0 * weekLimit, scored.reduce((acc, s) => acc + s.totalPts, 0)) * 100) / 100;
+                    d.scPts = Math.round((w1Sc + w2Sc) * 100) / 100;
                     d.attendancePts = Math.round(scored.reduce((acc, s) => acc + s.basePts, 0) * 10) / 10;
                     d.completenessPts = Math.round(scored.reduce((acc, s) => acc + s.cardPts, 0) * 10) / 10;
                     d.sessionsAttended = scored.length;

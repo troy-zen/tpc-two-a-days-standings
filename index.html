@@ -9785,6 +9785,7 @@
                 if (addBtn) addBtn.style.display = isCoachUnlocked ? 'inline-flex' : 'none';
                 populateCalDriverFilter();
                 renderVerificationCalendar();
+                refreshCalendarFromServer();
             } else {
                 if (calEl) calEl.classList.remove('active');
                 if (standingsEl) standingsEl.style.display = 'block';
@@ -10219,9 +10220,9 @@
             if (!isCoachUnlocked || !calActiveEventId) return;
             delete calOverrides[calActiveEventId];
             closeCalEditModalDirect();
-            await persistCalOverrides();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            await persistCalOverrides();
         }
 
         async function saveCalEditModal() {
@@ -10238,9 +10239,9 @@
                 updatedAt: new Date().toISOString(),
             };
             closeCalEditModalDirect();
-            await persistCalOverrides();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            await persistCalOverrides();
         }
 
         function _getGroupEditFormState() {
@@ -10478,19 +10479,25 @@
             list.push(evObj);
             calOverrides.__customEvents = list;
 
+            const weekEnd = new Date(calWeekStart.getFullYear(), calWeekStart.getMonth(), calWeekStart.getDate() + 6);
+            if (dateStr < formatIsoDate(calWeekStart) || dateStr > formatIsoDate(weekEnd)) {
+                const [yy, mm, dd] = dateStr.split('-').map(Number);
+                const evDay = new Date(yy, mm - 1, dd);
+                calWeekStart = new Date(evDay.getFullYear(), evDay.getMonth(), evDay.getDate() - evDay.getDay());
+            }
             closeAddEventModalDirect();
-            await persistCalOverrides();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            await persistCalOverrides();
         }
 
         async function deleteCustomCalEvent() {
             if (!isCoachUnlocked || !calEditingCustomId) return;
             calOverrides.__customEvents = getCustomCalEvents().filter(e => e.id !== calEditingCustomId);
             closeAddEventModalDirect();
-            await persistCalOverrides();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            await persistCalOverrides();
         }
 
         async function saveCalGroupEditModal() {
@@ -10531,12 +10538,14 @@
                 };
             }
             closeGroupEditModalDirect();
-            await persistCalOverrides();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            await persistCalOverrides();
         }
 
+        let calSyncInFlight = false;
         async function persistCalOverrides() {
+            calSyncInFlight = true;
             try { localStorage.setItem(CAL_OVERRIDES_KEY, JSON.stringify(calOverrides)); } catch (_) {}
             try {
                 const res = await fetch('/api/overrides', {
@@ -10550,6 +10559,8 @@
             } catch (_) {
                 calSyncBackend = 'local-only';
                 updateSyncBadge();
+            } finally {
+                calSyncInFlight = false;
             }
         }
 
@@ -10782,26 +10793,53 @@
             renderTable();
         }
 
+        function _isCalModalOpen() {
+            return ['calEditModal', 'calGroupEditModal', 'calAddEventModal'].some(id => {
+                const el = document.getElementById(id);
+                return el && el.classList.contains('active');
+            });
+        }
+
+        async function refreshCalendarFromServer(forceRender = false) {
+            if (calSyncInFlight || _isCalModalOpen()) return;
+            try {
+                const res = await fetch('/api/overrides', { cache: 'no-store' });
+                const data = await res.json();
+                calSyncBackend = data.backend || 'local-only';
+                updateSyncBadge();
+                if (data.backend === 'vercel-kv' && data.overrides) {
+                    const nextJson = JSON.stringify(data.overrides);
+                    const prevJson = JSON.stringify(calOverrides);
+                    if (nextJson !== prevJson || forceRender) {
+                        calOverrides = data.overrides;
+                        try { localStorage.setItem(CAL_OVERRIDES_KEY, nextJson); } catch (_) {}
+                        recalculateStandingsFromCalendar();
+                        renderVerificationCalendar();
+                    }
+                }
+            } catch (_) {
+                calSyncBackend = 'local-only';
+                updateSyncBadge();
+            }
+        }
+
         async function initCalendarSync() {
             try {
                 const local = localStorage.getItem(CAL_OVERRIDES_KEY);
                 if (local) calOverrides = JSON.parse(local);
             } catch (_) {}
-            try {
-                const res = await fetch('/api/overrides');
-                const data = await res.json();
-                calSyncBackend = data.backend || 'local-only';
-                if (data.backend === 'vercel-kv' && data.overrides && Object.keys(data.overrides).length) {
-                    calOverrides = data.overrides;
-                    try { localStorage.setItem(CAL_OVERRIDES_KEY, JSON.stringify(calOverrides)); } catch (_) {}
-                }
-            } catch (_) {
-                calSyncBackend = 'local-only';
-            }
-            updateSyncBadge();
             recalculateStandingsFromCalendar();
             renderVerificationCalendar();
+            await refreshCalendarFromServer(true);
         }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refreshCalendarFromServer();
+        });
+        window.addEventListener('focus', () => refreshCalendarFromServer());
+        setInterval(() => {
+            if (!document.hidden) refreshCalendarFromServer();
+        }, 20000);
 
         // Initial Load
         initCalendarSync();

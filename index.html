@@ -2055,6 +2055,7 @@
                 </div>
 
                 <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button class="btn" id="calEditResetBtn" style="display:none;margin-right:auto;color:#9ca3af;" onclick="resetCalSessionOverride()">Reset to Report</button>
                     <button class="btn" onclick="attemptCloseCalEditModalDirect()">Cancel</button>
                     <button class="btn btn-primary" onclick="saveCalEditModal()">Save &amp; Update Standings</button>
                 </div>
@@ -4071,6 +4072,48 @@
                         "notes": "30/30 sets (Browser Actuals verified: 0 blanks)"
             },
             {
+                        "id": "group-usg-2026-12-07",
+                        "date": "2026-12-07",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "title": "USG Hydration Testing",
+                        "category": "hydration",
+                        "isGroupBlock": true,
+                        "editableCompleteness": false,
+                        "attendees": [
+                                    {
+                                                "athlete": "Ethan Tovo",
+                                                "usg": "1.0203",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Gio Ruggiero",
+                                                "usg": "1.0091",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jackson Tovo",
+                                                "usg": "1.0255",
+                                                "status": "Dehydrated for Sport",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Jaxon Bell",
+                                                "usg": "1.0057",
+                                                "status": "Over Hydrated",
+                                                "formPct": null
+                                    },
+                                    {
+                                                "athlete": "Westin Workman",
+                                                "usg": "1.0040",
+                                                "status": "Over Hydrated",
+                                                "formPct": null
+                                    }
+                        ]
+            },
+            {
                         "id": "sc-2026-12-07-0800-sammy-smith",
                         "date": "2026-12-07",
                         "startTime": "8:00 AM",
@@ -4489,6 +4532,564 @@
                         "amsMatched": true,
                         "needsVerification": false,
                         "notes": "26/26 sets logged (6 exercises)"
+            },
+            {
+                        "id": "sc-2026-12-08-0730-dawson-sutton",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Dawson Sutton",
+                        "title": "Dawson Sutton",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "TPC: Weight Room"
+            },
+            {
+                        "id": "sc-2026-12-08-0730-ethan-tovo",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Ethan Tovo",
+                        "title": "Ethan Tovo",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-0730-jackson-tovo",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Jackson Tovo",
+                        "title": "Jackson Tovo",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 90.9,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/33 sets (Browser audit: DB Hammer Curls S1-3 Intensity blank)"
+            },
+            {
+                        "id": "sc-2026-12-08-0730-jade-avedisian",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Jade Avedisian",
+                        "title": "Jade Avedisian",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 30.3,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "10/33 sets (Browser audit: 0/23 Intensity weights entered)"
+            },
+            {
+                        "id": "sc-2026-12-08-0730-julian-dacosta",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-0730-kiko-porto",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Kiko Porto",
+                        "title": "Kiko Porto",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-0730-kyle-steckly",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "athlete": "Kyle Steckly",
+                        "title": "Kyle Steckly",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "group-usg-2026-12-08",
+                        "date": "2026-12-08",
+                        "startTime": "7:30 AM",
+                        "sortTime": "07:30",
+                        "title": "USG Hydration Testing",
+                        "category": "hydration",
+                        "isGroupBlock": true,
+                        "editableCompleteness": false,
+                        "attendees": [
+                                    {
+                                                "athlete": "Julian DaCosta",
+                                                "usg": "1.0180",
+                                                "status": "Hydrated",
+                                                "formPct": null
+                                    }
+                        ]
+            },
+            {
+                        "id": "sc-2026-12-08-0800-sammy-smith",
+                        "date": "2026-12-08",
+                        "startTime": "8:00 AM",
+                        "sortTime": "08:00",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: On Own/Home",
+                        "sessionType": "Remote / On-Own",
+                        "location": "Ran 6 miles",
+                        "mode": "remote",
+                        "formPct": null,
+                        "hrVerified": true,
+                        "isMakeup": false,
+                        "category": "remote",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "Ran 6 miles"
+            },
+            {
+                        "id": "sc-2026-12-08-0830-blaine-perkins",
+                        "date": "2026-12-08",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Blaine Perkins",
+                        "title": "Blaine Perkins",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room, LIFT",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "TPC: Weight Room, LIFT"
+            },
+            {
+                        "id": "sc-2026-12-08-0830-gio-ruggiero",
+                        "date": "2026-12-08",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-0830-jaxon-bell",
+                        "date": "2026-12-08",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 97.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "32/33 sets (Browser audit: SB Glute Bridge DB Chest Fly S4 Intensity blank)"
+            },
+            {
+                        "id": "sc-2026-12-08-0830-westin-workman",
+                        "date": "2026-12-08",
+                        "startTime": "8:30 AM",
+                        "sortTime": "08:30",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "33/33 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-0900-ben-barnicoat",
+                        "date": "2026-12-08",
+                        "startTime": "9:00 AM",
+                        "sortTime": "09:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 90.9,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "30/33 sets (Browser audit: DB Hammer Curls S1-3 Intensity blank)"
+            },
+            {
+                        "id": "sc-2026-12-08-1030-gavan-boschele",
+                        "date": "2026-12-08",
+                        "startTime": "10:30 AM",
+                        "sortTime": "10:30",
+                        "athlete": "Gavan Boschele",
+                        "title": "Gavan Boschele",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 72.7,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "24/33 sets (Browser audit under Planned: 9 Intensity cells blank)"
+            },
+            {
+                        "id": "sc-2026-12-08-1100-brent-crews",
+                        "date": "2026-12-08",
+                        "startTime": "11:00 AM",
+                        "sortTime": "11:00",
+                        "athlete": "Brent Crews",
+                        "title": "Brent Crews",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 30.3,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "10/33 sets (Browser audit: 0/23 Intensity weights entered)"
+            },
+            {
+                        "id": "sc-2026-12-08-1300-ben-barnicoat",
+                        "date": "2026-12-08",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Ben Barnicoat",
+                        "title": "Ben Barnicoat",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "46/46 sets (Browser Actuals verified under Planned: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-1300-dawson-sutton",
+                        "date": "2026-12-08",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Dawson Sutton",
+                        "title": "Dawson Sutton",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "TPC: Weight Room"
+            },
+            {
+                        "id": "sc-2026-12-08-1300-jade-avedisian",
+                        "date": "2026-12-08",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Jade Avedisian",
+                        "title": "Jade Avedisian",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 80.4,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "37/46 sets (Browser audit: 9 Intensity cells blank; Treadmill & Air Bike filled)"
+            },
+            {
+                        "id": "sc-2026-12-08-1300-julian-dacosta",
+                        "date": "2026-12-08",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Julian DaCosta",
+                        "title": "Julian DaCosta",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "46/46 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-1300-kyle-steckly",
+                        "date": "2026-12-08",
+                        "startTime": "1:00 PM",
+                        "sortTime": "13:00",
+                        "athlete": "Kyle Steckly",
+                        "title": "Kyle Steckly",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "46/46 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-1400-gio-ruggiero",
+                        "date": "2026-12-08",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Gio Ruggiero",
+                        "title": "Gio Ruggiero",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 80.4,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "37/46 sets (Browser audit: 9 Intensity cells blank; Treadmill & Air Bike filled)"
+            },
+            {
+                        "id": "sc-2026-12-08-1400-jaxon-bell",
+                        "date": "2026-12-08",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Jaxon Bell",
+                        "title": "Jaxon Bell",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "46/46 sets (Browser Actuals verified: 0 blanks; Treadmill 30s & Air Bike 10kcal filled)"
+            },
+            {
+                        "id": "sc-2026-12-08-1400-westin-workman",
+                        "date": "2026-12-08",
+                        "startTime": "2:00 PM",
+                        "sortTime": "14:00",
+                        "athlete": "Westin Workman",
+                        "title": "Westin Workman",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room, CONDITIONING",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "46/46 sets (Browser Actuals verified: 0 blanks)"
+            },
+            {
+                        "id": "sc-2026-12-08-1430-sammy-smith",
+                        "date": "2026-12-08",
+                        "startTime": "2:30 PM",
+                        "sortTime": "14:30",
+                        "athlete": "Sammy Smith",
+                        "title": "Sammy Smith",
+                        "rawType": "Training: Lift",
+                        "sessionType": "Lift",
+                        "location": "TPC: Weight Room LIFT",
+                        "mode": "in_person",
+                        "formPct": 100.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": false,
+                        "notes": "TPC: Weight Room LIFT"
+            },
+            {
+                        "id": "sc-2026-12-08-1500-brent-crews",
+                        "date": "2026-12-08",
+                        "startTime": "3:00 PM",
+                        "sortTime": "15:00",
+                        "athlete": "Brent Crews",
+                        "title": "Brent Crews",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 80.4,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": true,
+                        "needsVerification": false,
+                        "notes": "37/46 sets (Browser audit: 9 Intensity cells blank; Treadmill & Air Bike filled)"
+            },
+            {
+                        "id": "sc-2026-12-08-1500-gavan-boschele",
+                        "date": "2026-12-08",
+                        "startTime": "3:00 PM",
+                        "sortTime": "15:00",
+                        "athlete": "Gavan Boschele",
+                        "title": "Gavan Boschele",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
+            },
+            {
+                        "id": "sc-2026-12-08-1515-ethan-tovo",
+                        "date": "2026-12-08",
+                        "startTime": "3:15 PM",
+                        "sortTime": "15:15",
+                        "athlete": "Ethan Tovo",
+                        "title": "Ethan Tovo",
+                        "rawType": "Training: Conditioning",
+                        "sessionType": "Conditioning",
+                        "location": "TPC: Weight Room",
+                        "mode": "in_person",
+                        "formPct": 0.0,
+                        "hrVerified": false,
+                        "isMakeup": false,
+                        "category": "sc_default",
+                        "isGroupBlock": false,
+                        "amsMatched": false,
+                        "needsVerification": true,
+                        "notes": "Whiteboard / Calendar only (verify completeness)"
             }
 ];
                 const DRIVERS_DATA = [
@@ -5556,29 +6157,31 @@
             {
                         "pos": 1,
                         "car": "",
-                        "name": "Dawson Sutton",
-                        "series": "DEVELOPMENT",
-                        "token": "ds_f78a",
-                        "score": 54.0,
+                        "name": "Westin Workman",
+                        "series": "GT4",
+                        "token": "ww_9b42",
+                        "score": 158.0,
                         "maxScore": 295.0,
                         "gap": 0.0,
-                        "scPts": 54.0,
+                        "scPts": 108.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "hydrationPts": 50.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 6,
                         "completenessPct": 100.0,
-                        "completenessPts": 34.0,
+                        "completenessPts": 68.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full"
                         ],
                         "sessions": [
                                     {
                                                 "date": "Mon 12/07",
-                                                "title": "Conditioning The Nor-Way (Calendar)",
+                                                "title": "Conditioning The Nor-Way",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
@@ -5587,7 +6190,25 @@
                                     },
                                     {
                                                 "date": "Mon 12/07",
-                                                "title": "Lowers 1 (Calendar)",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
@@ -5605,19 +6226,21 @@
                         "name": "Jaxon Bell",
                         "series": "GT4",
                         "token": "jb_10bd",
-                        "score": 54.0,
+                        "score": 157.49,
                         "maxScore": 295.0,
-                        "gap": 0.0,
-                        "scPts": 54.0,
+                        "gap": -0.5,
+                        "scPts": 107.49,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "hydrationPts": 50.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 6,
-                        "completenessPct": 100.0,
-                        "completenessPts": 34.0,
+                        "completenessPct": 99.2,
+                        "completenessPts": 67.5,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full"
                         ],
@@ -5638,6 +6261,24 @@
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 97.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 16.5,
+                                                "totalPts": 26.5,
                                                 "attended": true
                                     }
                         ],
@@ -5648,24 +6289,26 @@
             {
                         "pos": 3,
                         "car": "",
-                        "name": "Julian DaCosta",
-                        "series": "ARCA",
-                        "token": "jd_cc81",
-                        "score": 54.0,
+                        "name": "Gio Ruggiero",
+                        "series": "NASCAR Truck",
+                        "token": "gr_3e59",
+                        "score": 152.41,
                         "maxScore": 295.0,
-                        "gap": 0.0,
-                        "scPts": 54.0,
+                        "gap": -5.6,
+                        "scPts": 102.41,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "hydrationPts": 50.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 6,
-                        "completenessPct": 100.0,
-                        "completenessPts": 34.0,
+                        "completenessPct": 91.8,
+                        "completenessPts": 62.4,
                         "pips": [
                                     "full",
-                                    "full"
+                                    "full",
+                                    "full",
+                                    "partial"
                         ],
                         "sessions": [
                                     {
@@ -5680,6 +6323,24 @@
                                     {
                                                 "date": "Mon 12/07",
                                                 "title": "Lowers 1",
+                                                "fidelityPct": 86.7,
+                                                "basePts": 10.0,
+                                                "cardPts": 14.7,
+                                                "totalPts": 24.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
@@ -5694,22 +6355,24 @@
             {
                         "pos": 4,
                         "car": "",
-                        "name": "Westin Workman",
-                        "series": "GT4",
-                        "token": "ww_9b42",
-                        "score": 54.0,
+                        "name": "Julian DaCosta",
+                        "series": "ARCA",
+                        "token": "jd_cc81",
+                        "score": 148.0,
                         "maxScore": 295.0,
-                        "gap": 0.0,
-                        "scPts": 54.0,
+                        "gap": -10.0,
+                        "scPts": 108.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "hydrationPts": 40.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 6,
                         "completenessPct": 100.0,
-                        "completenessPts": 34.0,
+                        "completenessPts": 68.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full"
                         ],
@@ -5726,6 +6389,24 @@
                                     {
                                                 "date": "Mon 12/07",
                                                 "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
@@ -5740,24 +6421,26 @@
             {
                         "pos": 5,
                         "car": "",
-                        "name": "Kiko Porto",
-                        "series": "GT4",
-                        "token": "kp_cc2b",
-                        "score": 52.86,
+                        "name": "Jackson Tovo",
+                        "series": "Late Model",
+                        "token": "jt_0329",
+                        "score": 125.18,
                         "maxScore": 295.0,
-                        "gap": -1.1,
-                        "scPts": 52.86,
+                        "gap": -32.8,
+                        "scPts": 95.18,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "hydrationPts": 30.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 6,
-                        "completenessPct": 96.6,
-                        "completenessPts": 32.9,
+                        "completenessPct": 81.2,
+                        "completenessPts": 55.2,
                         "pips": [
                                     "full",
-                                    "full"
+                                    "full",
+                                    "partial",
+                                    "partial"
                         ],
                         "sessions": [
                                     {
@@ -5772,10 +6455,28 @@
                                     {
                                                 "date": "Mon 12/07",
                                                 "title": "Lowers 1",
-                                                "fidelityPct": 93.3,
+                                                "fidelityPct": 53.3,
                                                 "basePts": 10.0,
-                                                "cardPts": 15.9,
-                                                "totalPts": 25.9,
+                                                "cardPts": 9.1,
+                                                "totalPts": 19.1,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 90.9,
+                                                "basePts": 10.0,
+                                                "cardPts": 15.4,
+                                                "totalPts": 25.4,
                                                 "attended": true
                                     }
                         ],
@@ -5786,114 +6487,23 @@
             {
                         "pos": 6,
                         "car": "",
-                        "name": "Brent Crews",
-                        "series": "NASCAR O'Reilly",
-                        "token": "bc_6d14",
-                        "score": 51.74,
-                        "maxScore": 295.0,
-                        "gap": -2.3,
-                        "scPts": 51.74,
-                        "recoveryPts": 0.0,
-                        "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
-                        "totalSessions": 6,
-                        "completenessPct": 93.3,
-                        "completenessPts": 31.7,
-                        "pips": [
-                                    "full",
-                                    "full"
-                        ],
-                        "sessions": [
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Conditioning The Nor-Way",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 10.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 27.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Lowers 1",
-                                                "fidelityPct": 86.7,
-                                                "basePts": 10.0,
-                                                "cardPts": 14.7,
-                                                "totalPts": 24.7,
-                                                "attended": true
-                                    }
-                        ],
-                        "isRemote": false,
-                        "polarVerified": true,
-                        "coachNote": ""
-            },
-            {
-                        "pos": 7,
-                        "car": "",
-                        "name": "Gio Ruggiero",
-                        "series": "NASCAR Truck",
-                        "token": "gr_3e59",
-                        "score": 51.74,
-                        "maxScore": 295.0,
-                        "gap": -2.3,
-                        "scPts": 51.74,
-                        "recoveryPts": 0.0,
-                        "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
-                        "totalSessions": 6,
-                        "completenessPct": 93.3,
-                        "completenessPts": 31.7,
-                        "pips": [
-                                    "full",
-                                    "full"
-                        ],
-                        "sessions": [
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Conditioning The Nor-Way",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 10.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 27.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Lowers 1",
-                                                "fidelityPct": 86.7,
-                                                "basePts": 10.0,
-                                                "cardPts": 14.7,
-                                                "totalPts": 24.7,
-                                                "attended": true
-                                    }
-                        ],
-                        "isRemote": false,
-                        "polarVerified": true,
-                        "coachNote": ""
-            },
-            {
-                        "pos": 8,
-                        "car": "",
                         "name": "Ethan Tovo",
                         "series": "Late Model",
                         "token": "et_94ca",
-                        "score": 50.6,
+                        "score": 112.6,
                         "maxScore": 295.0,
-                        "gap": -3.4,
-                        "scPts": 50.6,
+                        "gap": -45.4,
+                        "scPts": 77.6,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "hydrationPts": 35.0,
+                        "attendancePts": 30.0,
+                        "sessionsAttended": 3,
                         "totalSessions": 6,
-                        "completenessPct": 90.0,
-                        "completenessPts": 30.6,
+                        "completenessPct": 93.3,
+                        "completenessPts": 47.6,
                         "pips": [
+                                    "full",
                                     "full",
                                     "partial"
                         ],
@@ -5915,6 +6525,147 @@
                                                 "cardPts": 13.6,
                                                 "totalPts": 23.6,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 7,
+                        "car": "",
+                        "name": "Dawson Sutton",
+                        "series": "DEVELOPMENT",
+                        "token": "ds_f78a",
+                        "score": 108.0,
+                        "maxScore": 295.0,
+                        "gap": -50.0,
+                        "scPts": 108.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
+                        "totalSessions": 6,
+                        "completenessPct": 100.0,
+                        "completenessPts": 68.0,
+                        "pips": [
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 8,
+                        "car": "",
+                        "name": "Kiko Porto",
+                        "series": "GT4",
+                        "token": "kp_cc2b",
+                        "score": 104.65,
+                        "maxScore": 295.0,
+                        "gap": -53.3,
+                        "scPts": 104.65,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
+                        "totalSessions": 6,
+                        "completenessPct": 95.1,
+                        "completenessPts": 64.7,
+                        "pips": [
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 93.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 15.9,
+                                                "totalPts": 25.9,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 87.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 14.8,
+                                                "totalPts": 24.8,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -5924,23 +6675,25 @@
             {
                         "pos": 9,
                         "car": "",
-                        "name": "Jackson Tovo",
-                        "series": "Late Model",
-                        "token": "jt_0329",
-                        "score": 46.06,
+                        "name": "Brent Crews",
+                        "series": "NASCAR O'Reilly",
+                        "token": "bc_6d14",
+                        "score": 90.56,
                         "maxScore": 295.0,
-                        "gap": -7.9,
-                        "scPts": 46.06,
+                        "gap": -67.4,
+                        "scPts": 90.56,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 6,
-                        "completenessPct": 76.6,
-                        "completenessPts": 26.1,
+                        "completenessPct": 74.4,
+                        "completenessPts": 50.6,
                         "pips": [
                                     "full",
+                                    "full",
+                                    "partial",
                                     "partial"
                         ],
                         "sessions": [
@@ -5956,10 +6709,28 @@
                                     {
                                                 "date": "Mon 12/07",
                                                 "title": "Lowers 1",
-                                                "fidelityPct": 53.3,
+                                                "fidelityPct": 86.7,
                                                 "basePts": 10.0,
-                                                "cardPts": 9.1,
-                                                "totalPts": 19.1,
+                                                "cardPts": 14.7,
+                                                "totalPts": 24.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 30.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 5.2,
+                                                "totalPts": 15.2,
                                                 "attended": true
                                     }
                         ],
@@ -5970,28 +6741,48 @@
             {
                         "pos": 10,
                         "car": "",
-                        "name": "Ben Barnicoat",
-                        "series": "GT3",
-                        "token": "bb_337e",
-                        "score": 27.0,
+                        "name": "Kyle Steckly",
+                        "series": "Late Model",
+                        "token": "ks_c22c",
+                        "score": 81.0,
                         "maxScore": 295.0,
-                        "gap": -27.0,
-                        "scPts": 27.0,
+                        "gap": -77.0,
+                        "scPts": 81.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 10.0,
-                        "sessionsAttended": 1,
+                        "attendancePts": 30.0,
+                        "sessionsAttended": 3,
                         "totalSessions": 6,
                         "completenessPct": 100.0,
-                        "completenessPts": 17.0,
+                        "completenessPts": 51.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full"
                         ],
                         "sessions": [
                                     {
                                                 "date": "Mon 12/07",
                                                 "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
@@ -6006,28 +6797,48 @@
             {
                         "pos": 11,
                         "car": "",
-                        "name": "Blaine Perkins",
-                        "series": "DEVELOPMENT",
-                        "token": "bp_2d75",
-                        "score": 27.0,
+                        "name": "Sammy Smith",
+                        "series": "NASCAR Xfinity",
+                        "token": "ss_0747",
+                        "score": 81.0,
                         "maxScore": 295.0,
-                        "gap": -27.0,
-                        "scPts": 27.0,
+                        "gap": -77.0,
+                        "scPts": 81.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 10.0,
-                        "sessionsAttended": 1,
+                        "attendancePts": 30.0,
+                        "sessionsAttended": 3,
                         "totalSessions": 6,
                         "completenessPct": 100.0,
-                        "completenessPts": 17.0,
+                        "completenessPts": 51.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full"
                         ],
                         "sessions": [
                                     {
                                                 "date": "Mon 12/07",
-                                                "title": "Lowers 1 (Calendar)",
+                                                "title": "Running 12/07 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Running 12/08 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Lift (Calendar)",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
@@ -6042,22 +6853,24 @@
             {
                         "pos": 12,
                         "car": "",
-                        "name": "Kaz Grala",
-                        "series": "Reserve Driver",
-                        "token": "kg_0d77",
-                        "score": 27.0,
+                        "name": "Ben Barnicoat",
+                        "series": "GT3",
+                        "token": "bb_337e",
+                        "score": 79.45,
                         "maxScore": 295.0,
-                        "gap": -27.0,
-                        "scPts": 27.0,
+                        "gap": -78.5,
+                        "scPts": 79.45,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 10.0,
-                        "sessionsAttended": 1,
+                        "attendancePts": 30.0,
+                        "sessionsAttended": 3,
                         "totalSessions": 6,
-                        "completenessPct": 100.0,
-                        "completenessPts": 17.0,
+                        "completenessPct": 97.0,
+                        "completenessPts": 49.5,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full"
                         ],
                         "sessions": [
@@ -6069,6 +6882,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 90.9,
+                                                "basePts": 10.0,
+                                                "cardPts": 15.4,
+                                                "totalPts": 25.4,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6078,28 +6909,38 @@
             {
                         "pos": 13,
                         "car": "",
-                        "name": "Kyle Steckly",
-                        "series": "Late Model",
-                        "token": "ks_c22c",
-                        "score": 27.0,
+                        "name": "Blaine Perkins",
+                        "series": "DEVELOPMENT",
+                        "token": "bp_2d75",
+                        "score": 54.0,
                         "maxScore": 295.0,
-                        "gap": -27.0,
-                        "scPts": 27.0,
+                        "gap": -104.0,
+                        "scPts": 54.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 10.0,
-                        "sessionsAttended": 1,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
                         "totalSessions": 6,
                         "completenessPct": 100.0,
-                        "completenessPts": 17.0,
+                        "completenessPts": 34.0,
                         "pips": [
+                                    "full",
                                     "full"
                         ],
                         "sessions": [
                                     {
                                                 "date": "Mon 12/07",
-                                                "title": "Lowers 1",
+                                                "title": "Lowers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1 (Calendar)",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
@@ -6114,12 +6955,58 @@
             {
                         "pos": 14,
                         "car": "",
-                        "name": "Sammy Smith",
-                        "series": "NASCAR Xfinity",
-                        "token": "ss_0747",
+                        "name": "Jade Avedisian",
+                        "series": "Late Model",
+                        "token": "ja_6y15",
+                        "score": 38.82,
+                        "maxScore": 295.0,
+                        "gap": -119.2,
+                        "scPts": 38.82,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 6,
+                        "completenessPct": 55.4,
+                        "completenessPts": 18.8,
+                        "pips": [
+                                    "partial",
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 30.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 5.2,
+                                                "totalPts": 15.2,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 15,
+                        "car": "",
+                        "name": "Kaz Grala",
+                        "series": "Reserve Driver",
+                        "token": "kg_0d77",
                         "score": 27.0,
                         "maxScore": 295.0,
-                        "gap": -27.0,
+                        "gap": -131.0,
                         "scPts": 27.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
@@ -6135,11 +7022,47 @@
                         "sessions": [
                                     {
                                                 "date": "Mon 12/07",
-                                                "title": "Running 12/07 (Calendar)",
+                                                "title": "Lowers 1",
                                                 "fidelityPct": 100.0,
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 16,
+                        "car": "",
+                        "name": "Gavan Boschele",
+                        "series": "ARCA",
+                        "token": "gp_3w84",
+                        "score": 22.36,
+                        "maxScore": 295.0,
+                        "gap": -135.6,
+                        "scPts": 22.36,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 10.0,
+                        "sessionsAttended": 1,
+                        "totalSessions": 6,
+                        "completenessPct": 72.7,
+                        "completenessPts": 12.4,
+                        "pips": [
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 72.7,
+                                                "basePts": 10.0,
+                                                "cardPts": 12.4,
+                                                "totalPts": 22.4,
                                                 "attended": true
                                     }
                         ],
@@ -6155,19 +7078,21 @@
                         "name": "Westin Workman",
                         "series": "GT4",
                         "token": "ww_9b42",
-                        "score": 362.31,
+                        "score": 416.31,
                         "maxScore": 590.0,
                         "gap": 0.0,
-                        "scPts": 239.31,
+                        "scPts": 293.31,
                         "recoveryPts": 13.0,
                         "compPts": 20.0,
                         "hydrationPts": 90.0,
-                        "attendancePts": 90.0,
-                        "sessionsAttended": 9,
+                        "attendancePts": 110.0,
+                        "sessionsAttended": 11,
                         "totalSessions": 12,
-                        "completenessPct": 97.6,
-                        "completenessPts": 149.3,
+                        "completenessPct": 98.0,
+                        "completenessPts": 183.3,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full",
                                     "full",
@@ -6259,6 +7184,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6271,18 +7214,18 @@
                         "name": "Gio Ruggiero",
                         "series": "NASCAR Truck",
                         "token": "gr_3e59",
-                        "score": 343.51,
+                        "score": 394.18,
                         "maxScore": 590.0,
-                        "gap": -18.8,
-                        "scPts": 230.51,
+                        "gap": -22.1,
+                        "scPts": 281.18,
                         "recoveryPts": 13.0,
                         "compPts": 20.0,
                         "hydrationPts": 80.0,
-                        "attendancePts": 90.0,
-                        "sessionsAttended": 9,
+                        "attendancePts": 110.0,
+                        "sessionsAttended": 11,
                         "totalSessions": 12,
-                        "completenessPct": 91.8,
-                        "completenessPts": 140.5,
+                        "completenessPct": 91.5,
+                        "completenessPts": 171.2,
                         "pips": [
                                     "full",
                                     "full",
@@ -6292,6 +7235,8 @@
                                     "full",
                                     "full",
                                     "full",
+                                    "full",
+                                    "partial",
                                     "partial"
                         ],
                         "sessions": [
@@ -6375,6 +7320,24 @@
                                                 "cardPts": 14.7,
                                                 "totalPts": 24.7,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6387,19 +7350,21 @@
                         "name": "Jaxon Bell",
                         "series": "GT4",
                         "token": "jb_10bd",
-                        "score": 336.62,
+                        "score": 390.11,
                         "maxScore": 590.0,
-                        "gap": -25.7,
-                        "scPts": 213.62,
+                        "gap": -26.2,
+                        "scPts": 267.11,
                         "recoveryPts": 13.0,
                         "compPts": 20.0,
                         "hydrationPts": 90.0,
-                        "attendancePts": 80.0,
-                        "sessionsAttended": 8,
+                        "attendancePts": 100.0,
+                        "sessionsAttended": 10,
                         "totalSessions": 12,
-                        "completenessPct": 98.2,
-                        "completenessPts": 133.6,
+                        "completenessPct": 98.3,
+                        "completenessPts": 167.1,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full",
                                     "full",
@@ -6481,6 +7446,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 97.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 16.5,
+                                                "totalPts": 26.5,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6493,19 +7476,21 @@
                         "name": "Julian DaCosta",
                         "series": "ARCA",
                         "token": "jd_cc81",
-                        "score": 314.0,
+                        "score": 368.0,
                         "maxScore": 590.0,
                         "gap": -48.3,
-                        "scPts": 216.0,
+                        "scPts": 270.0,
                         "recoveryPts": 13.0,
                         "compPts": 20.0,
                         "hydrationPts": 65.0,
-                        "attendancePts": 80.0,
-                        "sessionsAttended": 8,
+                        "attendancePts": 100.0,
+                        "sessionsAttended": 10,
                         "totalSessions": 12,
                         "completenessPct": 100.0,
-                        "completenessPts": 136.0,
+                        "completenessPts": 170.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full",
                                     "full",
@@ -6587,6 +7572,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6599,19 +7602,20 @@
                         "name": "Blaine Perkins",
                         "series": "DEVELOPMENT",
                         "token": "bp_2d75",
-                        "score": 275.0,
+                        "score": 302.0,
                         "maxScore": 590.0,
-                        "gap": -87.3,
-                        "scPts": 162.0,
+                        "gap": -114.3,
+                        "scPts": 189.0,
                         "recoveryPts": 13.0,
                         "compPts": 20.0,
                         "hydrationPts": 80.0,
-                        "attendancePts": 60.0,
-                        "sessionsAttended": 6,
+                        "attendancePts": 70.0,
+                        "sessionsAttended": 7,
                         "totalSessions": 12,
                         "completenessPct": 100.0,
-                        "completenessPts": 102.0,
+                        "completenessPts": 119.0,
                         "pips": [
+                                    "full",
                                     "full",
                                     "full",
                                     "full",
@@ -6673,6 +7677,15 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6685,19 +7698,21 @@
                         "name": "Sammy Smith",
                         "series": "NASCAR Xfinity",
                         "token": "ss_0747",
-                        "score": 202.0,
+                        "score": 256.0,
                         "maxScore": 590.0,
                         "gap": -160.3,
-                        "scPts": 189.0,
+                        "scPts": 243.0,
                         "recoveryPts": 13.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 70.0,
-                        "sessionsAttended": 7,
+                        "attendancePts": 90.0,
+                        "sessionsAttended": 9,
                         "totalSessions": 12,
                         "completenessPct": 100.0,
-                        "completenessPts": 119.0,
+                        "completenessPts": 153.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full",
                                     "full",
@@ -6769,6 +7784,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Running 12/08 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Lift (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6781,19 +7814,21 @@
                         "name": "Ben Barnicoat",
                         "series": "GT3",
                         "token": "bb_337e",
-                        "score": 135.0,
+                        "score": 187.45,
                         "maxScore": 590.0,
-                        "gap": -227.3,
-                        "scPts": 135.0,
+                        "gap": -228.9,
+                        "scPts": 187.45,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 50.0,
-                        "sessionsAttended": 5,
+                        "attendancePts": 70.0,
+                        "sessionsAttended": 7,
                         "totalSessions": 12,
-                        "completenessPct": 100.0,
-                        "completenessPts": 85.0,
+                        "completenessPct": 98.7,
+                        "completenessPts": 117.5,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full",
                                     "full",
@@ -6845,6 +7880,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 90.9,
+                                                "basePts": 10.0,
+                                                "cardPts": 15.4,
+                                                "totalPts": 25.4,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6857,22 +7910,24 @@
                         "name": "Jackson Tovo",
                         "series": "Late Model",
                         "token": "jt_0329",
-                        "score": 98.0,
+                        "score": 177.12,
                         "maxScore": 590.0,
-                        "gap": -264.3,
-                        "scPts": 98.0,
+                        "gap": -239.2,
+                        "scPts": 147.12,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 40.0,
-                        "sessionsAttended": 4,
+                        "hydrationPts": 30.0,
+                        "attendancePts": 60.0,
+                        "sessionsAttended": 6,
                         "totalSessions": 12,
-                        "completenessPct": 85.3,
-                        "completenessPts": 58.0,
+                        "completenessPct": 85.4,
+                        "completenessPts": 87.1,
                         "pips": [
                                     "full",
                                     "full",
                                     "full",
+                                    "full",
+                                    "partial",
                                     "partial"
                         ],
                         "sessions": [
@@ -6911,6 +7966,24 @@
                                                 "cardPts": 9.1,
                                                 "totalPts": 19.1,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 90.9,
+                                                "basePts": 10.0,
+                                                "cardPts": 15.4,
+                                                "totalPts": 25.4,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6923,19 +7996,21 @@
                         "name": "Kyle Steckly",
                         "series": "Late Model",
                         "token": "ks_c22c",
-                        "score": 95.0,
+                        "score": 149.0,
                         "maxScore": 590.0,
                         "gap": -267.3,
-                        "scPts": 95.0,
+                        "scPts": 149.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 10.0,
-                        "sessionsAttended": 5,
+                        "attendancePts": 30.0,
+                        "sessionsAttended": 7,
                         "totalSessions": 12,
                         "completenessPct": 100.0,
-                        "completenessPts": 85.0,
+                        "completenessPts": 119.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full",
                                     "full",
@@ -6987,6 +8062,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -6996,134 +8089,23 @@
             {
                         "pos": 10,
                         "car": "",
-                        "name": "Kiko Porto",
-                        "series": "GT4",
-                        "token": "kp_cc2b",
-                        "score": 79.86,
-                        "maxScore": 590.0,
-                        "gap": -282.4,
-                        "scPts": 79.86,
-                        "recoveryPts": 0.0,
-                        "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 30.0,
-                        "sessionsAttended": 3,
-                        "totalSessions": 12,
-                        "completenessPct": 97.8,
-                        "completenessPts": 49.9,
-                        "pips": [
-                                    "full",
-                                    "full",
-                                    "full"
-                        ],
-                        "sessions": [
-                                    {
-                                                "date": "Thu 12/03",
-                                                "title": "Lowers Day 2",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 10.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 27.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Conditioning The Nor-Way",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 10.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 27.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Lowers 1",
-                                                "fidelityPct": 93.3,
-                                                "basePts": 10.0,
-                                                "cardPts": 15.9,
-                                                "totalPts": 25.9,
-                                                "attended": true
-                                    }
-                        ],
-                        "isRemote": false,
-                        "polarVerified": true,
-                        "coachNote": ""
-            },
-            {
-                        "pos": 11,
-                        "car": "",
-                        "name": "Brent Crews",
-                        "series": "NASCAR O'Reilly",
-                        "token": "bc_6d14",
-                        "score": 78.74,
-                        "maxScore": 590.0,
-                        "gap": -283.6,
-                        "scPts": 78.74,
-                        "recoveryPts": 0.0,
-                        "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 30.0,
-                        "sessionsAttended": 3,
-                        "totalSessions": 12,
-                        "completenessPct": 95.6,
-                        "completenessPts": 48.7,
-                        "pips": [
-                                    "full",
-                                    "full",
-                                    "full"
-                        ],
-                        "sessions": [
-                                    {
-                                                "date": "Mon 11/30",
-                                                "title": "Conditioning The Nor-Way",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 10.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 27.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Conditioning The Nor-Way",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 10.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 27.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Mon 12/07",
-                                                "title": "Lowers 1",
-                                                "fidelityPct": 86.7,
-                                                "basePts": 10.0,
-                                                "cardPts": 14.7,
-                                                "totalPts": 24.7,
-                                                "attended": true
-                                    }
-                        ],
-                        "isRemote": false,
-                        "polarVerified": true,
-                        "coachNote": ""
-            },
-            {
-                        "pos": 12,
-                        "car": "",
                         "name": "Ethan Tovo",
                         "series": "Late Model",
                         "token": "et_94ca",
-                        "score": 75.54,
+                        "score": 137.54,
                         "maxScore": 590.0,
-                        "gap": -286.8,
-                        "scPts": 75.54,
+                        "gap": -278.8,
+                        "scPts": 102.54,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 30.0,
-                        "sessionsAttended": 3,
+                        "hydrationPts": 35.0,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 12,
-                        "completenessPct": 89.3,
-                        "completenessPts": 45.5,
+                        "completenessPct": 92.0,
+                        "completenessPts": 62.5,
                         "pips": [
+                                    "full",
                                     "full",
                                     "full",
                                     "partial"
@@ -7155,6 +8137,167 @@
                                                 "cardPts": 13.6,
                                                 "totalPts": 23.6,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 11,
+                        "car": "",
+                        "name": "Kiko Porto",
+                        "series": "GT4",
+                        "token": "kp_cc2b",
+                        "score": 131.65,
+                        "maxScore": 590.0,
+                        "gap": -284.7,
+                        "scPts": 131.65,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 50.0,
+                        "sessionsAttended": 5,
+                        "totalSessions": 12,
+                        "completenessPct": 96.1,
+                        "completenessPts": 81.7,
+                        "pips": [
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Thu 12/03",
+                                                "title": "Lowers Day 2",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 93.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 15.9,
+                                                "totalPts": 25.9,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 87.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 14.8,
+                                                "totalPts": 24.8,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 12,
+                        "car": "",
+                        "name": "Brent Crews",
+                        "series": "NASCAR O'Reilly",
+                        "token": "bc_6d14",
+                        "score": 117.56,
+                        "maxScore": 590.0,
+                        "gap": -298.8,
+                        "scPts": 117.56,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 50.0,
+                        "sessionsAttended": 5,
+                        "totalSessions": 12,
+                        "completenessPct": 79.5,
+                        "completenessPts": 67.6,
+                        "pips": [
+                                    "full",
+                                    "full",
+                                    "full",
+                                    "partial",
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 11/30",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Conditioning The Nor-Way",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Mon 12/07",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 86.7,
+                                                "basePts": 10.0,
+                                                "cardPts": 14.7,
+                                                "totalPts": 24.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 30.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 5.2,
+                                                "totalPts": 15.2,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -7167,19 +8310,21 @@
                         "name": "Dawson Sutton",
                         "series": "DEVELOPMENT",
                         "token": "ds_f78a",
-                        "score": 54.0,
+                        "score": 108.0,
                         "maxScore": 590.0,
                         "gap": -308.3,
-                        "scPts": 54.0,
+                        "scPts": 108.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
-                        "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "attendancePts": 40.0,
+                        "sessionsAttended": 4,
                         "totalSessions": 12,
                         "completenessPct": 100.0,
-                        "completenessPts": 34.0,
+                        "completenessPts": 68.0,
                         "pips": [
+                                    "full",
+                                    "full",
                                     "full",
                                     "full"
                         ],
@@ -7201,6 +8346,24 @@
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
                                                 "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1 (Calendar)",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
                                     }
                         ],
                         "isRemote": false,
@@ -7210,33 +8373,34 @@
             {
                         "pos": 14,
                         "car": "",
-                        "name": "Jake Bollman",
+                        "name": "Gavan Boschele",
                         "series": "ARCA",
-                        "token": "jb_5278",
-                        "score": 54.0,
+                        "token": "gp_3w84",
+                        "score": 66.36,
                         "maxScore": 590.0,
-                        "gap": -308.3,
-                        "scPts": 54.0,
+                        "gap": -349.9,
+                        "scPts": 66.36,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
                         "hydrationPts": 0.0,
                         "attendancePts": 20.0,
-                        "sessionsAttended": 2,
+                        "sessionsAttended": 3,
                         "totalSessions": 12,
-                        "completenessPct": 100.0,
-                        "completenessPts": 34.0,
+                        "completenessPct": 90.9,
+                        "completenessPts": 46.4,
                         "pips": [
                                     "full",
+                                    "partial",
                                     "full"
                         ],
                         "sessions": [
                                     {
-                                                "date": "Mon 11/30",
-                                                "title": "Lowers 1",
+                                                "date": "Mon 11/23",
+                                                "title": "GPP 2026 Day 1",
                                                 "fidelityPct": 100.0,
-                                                "basePts": 10.0,
+                                                "basePts": 0.0,
                                                 "cardPts": 17.0,
-                                                "totalPts": 27.0,
+                                                "totalPts": 17.0,
                                                 "attended": true
                                     },
                                     {
@@ -7246,6 +8410,15 @@
                                                 "basePts": 10.0,
                                                 "cardPts": 17.0,
                                                 "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 72.7,
+                                                "basePts": 10.0,
+                                                "cardPts": 12.4,
+                                                "totalPts": 22.4,
                                                 "attended": true
                                     }
                         ],
@@ -7256,12 +8429,68 @@
             {
                         "pos": 15,
                         "car": "",
-                        "name": "John Hunter Nemechek",
-                        "series": "NASCAR Cup",
-                        "token": "jh_5a8f",
+                        "name": "Jade Avedisian",
+                        "series": "Late Model",
+                        "token": "ja_6y15",
+                        "score": 63.56,
+                        "maxScore": 590.0,
+                        "gap": -352.8,
+                        "scPts": 63.56,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 30.0,
+                        "sessionsAttended": 3,
+                        "totalSessions": 12,
+                        "completenessPct": 65.8,
+                        "completenessPts": 33.6,
+                        "pips": [
+                                    "full",
+                                    "partial",
+                                    "partial"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 11/30",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 86.7,
+                                                "basePts": 10.0,
+                                                "cardPts": 14.7,
+                                                "totalPts": 24.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Conditioning Total Work",
+                                                "fidelityPct": 80.4,
+                                                "basePts": 10.0,
+                                                "cardPts": 13.7,
+                                                "totalPts": 23.7,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/08",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 30.3,
+                                                "basePts": 10.0,
+                                                "cardPts": 5.2,
+                                                "totalPts": 15.2,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 16,
+                        "car": "",
+                        "name": "Jake Bollman",
+                        "series": "ARCA",
+                        "token": "jb_5278",
                         "score": 54.0,
                         "maxScore": 590.0,
-                        "gap": -308.3,
+                        "gap": -362.3,
                         "scPts": 54.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
@@ -7300,14 +8529,60 @@
                         "coachNote": ""
             },
             {
-                        "pos": 16,
+                        "pos": 17,
+                        "car": "",
+                        "name": "John Hunter Nemechek",
+                        "series": "NASCAR Cup",
+                        "token": "jh_5a8f",
+                        "score": 54.0,
+                        "maxScore": 590.0,
+                        "gap": -362.3,
+                        "scPts": 54.0,
+                        "recoveryPts": 0.0,
+                        "compPts": 0.0,
+                        "hydrationPts": 0.0,
+                        "attendancePts": 20.0,
+                        "sessionsAttended": 2,
+                        "totalSessions": 12,
+                        "completenessPct": 100.0,
+                        "completenessPts": 34.0,
+                        "pips": [
+                                    "full",
+                                    "full"
+                        ],
+                        "sessions": [
+                                    {
+                                                "date": "Mon 11/30",
+                                                "title": "Lowers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    },
+                                    {
+                                                "date": "Tue 12/01",
+                                                "title": "Uppers 1",
+                                                "fidelityPct": 100.0,
+                                                "basePts": 10.0,
+                                                "cardPts": 17.0,
+                                                "totalPts": 27.0,
+                                                "attended": true
+                                    }
+                        ],
+                        "isRemote": false,
+                        "polarVerified": true,
+                        "coachNote": ""
+            },
+            {
+                        "pos": 18,
                         "car": "",
                         "name": "Kaz Grala",
                         "series": "Reserve Driver",
                         "token": "kg_0d77",
                         "score": 54.0,
                         "maxScore": 590.0,
-                        "gap": -308.3,
+                        "gap": -362.3,
                         "scPts": 54.0,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
@@ -7346,14 +8621,14 @@
                         "coachNote": ""
             },
             {
-                        "pos": 17,
+                        "pos": 19,
                         "car": "",
                         "name": "Kaden Honeycutt",
                         "series": "NASCAR Truck",
                         "token": "kh_2a78",
                         "score": 46.14,
                         "maxScore": 590.0,
-                        "gap": -316.2,
+                        "gap": -370.2,
                         "scPts": 46.14,
                         "recoveryPts": 0.0,
                         "compPts": 0.0,
@@ -7394,88 +8669,6 @@
                                                 "basePts": 0.0,
                                                 "cardPts": 12.1,
                                                 "totalPts": 12.1,
-                                                "attended": true
-                                    }
-                        ],
-                        "isRemote": false,
-                        "polarVerified": true,
-                        "coachNote": ""
-            },
-            {
-                        "pos": 18,
-                        "car": "",
-                        "name": "Gavan Boschele",
-                        "series": "ARCA",
-                        "token": "gp_3w84",
-                        "score": 44.0,
-                        "maxScore": 590.0,
-                        "gap": -318.3,
-                        "scPts": 44.0,
-                        "recoveryPts": 0.0,
-                        "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 10.0,
-                        "sessionsAttended": 2,
-                        "totalSessions": 12,
-                        "completenessPct": 100.0,
-                        "completenessPts": 34.0,
-                        "pips": [
-                                    "full",
-                                    "full"
-                        ],
-                        "sessions": [
-                                    {
-                                                "date": "Mon 11/23",
-                                                "title": "GPP 2026 Day 1",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 0.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 17.0,
-                                                "attended": true
-                                    },
-                                    {
-                                                "date": "Tue 12/01",
-                                                "title": "Uppers 1",
-                                                "fidelityPct": 100.0,
-                                                "basePts": 10.0,
-                                                "cardPts": 17.0,
-                                                "totalPts": 27.0,
-                                                "attended": true
-                                    }
-                        ],
-                        "isRemote": false,
-                        "polarVerified": true,
-                        "coachNote": ""
-            },
-            {
-                        "pos": 19,
-                        "car": "",
-                        "name": "Jade Avedisian",
-                        "series": "Late Model",
-                        "token": "ja_6y15",
-                        "score": 24.74,
-                        "maxScore": 590.0,
-                        "gap": -337.6,
-                        "scPts": 24.74,
-                        "recoveryPts": 0.0,
-                        "compPts": 0.0,
-                        "hydrationPts": 0.0,
-                        "attendancePts": 10.0,
-                        "sessionsAttended": 1,
-                        "totalSessions": 12,
-                        "completenessPct": 86.7,
-                        "completenessPts": 14.7,
-                        "pips": [
-                                    "full"
-                        ],
-                        "sessions": [
-                                    {
-                                                "date": "Mon 11/30",
-                                                "title": "Lowers 1",
-                                                "fidelityPct": 86.7,
-                                                "basePts": 10.0,
-                                                "cardPts": 14.7,
-                                                "totalPts": 24.7,
                                                 "attended": true
                                     }
                         ],
@@ -8682,18 +9875,39 @@
             const ov = calOverrides[ev.id] || {};
             const merged = Object.assign({}, ev, ov);
             if (merged.isGroupBlock && !merged.isCustomEvent) {
-                if (Array.isArray(ov.attendees)) {
-                    const forms = ov.attendeeForms || {};
-                    const ptsMap = ov.attendeePts || {};
-                    merged.attendees = ov.attendees.map(name => ({
+                const reportAtts = ev.attendees || [];
+                const forms = ov.attendeeForms || {};
+                const ptsMap = ov.attendeePts || {};
+                const added = Array.isArray(ov.addedAttendees) ? ov.addedAttendees : [];
+                const removed = new Set(Array.isArray(ov.removedAttendees) ? ov.removedAttendees : []);
+
+                // Backward-compatible: ignore stale empty ov.attendees=[] when report now has data
+                if (added.length || removed.size) {
+                    const byName = {};
+                    reportAtts.forEach(a => {
+                        if (!removed.has(a.athlete)) {
+                            byName[a.athlete] = Object.assign({}, a);
+                        }
+                    });
+                    added.forEach(name => {
+                        if (!byName[name]) byName[name] = { athlete: name, formPct: null, pts: null };
+                    });
+                    merged.attendees = Object.values(byName).map(a => ({
+                        athlete: a.athlete,
+                        formPct: forms[a.athlete] !== undefined ? forms[a.athlete] : a.formPct,
+                        pts: ptsMap[a.athlete] !== undefined ? ptsMap[a.athlete] : a.pts,
+                    })).sort((a, b) => a.athlete.localeCompare(b.athlete));
+                } else if (Array.isArray(ov.attendees) && (ov.attendees.length > 0 || reportAtts.length === 0)) {
+                    const byName = {};
+                    reportAtts.forEach(a => { byName[a.athlete] = a; });
+                    const unionNames = Array.from(new Set([...reportAtts.map(a => a.athlete), ...ov.attendees])).sort();
+                    merged.attendees = unionNames.map(name => ({
                         athlete: name,
-                        formPct: forms[name] !== undefined ? forms[name] : null,
-                        pts: ptsMap[name] !== undefined ? ptsMap[name] : null,
+                        formPct: forms[name] !== undefined ? forms[name] : (byName[name] ? byName[name].formPct : null),
+                        pts: ptsMap[name] !== undefined ? ptsMap[name] : (byName[name] ? byName[name].pts : null),
                     }));
-                } else if (ov.attendeeForms || ov.attendeePts) {
-                    const forms = ov.attendeeForms || {};
-                    const ptsMap = ov.attendeePts || {};
-                    merged.attendees = (ev.attendees || []).map(a => ({
+                } else if (ov.attendeeForms || ov.attendeePts || reportAtts.length) {
+                    merged.attendees = reportAtts.map(a => ({
                         athlete: a.athlete,
                         formPct: forms[a.athlete] !== undefined ? forms[a.athlete] : a.formPct,
                         pts: ptsMap[a.athlete] !== undefined ? ptsMap[a.athlete] : a.pts,
@@ -8928,6 +10142,8 @@
 
             onCalModeChange();
             calEditSnapshot = _getCalEditFormState();
+            const rstBtn = document.getElementById('calEditResetBtn');
+            if (rstBtn) rstBtn.style.display = calOverrides[evId] ? 'inline-flex' : 'none';
             document.getElementById('calEditModal').classList.add('active');
         }
 
@@ -8976,6 +10192,16 @@
         function closeCalEditModalDirect() {
             calEditSnapshot = null;
             document.getElementById('calEditModal').classList.remove('active');
+        }
+
+
+        async function resetCalSessionOverride() {
+            if (!isCoachUnlocked || !calActiveEventId) return;
+            delete calOverrides[calActiveEventId];
+            closeCalEditModalDirect();
+            await persistCalOverrides();
+            recalculateStandingsFromCalendar();
+            renderVerificationCalendar();
         }
 
         async function saveCalEditModal() {
@@ -9249,7 +10475,11 @@
 
         async function saveCalGroupEditModal() {
             if (!isCoachUnlocked || !calActiveEventId) return;
+            const rawEv = CALENDAR_EVENTS.find(e => e.id === calActiveEventId);
+            const reportSet = new Set((rawEv && rawEv.attendees ? rawEv.attendees : []).map(a => a.athlete));
             const attendees = [];
+            const addedAttendees = [];
+            const removedAttendees = [];
             const attendeeForms = {};
             const attendeePts = {};
             document.querySelectorAll('#calGroupEditList .cal-group-item').forEach(row => {
@@ -9258,20 +10488,28 @@
                 const ptsInp = row.querySelector('.cal-grp-pts');
                 if (chk && chk.checked) {
                     attendees.push(chk.value);
+                    if (!reportSet.has(chk.value)) addedAttendees.push(chk.value);
                     if (pctInp && pctInp.value !== '') {
                         attendeeForms[chk.value] = Math.max(0, Math.min(100, Number(pctInp.value)));
                     }
                     if (ptsInp && ptsInp.value !== '') {
                         attendeePts[chk.value] = Math.max(0, Math.min(100, Number(ptsInp.value)));
                     }
+                } else if (chk && reportSet.has(chk.value)) {
+                    removedAttendees.push(chk.value);
                 }
             });
-            calOverrides[calActiveEventId] = {
-                attendees,
-                attendeeForms,
-                attendeePts,
-                updatedAt: new Date().toISOString(),
-            };
+            if (!attendees.length && !removedAttendees.length && !Object.keys(attendeeForms).length && !Object.keys(attendeePts).length) {
+                delete calOverrides[calActiveEventId];
+            } else {
+                calOverrides[calActiveEventId] = {
+                    addedAttendees,
+                    removedAttendees,
+                    attendeeForms,
+                    attendeePts,
+                    updatedAt: new Date().toISOString(),
+                };
+            }
             closeGroupEditModalDirect();
             await persistCalOverrides();
             recalculateStandingsFromCalendar();
@@ -9320,12 +10558,13 @@
 
             const extraGroupPts = {};
             Object.entries(calOverrides).forEach(([evId, ov]) => {
-                if (evId === '__customEvents' || !ov || !Array.isArray(ov.attendees)) return;
+                const ovAttList = Array.isArray(ov && ov.addedAttendees) ? ov.addedAttendees : (Array.isArray(ov && ov.attendees) ? ov.attendees : null);
+                if (evId === '__customEvents' || !ov || !ovAttList || !ovAttList.length) return;
                 const dateMatch = evId.match(/(\d{4}-\d{2}-\d{2})/);
                 const evDate = dateMatch ? dateMatch[1] : '';
                 if (!evDate || evDate < minDate || evDate > maxDate) return;
                 const ptsMap = ov.attendeePts || {};
-                ov.attendees.forEach(name => {
+                ovAttList.forEach(name => {
                     if (!extraGroupPts[name]) extraGroupPts[name] = { usg: 0, yoga: 0, comp: 0, sc: 0 };
                     if (evId.startsWith('group-usg-')) extraGroupPts[name].usg += Number(ptsMap[name] !== undefined ? ptsMap[name] : 50);
                     else if (evId.startsWith('group-yoga-')) extraGroupPts[name].yoga += 10;

@@ -1672,6 +1672,26 @@
             border-right: 1px solid #334155;
             border-bottom: 1px solid #334155;
         }
+        .cal-popover-arrow.arrow-down {
+            border-left: none;
+            border-top: none;
+            border-right: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+            transform: rotate(45deg);
+        }
+        .cal-popover-arrow.arrow-up {
+            transform: rotate(45deg);
+        }
+        .score-card-clickable {
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+            position: relative;
+        }
+        .score-card-clickable:hover {
+            border-color: rgba(252, 198, 0, 0.55) !important;
+            background: rgba(255, 255, 255, 0.06) !important;
+            transform: translateY(-1px);
+        }
         .cal-pop-row {
             display: flex;
             justify-content: space-between;
@@ -1997,6 +2017,12 @@
     <div class="cal-popover" id="calPopover" onclick="event.stopPropagation()">
         <div class="cal-popover-arrow" id="calPopoverArrow"></div>
         <div id="calPopoverContent"></div>
+    </div>
+
+    <!-- Anchored Driver Score Breakdown Popover -->
+    <div class="cal-popover" id="scoreBreakdownPopover" style="width: 330px; z-index: 3200;" onclick="event.stopPropagation()">
+        <div class="cal-popover-arrow" id="scoreBreakdownArrow"></div>
+        <div id="scoreBreakdownContent"></div>
     </div>
 
     <!-- Centered Calendar Edit Modal (Dimmed Backdrop) -->
@@ -8956,23 +8982,23 @@
 
                         <!-- 4 Departmental Sub-Score Breakdown Cards -->
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0;">
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
-                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">🏋️ S&C Sessions</div>
+                            <div class="score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'sc')" title="Click for S&C session breakdown" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
+                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">🏋️ S&C Sessions <span style="opacity:0.65;">▾</span></div>
                                 <div style="font-size: 18px; font-weight: 700; color: var(--gold); font-family: var(--font-mono); margin-top: 2px;">${Math.round(d.scPts)} <span style="font-size: 11px; color: var(--text-muted);">/ ${Math.round(162 * currentWeek)}</span></div>
                                 <div style="font-size: 10px; color: #9ca3af; margin-top: 2px;">${d.sessionsAttended}/${d.totalSessions} Attended • ${d.completenessPct}% Card</div>
                             </div>
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
-                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">🧘 Yoga & Recovery</div>
+                            <div class="score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'yoga')" title="Click for Yoga & Recovery breakdown" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
+                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">🧘 Yoga & Recovery <span style="opacity:0.65;">▾</span></div>
                                 <div style="font-size: 18px; font-weight: 700; color: var(--cyan); font-family: var(--font-mono); margin-top: 2px;">${Math.round(d.recoveryPts)} <span style="font-size: 11px; color: var(--text-muted);">/ ${Math.round(13 * currentWeek)}</span></div>
                                 <div style="font-size: 10px; color: #9ca3af; margin-top: 2px;">Wed Yoga & Recovery Log</div>
                             </div>
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
-                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">🏁 Friday Comp</div>
+                            <div class="score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'comp')" title="Click for Friday Comp breakdown" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
+                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">🏁 Friday Comp <span style="opacity:0.65;">▾</span></div>
                                 <div style="font-size: 18px; font-weight: 700; color: var(--green); font-family: var(--font-mono); margin-top: 2px;">${Math.round(d.compPts)} <span style="font-size: 11px; color: var(--text-muted);">/ ${Math.round(20 * currentWeek)}</span></div>
                                 <div style="font-size: 10px; color: #9ca3af; margin-top: 2px;">Hub Check-In Event</div>
                             </div>
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
-                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">💧 USG Hydration</div>
+                            <div class="score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'hydration')" title="Click for USG Hydration breakdown" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
+                                <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">💧 USG Hydration <span style="opacity:0.65;">▾</span></div>
                                 <div style="font-size: 18px; font-weight: 700; color: #60a5fa; font-family: var(--font-mono); margin-top: 2px;">${Math.round(d.hydrationPts)} <span style="font-size: 11px; color: var(--text-muted);">/ ${Math.round(100 * currentWeek)}</span></div>
                                 <div style="font-size: 10px; color: #9ca3af; margin-top: 2px;">Mon/Wed Hydration Tiers</div>
                             </div>
@@ -9220,23 +9246,23 @@
                     <div class="mobile-kpi-val" style="color: var(--gold);">${Math.round(d.score)}</div>
                     <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);">of ${Math.round(getMaxPossible())} max (W${currentWeek})</div>
                 </div>
-                <div class="mobile-kpi-box">
-                    <div class="mobile-kpi-title">🏋️ S&C Sessions</div>
+                <div class="mobile-kpi-box score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'sc')">
+                    <div class="mobile-kpi-title">🏋️ S&C Sessions ▾</div>
                     <div class="mobile-kpi-val" style="color: var(--gold);">${Math.round(d.scPts)}</div>
                     <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);">of ${Math.round(162 * currentWeek)} max</div>
                 </div>
-                <div class="mobile-kpi-box">
-                    <div class="mobile-kpi-title">🧘 Yoga & Recovery</div>
+                <div class="mobile-kpi-box score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'yoga')">
+                    <div class="mobile-kpi-title">🧘 Yoga & Recovery ▾</div>
                     <div class="mobile-kpi-val" style="color: var(--cyan);">${Math.round(d.recoveryPts)}</div>
                     <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);">of ${Math.round(13 * currentWeek)} max</div>
                 </div>
-                <div class="mobile-kpi-box">
-                    <div class="mobile-kpi-title">🏁 Friday Comp</div>
+                <div class="mobile-kpi-box score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'comp')">
+                    <div class="mobile-kpi-title">🏁 Friday Comp ▾</div>
                     <div class="mobile-kpi-val" style="color: var(--green);">${Math.round(d.compPts)}</div>
                     <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);">of ${Math.round(20 * currentWeek)} max</div>
                 </div>
-                <div class="mobile-kpi-box">
-                    <div class="mobile-kpi-title">💧 USG Hydration</div>
+                <div class="mobile-kpi-box score-card-clickable" onclick="openScoreBreakdownPopover(event, this, '${d.name.replace(/'/g, "\\'")}', 'hydration')">
+                    <div class="mobile-kpi-title">💧 USG Hydration ▾</div>
                     <div class="mobile-kpi-val" style="color: #60a5fa;">${Math.round(d.hydrationPts)}</div>
                     <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-mono);">of ${Math.round(100 * currentWeek)} max</div>
                 </div>
@@ -10153,9 +10179,142 @@
             if (pop) pop.classList.remove('active');
         }
 
+        function closeScoreBreakdownPopover() {
+            const pop = document.getElementById('scoreBreakdownPopover');
+            if (pop) pop.classList.remove('active');
+        }
+
+        function _getScopeDateBounds() {
+            if (currentScope === 'w1') return { minDate: '2026-11-23', maxDate: '2026-12-06', weekLimit: 1 };
+            if (currentScope === 'w2') return { minDate: '2026-12-07', maxDate: '2026-12-13', weekLimit: 1 };
+            return { minDate: '2026-11-23', maxDate: '2026-12-13', weekLimit: 2 };
+        }
+
+        function openScoreBreakdownPopover(evt, cardEl, driverName, kind) {
+            if (evt) evt.stopPropagation();
+            const pop = document.getElementById('scoreBreakdownPopover');
+            const arrow = document.getElementById('scoreBreakdownArrow');
+            const body = document.getElementById('scoreBreakdownContent');
+            if (!pop || !arrow || !body) return;
+
+            const dataset = getActiveDrivers();
+            const d = dataset.find(x => x.name === driverName);
+            if (!d) return;
+
+            const { minDate, maxDate, weekLimit } = _getScopeDateBounds();
+            const customEvents = getCustomCalEvents().filter(e => e.date >= minDate && e.date <= maxDate);
+            const cfg = {
+                sc: { title: '🏋️ S&C Sessions', color: 'var(--gold)', maxPts: 162 * weekLimit, counted: d.scPts },
+                yoga: { title: '🧘 Yoga & Recovery', color: 'var(--cyan)', maxPts: 13 * weekLimit, counted: d.recoveryPts },
+                comp: { title: '🏁 Friday Comp', color: 'var(--green)', maxPts: 20 * weekLimit, counted: d.compPts },
+                hydration: { title: '💧 USG Hydration', color: '#60a5fa', maxPts: 100 * weekLimit, counted: d.hydrationPts },
+            }[kind];
+
+            const items = [];
+            if (kind === 'sc') {
+                (d.sessions || []).forEach(s => {
+                    const modeBadge = s.isRemote ? 'Remote' : `${Math.round(s.fidelityPct)}%`;
+                    items.push({
+                        label: `${s.date} • ${s.title}`,
+                        sub: `${modeBadge} (${Math.round(s.basePts)} att + ${Math.round(s.cardPts)} card)`,
+                        pts: Number(s.totalPts || 0),
+                    });
+                });
+                customEvents.filter(e => e.ptsTarget === 'sc').forEach(ev => {
+                    const att = (ev.attendees || []).find(a => a.athlete === driverName);
+                    if (att) items.push({ label: `${ev.date.slice(5).replace('-', '/')} • ${ev.title}`, sub: 'Custom / Make-Up', pts: Number(att.pts || 0) });
+                });
+            } else {
+                const prefix = kind === 'hydration' ? 'group-usg-' : (kind === 'yoga' ? 'group-yoga-' : 'group-comp-');
+                const targetKey = kind === 'yoga' ? 'recovery' : kind;
+                const defaultPts = kind === 'hydration' ? 50 : (kind === 'yoga' ? 10 : 20);
+                CALENDAR_EVENTS.filter(e => e.id.startsWith(prefix) && e.date >= minDate && e.date <= maxDate).forEach(rawEv => {
+                    const merged = getMergedCalEvent(rawEv);
+                    const att = (merged.attendees || []).find(a => a.athlete === driverName);
+                    const rawAtt = (rawEv.attendees || []).find(a => a.athlete === driverName);
+                    const ov = calOverrides[rawEv.id] || {};
+                    if (att) {
+                        const pts = Number(att.pts !== undefined && att.pts !== null ? att.pts : defaultPts);
+                        const subParts = [];
+                        if (rawAtt && rawAtt.usg) subParts.push(`USG ${rawAtt.usg}`);
+                        if (rawAtt && rawAtt.status) subParts.push(rawAtt.status);
+                        if (!rawAtt) subParts.push('Added manually');
+                        else if (ov.attendeePts && ov.attendeePts[driverName] !== undefined && Number(ov.attendeePts[driverName]) !== Number(rawAtt.pts)) subParts.push('Score edited');
+                        items.push({ label: `${rawEv.date.slice(5).replace('-', '/')} • ${rawEv.title}`, sub: subParts.join(' • ') || 'CSV Log', pts });
+                    } else if (rawAtt && Array.isArray(ov.removedAttendees) && ov.removedAttendees.includes(driverName)) {
+                        items.push({ label: `${rawEv.date.slice(5).replace('-', '/')} • ${rawEv.title}`, sub: 'Removed from event', pts: 0, muted: true });
+                    }
+                });
+                customEvents.filter(e => e.ptsTarget === targetKey).forEach(ev => {
+                    const att = (ev.attendees || []).find(a => a.athlete === driverName);
+                    if (att) {
+                        items.push({ label: `${ev.date.slice(5).replace('-', '/')} • ${ev.title}`, sub: 'Custom / Make-Up', pts: Number(att.pts || 0) });
+                    }
+                });
+            }
+
+            const rawSum = items.reduce((acc, it) => acc + (it.muted ? 0 : it.pts), 0);
+            const countedRounded = Math.round(cfg.counted * 100) / 100;
+            const diff = Math.round((countedRounded - rawSum) * 100) / 100;
+            if (Math.abs(diff) >= 0.5 && countedRounded < cfg.maxPts) {
+                items.push({ label: 'Report Baseline Adjustment', sub: 'Non-calendar CSV entry', pts: diff });
+            }
+
+            const rowsHtml = items.length
+                ? items.map(it => `
+                    <div class="cal-pop-row" style="align-items:center;gap:8px;${it.muted ? 'opacity:0.5;text-decoration:line-through;' : ''}">
+                        <div style="min-width:0;">
+                            <div style="color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.label}</div>
+                            <div style="color:var(--text-muted);font-size:10px;font-family:var(--font-mono);">${it.sub || ''}</div>
+                        </div>
+                        <span style="color:${it.muted ? 'var(--text-muted)' : 'var(--gold)'};font-family:var(--font-mono);font-size:12px;font-weight:700;flex-shrink:0;">${it.pts >= 0 ? '+' : ''}${Math.round(it.pts * 10) / 10} pts</span>
+                    </div>
+                `).join('')
+                : '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">No sessions or entries counted in this period.</div>';
+
+            const capNote = rawSum > cfg.maxPts ? `<div style="font-size:10px;color:#fbbf24;font-family:var(--font-mono);margin-top:4px;">Capped at ${Math.round(cfg.maxPts)} max (${Math.round(rawSum)} raw)</div>` : '';
+            body.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <strong style="font-family:var(--font-display);color:${cfg.color};font-size:15px;">${cfg.title}</strong>
+                    <button class="modal-close" style="font-size:18px;" onclick="closeScoreBreakdownPopover()">&times;</button>
+                </div>
+                <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:8px;">${driverName} • ${currentScope === 'overall' ? 'Overall (W1+W2)' : currentScope.toUpperCase()}</div>
+                <div style="max-height:220px;overflow-y:auto;">${rowsHtml}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);font-family:var(--font-mono);font-size:12px;">
+                    <span style="color:var(--text-muted);">Counted Total</span>
+                    <span style="color:${cfg.color};font-weight:700;">${Math.round(countedRounded)} / ${Math.round(cfg.maxPts)} pts</span>
+                </div>
+                ${capNote}
+            `;
+
+            pop.classList.add('active');
+            const rect = cardEl.getBoundingClientRect();
+            const popW = pop.offsetWidth || 330;
+            const popH = pop.offsetHeight || 220;
+            const placeAbove = rect.top - popH - 12 >= 12;
+            const top = placeAbove ? (rect.top - popH - 10) : Math.min(window.innerHeight - popH - 12, rect.bottom + 10);
+            const centerX = rect.left + rect.width / 2;
+            const left = Math.max(12, Math.min(window.innerWidth - popW - 12, centerX - popW / 2));
+
+            pop.style.left = `${left}px`;
+            pop.style.top = `${top}px`;
+            arrow.className = 'cal-popover-arrow ' + (placeAbove ? 'arrow-down' : 'arrow-up');
+            arrow.style.left = `${Math.max(16, Math.min(popW - 28, centerX - left - 6))}px`;
+            arrow.style.top = placeAbove ? `${popH - 6}px` : '-7px';
+        }
+
         document.addEventListener('click', (e) => {
             if (!e.target.closest('#calPopover') && !e.target.closest('.cal-card')) {
                 closeCalPopover();
+            }
+            if (!e.target.closest('#scoreBreakdownPopover') && !e.target.closest('.score-card-clickable')) {
+                closeScoreBreakdownPopover();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCalPopover();
+                closeScoreBreakdownPopover();
             }
         });
 

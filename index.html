@@ -1604,7 +1604,7 @@
         .cal-cat-hydration { background: rgba(220, 38, 38, 0.26); border-left: 3px solid #ef4444; }
         .cal-cat-yoga { background: rgba(124, 58, 237, 0.28); border-left: 3px solid #8b5cf6; }
         .cal-cat-comp_day { background: rgba(56, 189, 248, 0.24); border-left: 3px solid #38bdf8; }
-        .cal-cat-makeup { background: rgba(2, 132, 199, 0.28); border-left: 3px solid #0ea5e9; }
+        .cal-cat-makeup { background: rgba(234, 179, 8, 0.24); border-left: 3px solid #eab308; }
 
         .cal-card-top {
             display: flex;
@@ -1969,6 +1969,7 @@
                 <button class="btn" onclick="shiftCalendarWeek(1)">Next Week ▶</button>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary" id="calAddEventBtn" onclick="openAddEventModal()" style="display:none;padding:6px 12px;font-size:12px;">+ Add Event</button>
                 <select class="cal-select" id="calDriverFilter" onchange="renderVerificationCalendar()" style="width: 190px; padding: 6px 10px; font-size: 12px;">
                     <option value="ALL">All Drivers</option>
                 </select>
@@ -1982,7 +1983,7 @@
             <div class="cal-legend">
                 <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#3b82f6;"></span>S&amp;C Lift / Cond</span>
                 <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#db2777;"></span>Remote / On-Own</span>
-                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#0ea5e9;"></span>Make-Up Session</span>
+                <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#eab308;"></span>Make-Up Session</span>
                 <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#38bdf8;"></span>Competition Day</span>
                 <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#8b5cf6;"></span>Yoga / Shiftwave</span>
                 <span class="cal-leg-item"><span class="cal-leg-dot" style="background:#ef4444;"></span>Hydration (USG)</span>
@@ -2156,6 +2157,58 @@
         </div>
     </div>
 
+
+    <!-- Centered Add/Edit Custom Event Modal (Retroactive Make-Ups, etc.) -->
+    <div class="modal-overlay" id="calAddEventModal" onclick="attemptCloseAddEventModal(event)">
+        <div class="modal-card" style="max-width: 500px;" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <h2 id="calAddModalHeading" style="font-family: var(--font-display); font-size: 18px; color: var(--gold); text-transform: uppercase;">+ Add Calendar Event</h2>
+                    <div style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);">Add retroactive make-up or one-time event</div>
+                </div>
+                <button class="modal-close" onclick="attemptCloseAddEventModalDirect()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="cal-field-group">
+                        <label for="calAddType">Event Type</label>
+                        <select class="cal-select" id="calAddType" onchange="onCalAddTypeChange()">
+                            <option value="hydration_makeup">Hydration Make-Up</option>
+                            <option value="sc_makeup">S&amp;C Make-Up</option>
+                            <option value="yoga">Yoga / Recovery</option>
+                            <option value="comp_day">Competition Day</option>
+                        </select>
+                    </div>
+                    <div class="cal-field-group">
+                        <label for="calAddTitle">Event Title</label>
+                        <input class="cal-input" type="text" id="calAddTitle" placeholder="Hydration Make-Up">
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="cal-field-group">
+                        <label for="calAddDate">Date</label>
+                        <input class="cal-input" type="date" id="calAddDate">
+                    </div>
+                    <div class="cal-field-group">
+                        <label for="calAddTime">Time</label>
+                        <input class="cal-input" type="text" id="calAddTime" value="10:00 AM">
+                    </div>
+                </div>
+                <div class="cal-field-group" style="margin-bottom:8px;">
+                    <label>Participating Drivers &amp; Points</label>
+                    <div class="cal-group-list" id="calAddDriverList" style="max-height:260px;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <button class="btn" id="calAddDeleteBtn" style="display:none;background:rgba(239,68,68,0.16);border-color:#ef4444;color:#fca5a5;" onclick="deleteCustomCalEvent()">Delete Event</button>
+                    <div style="display:flex;gap:10px;margin-left:auto;">
+                        <button class="btn" onclick="attemptCloseAddEventModalDirect()">Cancel</button>
+                        <button class="btn btn-primary" onclick="saveAddEventModal()">Save &amp; Update Standings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Rules Modal -->
     <div class="modal-overlay" id="rulesModal" onclick="closeRulesModal(event)">
         <div class="modal-card" onclick="event.stopPropagation()">
@@ -2175,7 +2228,7 @@
                         <li><strong>🏋️ S&C In-Gym Workouts (Max 162.0 pts):</strong> 6 sessions/week (Mon/Tue/Thu AM & PM). 10.0 pts attendance + up to 17.0 pts workout card fidelity (27.0 pts max per session).</li>
                         <li><strong>🧘 Wednesday Yoga & Recovery (Max 13.0 pts):</strong> 10.0 pts Yoga attendance + 3.0 pts Active Recovery (≥ 20 min logged in AMS Recovery Tracker).</li>
                         <li><strong>🏁 Friday Competition (Max 20.0 pts):</strong> 20.0 pts Event attendance via Teamworks Hub Event Check-In.</li>
-                        <li><strong>💧 Stephanie's USG Hydration (Max 100.0 pts):</strong> Monday & Thursday testing. 25.0 pts sample submission + up to 25.0 pts hydration tier score (Tier 1: 25 pts, Tier 2: 15 pts, Tier 3: 10 pts, Tier 4: 5 pts). Max 50.0 pts/test day.</li>
+                        <li><strong>💧 Stephanie's USG Hydration (Max 100.0 pts):</strong> Monday & Wednesday testing. 25.0 pts sample submission + up to 25.0 pts hydration tier score (Tier 1: 25 pts, Tier 2: 15 pts, Tier 3: 10 pts, Tier 4: 5 pts). Max 50.0 pts/test day.</li>
                     </ul>
                     <div class="rule-summary" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); flex-wrap: wrap;">
                         <span class="rule-pill">S&amp;C Workouts (162 pts)</span>
@@ -7697,7 +7750,7 @@
                             <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 6px; padding: 10px; text-align: center;">
                                 <div style="font-size: 10px; color: var(--text-muted); font-family: var(--font-display); text-transform: uppercase;">💧 USG Hydration</div>
                                 <div style="font-size: 18px; font-weight: 700; color: #60a5fa; font-family: var(--font-mono); margin-top: 2px;">${Math.round(d.hydrationPts)} <span style="font-size: 11px; color: var(--text-muted);">/ ${Math.round(100 * currentWeek)}</span></div>
-                                <div style="font-size: 10px; color: #9ca3af; margin-top: 2px;">Mon/Thu Hydration Tiers</div>
+                                <div style="font-size: 10px; color: #9ca3af; margin-top: 2px;">Mon/Wed Hydration Tiers</div>
                             </div>
                         </div>
 
@@ -8038,6 +8091,8 @@
             const authBtn = document.getElementById('authBtn');
             const exportDropdown = document.getElementById('exportShareDropdown');
             if (exportDropdown) exportDropdown.style.display = isCoachUnlocked ? '' : 'none';
+            const calAddBtn = document.getElementById('calAddEventBtn');
+            if (calAddBtn) calAddBtn.style.display = isCoachUnlocked ? 'inline-flex' : 'none';
             if (isCoachUnlocked) {
                 banner.innerHTML = `<span class="badge-coach-active">👑 COACH MASTER MODE ACTIVE — All Cards Unlocked</span>`;
                 if (authBtn) authBtn.innerHTML = `👑 Coach Mode`;
@@ -8480,7 +8535,9 @@
         let calSyncBackend = 'local-only';
         let calEditSnapshot = null;
         let calGroupSnapshot = null;
-        let calPendingDiscardTarget = null; // 'session' | 'group'
+        let calPendingDiscardTarget = null; // 'session' | 'group' | 'add_event'
+        let calAddSnapshot = null;
+        let calEditingCustomId = null;
 
         function getTodayEasternIso() {
             try {
@@ -8518,6 +8575,8 @@
                 if (calEl) calEl.classList.add('active');
                 if (btnS) btnS.classList.remove('active');
                 if (btnC) btnC.classList.add('active');
+                const addBtn = document.getElementById('calAddEventBtn');
+                if (addBtn) addBtn.style.display = isCoachUnlocked ? 'inline-flex' : 'none';
                 populateCalDriverFilter();
                 renderVerificationCalendar();
             } else {
@@ -8558,8 +8617,8 @@
             days.forEach((d, idx) => {
                 const iso = formatIsoDate(d);
                 const dayEvents = CALENDAR_EVENTS.filter(e => e.date === iso);
-                // Mon (1) & Thu (4): Hydration Testing
-                if ((idx === 1 || idx === 4) && !dayEvents.some(e => e.category === 'hydration')) {
+                // Mon (1) & Wed (3): Hydration Testing
+                if ((idx === 1 || idx === 3) && !dayEvents.some(e => e.category === 'hydration')) {
                     placeholders.push({
                         id: `group-usg-${iso}`,
                         date: iso,
@@ -8607,8 +8666,12 @@
             return placeholders;
         }
 
+        function getCustomCalEvents() {
+            return Array.isArray(calOverrides.__customEvents) ? calOverrides.__customEvents : [];
+        }
+
         function findCalEventById(evId) {
-            const found = CALENDAR_EVENTS.find(e => e.id === evId);
+            const found = CALENDAR_EVENTS.find(e => e.id === evId) || getCustomCalEvents().find(e => e.id === evId);
             if (found) return found;
             // Reconstruct placeholder if clicked from current week
             const days = [];
@@ -8621,17 +8684,22 @@
         function getMergedCalEvent(ev) {
             const ov = calOverrides[ev.id] || {};
             const merged = Object.assign({}, ev, ov);
-            if (merged.isGroupBlock) {
+            if (merged.isGroupBlock && !merged.isCustomEvent) {
                 if (Array.isArray(ov.attendees)) {
                     const forms = ov.attendeeForms || {};
+                    const ptsMap = ov.attendeePts || {};
                     merged.attendees = ov.attendees.map(name => ({
                         athlete: name,
                         formPct: forms[name] !== undefined ? forms[name] : null,
+                        pts: ptsMap[name] !== undefined ? ptsMap[name] : null,
                     }));
-                } else if (ov.attendeeForms) {
+                } else if (ov.attendeeForms || ov.attendeePts) {
+                    const forms = ov.attendeeForms || {};
+                    const ptsMap = ov.attendeePts || {};
                     merged.attendees = (ev.attendees || []).map(a => ({
                         athlete: a.athlete,
-                        formPct: ov.attendeeForms[a.athlete] !== undefined ? ov.attendeeForms[a.athlete] : a.formPct,
+                        formPct: forms[a.athlete] !== undefined ? forms[a.athlete] : a.formPct,
+                        pts: ptsMap[a.athlete] !== undefined ? ptsMap[a.athlete] : a.pts,
                     }));
                 }
             } else {
@@ -8669,7 +8737,7 @@
 
             const todayEtIso = getTodayEasternIso();
             const placeholders = getWeekPlaceholders(days);
-            const combinedEvents = CALENDAR_EVENTS.concat(placeholders);
+            const combinedEvents = CALENDAR_EVENTS.concat(getCustomCalEvents()).concat(placeholders);
             const filterDriver = (document.getElementById('calDriverFilter') || {}).value || 'ALL';
             const dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
@@ -8760,9 +8828,12 @@
 
             if (ev.isGroupBlock) {
                 const rowsHtml = (ev.attendees || []).map(a => {
-                    const rightHtml = ev.editableCompleteness && a.formPct !== null && a.formPct !== undefined
-                        ? `<span style="color:${getFormCompletenessColor(a.formPct)};font-family:var(--font-mono);font-size:11px;font-weight:700;">${Math.round(a.formPct)}%</span>`
-                        : `<span style="color:var(--green);font-size:11px;">✔ Present</span>`;
+                    let rightHtml = `<span style="color:var(--green);font-size:11px;">✔ Present</span>`;
+                    if (a.pts !== null && a.pts !== undefined) {
+                        rightHtml = `<span style="color:var(--gold);font-family:var(--font-mono);font-size:11px;font-weight:700;">+${Math.round(a.pts)} pts</span>`;
+                    } else if (ev.editableCompleteness && a.formPct !== null && a.formPct !== undefined) {
+                        rightHtml = `<span style="color:${getFormCompletenessColor(a.formPct)};font-family:var(--font-mono);font-size:11px;font-weight:700;">${Math.round(a.formPct)}%</span>`;
+                    }
                     return `
                         <div class="cal-pop-row" style="align-items:center;">
                             <span style="color:#fff;">${a.athlete}</span>
@@ -8779,7 +8850,7 @@
                     <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:8px;">${ev.date} • ${ev.startTime || ''}</div>
                     <div style="max-height:230px;overflow-y:auto;margin-bottom:8px;">${rowsHtml || '<div style="font-size:12px;color:var(--text-muted);padding:6px 0;">No attendees logged yet</div>'}</div>
                     ${isCoachUnlocked
-                        ? `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;" onclick="openCalGroupEditModal('${ev.id}')">✏️ Edit Attendance</button>`
+                        ? `<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px;" onclick="${ev.isCustomEvent ? `openAddEventModal('${ev.id}')` : `openCalGroupEditModal('${ev.id}')`}">✏️ ${ev.isCustomEvent ? 'Edit Event' : 'Edit Attendance'}</button>`
                         : `<div style="margin-top:8px;text-align:center;font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">🔒 Admin link required to edit</div>`}
                 `;
             } else {
@@ -8950,27 +9021,37 @@
             document.getElementById('calGroupEditSub').textContent = `${ev.date} • ${ev.startTime || ''}`;
 
             const presentMap = {};
+            const ptsMap = {};
             (ev.attendees || []).forEach(a => {
                 presentMap[a.athlete] = a.formPct !== null && a.formPct !== undefined ? Math.round(a.formPct) : '';
+                ptsMap[a.athlete] = a.pts !== null && a.pts !== undefined ? Math.round(a.pts) : 50;
             });
+            const isHydration = ev.category === 'hydration';
 
             const listEl = document.getElementById('calGroupEditList');
             listEl.innerHTML = getAllKnownAthletes().map(name => {
                 const isChecked = Object.prototype.hasOwnProperty.call(presentMap, name);
                 const pctVal = isChecked ? presentMap[name] : '';
-                const pctInput = ev.editableCompleteness
-                    ? `<div style="display:flex;align-items:center;gap:4px;">
+                const ptsVal = isChecked ? ptsMap[name] : 50;
+                let rightCtrl = '';
+                if (ev.editableCompleteness) {
+                    rightCtrl = `<div style="display:flex;align-items:center;gap:4px;">
                            <input type="number" min="0" max="100" value="${pctVal}" placeholder="%" class="cal-input cal-grp-pct" style="width:64px;padding:4px 6px;font-size:12px;text-align:right;">
                            <span style="font-size:11px;color:var(--text-muted);">%</span>
-                       </div>`
-                    : '';
+                       </div>`;
+                } else if (isHydration) {
+                    rightCtrl = `<div class="cal-grp-pts-wrap" style="display:${isChecked ? 'flex' : 'none'};align-items:center;gap:4px;">
+                           <input type="number" min="0" max="100" value="${ptsVal}" class="cal-input cal-grp-pts" style="width:64px;padding:4px 6px;font-size:12px;text-align:right;">
+                           <span style="font-size:11px;color:var(--text-muted);">pts</span>
+                       </div>`;
+                }
                 return `
                     <div class="cal-group-item">
                         <label>
-                            <input type="checkbox" value="${name}" ${isChecked ? 'checked' : ''}>
+                            <input type="checkbox" value="${name}" ${isChecked ? 'checked' : ''} onchange="const w=this.closest('.cal-group-item').querySelector('.cal-grp-pts-wrap'); if(w) w.style.display=this.checked?'flex':'none';">
                             <span>${name}</span>
                         </label>
-                        ${pctInput}
+                        ${rightCtrl}
                     </div>
                 `;
             }).join('');
@@ -9006,26 +9087,192 @@
             document.getElementById('calDiscardModal').classList.remove('active');
             if (calPendingDiscardTarget === 'session') closeCalEditModalDirect();
             else if (calPendingDiscardTarget === 'group') closeGroupEditModalDirect();
+            else if (calPendingDiscardTarget === 'add_event') closeAddEventModalDirect();
             calPendingDiscardTarget = null;
+        }
+
+
+        const ADD_EVENT_PRESETS = {
+            hydration_makeup: { title: 'Hydration Make-Up', category: 'makeup', ptsTarget: 'hydration', defaultPts: 100 },
+            sc_makeup: { title: 'S&C Make-Up', category: 'makeup', ptsTarget: 'sc', defaultPts: 27 },
+            yoga: { title: 'Yoga / Recovery', category: 'yoga', ptsTarget: 'recovery', defaultPts: 10 },
+            comp_day: { title: 'Competition Day', category: 'comp_day', ptsTarget: 'comp', defaultPts: 20 },
+        };
+
+        function _parseTimeSortClient(rawTime) {
+            const m = String(rawTime || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+            if (!m) return '10:00';
+            let hh = parseInt(m[1], 10);
+            const mm = m[2];
+            const ap = (m[3] || '').toUpperCase();
+            if (ap === 'PM' && hh < 12) hh += 12;
+            if (ap === 'AM' && hh === 12) hh = 0;
+            return `${String(hh).padStart(2, '0')}:${mm}`;
+        }
+
+        function _getAddEventFormState() {
+            const rows = Array.from(document.querySelectorAll('#calAddDriverList .cal-group-item')).map(row => {
+                const chk = row.querySelector('input[type="checkbox"]');
+                const ptsInp = row.querySelector('.cal-add-pts');
+                return { a: chk.value, c: chk.checked, p: ptsInp ? ptsInp.value : '' };
+            });
+            return JSON.stringify({
+                type: document.getElementById('calAddType').value,
+                title: document.getElementById('calAddTitle').value,
+                date: document.getElementById('calAddDate').value,
+                time: document.getElementById('calAddTime').value,
+                rows,
+            });
+        }
+
+        function onCalAddTypeChange() {
+            const preset = ADD_EVENT_PRESETS[document.getElementById('calAddType').value] || ADD_EVENT_PRESETS.hydration_makeup;
+            const titleEl = document.getElementById('calAddTitle');
+            if (!calEditingCustomId) titleEl.value = preset.title;
+            document.querySelectorAll('#calAddDriverList .cal-add-pts').forEach(inp => {
+                if (!inp.dataset.touched) inp.value = preset.defaultPts;
+            });
+        }
+
+        function openAddEventModal(existingId) {
+            if (!isCoachUnlocked) return;
+            closeCalPopover();
+            calEditingCustomId = existingId || null;
+            const existing = existingId ? getCustomCalEvents().find(e => e.id === existingId) : null;
+
+            document.getElementById('calAddModalHeading').textContent = existing ? 'Edit Custom Event' : '+ Add Calendar Event';
+            document.getElementById('calAddDeleteBtn').style.display = existing ? 'inline-flex' : 'none';
+
+            const eventKind = existing ? (existing.eventKind || 'hydration_makeup') : 'hydration_makeup';
+            const preset = ADD_EVENT_PRESETS[eventKind] || ADD_EVENT_PRESETS.hydration_makeup;
+            document.getElementById('calAddType').value = eventKind;
+            document.getElementById('calAddTitle').value = existing ? existing.title : preset.title;
+            document.getElementById('calAddDate').value = existing ? existing.date : getTodayEasternIso();
+            document.getElementById('calAddTime').value = existing ? (existing.startTime || '10:00 AM') : '10:00 AM';
+
+            const attMap = {};
+            if (existing && Array.isArray(existing.attendees)) {
+                existing.attendees.forEach(a => { attMap[a.athlete] = a.pts; });
+            }
+
+            document.getElementById('calAddDriverList').innerHTML = getAllKnownAthletes().map(name => {
+                const isChecked = Object.prototype.hasOwnProperty.call(attMap, name);
+                const ptsVal = isChecked ? attMap[name] : preset.defaultPts;
+                return `
+                    <div class="cal-group-item">
+                        <label>
+                            <input type="checkbox" value="${name}" ${isChecked ? 'checked' : ''} onchange="const w=this.closest('.cal-group-item').querySelector('.cal-add-pts-wrap'); if(w) w.style.display=this.checked?'flex':'none';">
+                            <span>${name}</span>
+                        </label>
+                        <div class="cal-add-pts-wrap" style="display:${isChecked ? 'flex' : 'none'};align-items:center;gap:4px;">
+                            <input type="number" min="0" max="200" value="${ptsVal}" oninput="this.dataset.touched='1'" class="cal-input cal-add-pts" style="width:68px;padding:4px 6px;font-size:12px;text-align:right;">
+                            <span style="font-size:11px;color:var(--text-muted);">pts</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            calAddSnapshot = _getAddEventFormState();
+            document.getElementById('calAddEventModal').classList.add('active');
+        }
+
+        function attemptCloseAddEventModal(e) {
+            if (e.target === document.getElementById('calAddEventModal')) attemptCloseAddEventModalDirect();
+        }
+
+        function attemptCloseAddEventModalDirect() {
+            if (calAddSnapshot !== null && _getAddEventFormState() !== calAddSnapshot) {
+                calPendingDiscardTarget = 'add_event';
+                document.getElementById('calDiscardModal').classList.add('active');
+                return;
+            }
+            closeAddEventModalDirect();
+        }
+
+        function closeAddEventModalDirect() {
+            calAddSnapshot = null;
+            calEditingCustomId = null;
+            document.getElementById('calAddEventModal').classList.remove('active');
+        }
+
+        async function saveAddEventModal() {
+            if (!isCoachUnlocked) return;
+            const kind = document.getElementById('calAddType').value;
+            const preset = ADD_EVENT_PRESETS[kind] || ADD_EVENT_PRESETS.hydration_makeup;
+            const title = (document.getElementById('calAddTitle').value || '').trim() || preset.title;
+            const date = document.getElementById('calAddDate').value || getTodayEasternIso();
+            const startTime = (document.getElementById('calAddTime').value || '').trim() || '10:00 AM';
+
+            const attendees = [];
+            document.querySelectorAll('#calAddDriverList .cal-group-item').forEach(row => {
+                const chk = row.querySelector('input[type="checkbox"]');
+                const ptsInp = row.querySelector('.cal-add-pts');
+                if (chk && chk.checked) {
+                    attendees.push({
+                        athlete: chk.value,
+                        pts: Math.max(0, Number(ptsInp && ptsInp.value !== '' ? ptsInp.value : preset.defaultPts)),
+                    });
+                }
+            });
+
+            const evObj = {
+                id: calEditingCustomId || `custom-${date}-${Date.now()}`,
+                date,
+                startTime,
+                sortTime: _parseTimeSortClient(startTime),
+                title,
+                eventKind: kind,
+                ptsTarget: preset.ptsTarget,
+                category: preset.category,
+                isGroupBlock: true,
+                isCustomEvent: true,
+                editableCompleteness: false,
+                attendees,
+                updatedAt: new Date().toISOString(),
+            };
+
+            const list = getCustomCalEvents().filter(e => e.id !== evObj.id);
+            list.push(evObj);
+            calOverrides.__customEvents = list;
+
+            closeAddEventModalDirect();
+            await persistCalOverrides();
+            recalculateStandingsFromCalendar();
+            renderVerificationCalendar();
+        }
+
+        async function deleteCustomCalEvent() {
+            if (!isCoachUnlocked || !calEditingCustomId) return;
+            calOverrides.__customEvents = getCustomCalEvents().filter(e => e.id !== calEditingCustomId);
+            closeAddEventModalDirect();
+            await persistCalOverrides();
+            recalculateStandingsFromCalendar();
+            renderVerificationCalendar();
         }
 
         async function saveCalGroupEditModal() {
             if (!isCoachUnlocked || !calActiveEventId) return;
             const attendees = [];
             const attendeeForms = {};
+            const attendeePts = {};
             document.querySelectorAll('#calGroupEditList .cal-group-item').forEach(row => {
                 const chk = row.querySelector('input[type="checkbox"]');
-                const pctInp = row.querySelector('input[type="number"]');
+                const pctInp = row.querySelector('.cal-grp-pct');
+                const ptsInp = row.querySelector('.cal-grp-pts');
                 if (chk && chk.checked) {
                     attendees.push(chk.value);
                     if (pctInp && pctInp.value !== '') {
                         attendeeForms[chk.value] = Math.max(0, Math.min(100, Number(pctInp.value)));
+                    }
+                    if (ptsInp && ptsInp.value !== '') {
+                        attendeePts[chk.value] = Math.max(0, Math.min(100, Number(ptsInp.value)));
                     }
                 }
             });
             calOverrides[calActiveEventId] = {
                 attendees,
                 attendeeForms,
+                attendeePts,
                 updatedAt: new Date().toISOString(),
             };
             closeGroupEditModalDirect();
@@ -9076,15 +9323,28 @@
 
             const extraGroupPts = {};
             Object.entries(calOverrides).forEach(([evId, ov]) => {
-                if (!Array.isArray(ov.attendees)) return;
+                if (evId === '__customEvents' || !ov || !Array.isArray(ov.attendees)) return;
                 const dateMatch = evId.match(/(\d{4}-\d{2}-\d{2})/);
                 const evDate = dateMatch ? dateMatch[1] : '';
                 if (!evDate || evDate < minDate || evDate > maxDate) return;
+                const ptsMap = ov.attendeePts || {};
                 ov.attendees.forEach(name => {
-                    if (!extraGroupPts[name]) extraGroupPts[name] = { usg: 0, yoga: 0, comp: 0 };
-                    if (evId.startsWith('group-usg-')) extraGroupPts[name].usg += 25;
+                    if (!extraGroupPts[name]) extraGroupPts[name] = { usg: 0, yoga: 0, comp: 0, sc: 0 };
+                    if (evId.startsWith('group-usg-')) extraGroupPts[name].usg += Number(ptsMap[name] !== undefined ? ptsMap[name] : 50);
                     else if (evId.startsWith('group-yoga-')) extraGroupPts[name].yoga += 10;
                     else if (evId.startsWith('group-comp-')) extraGroupPts[name].comp += 20;
+                });
+            });
+
+            getCustomCalEvents().forEach(ev => {
+                if (!ev.date || ev.date < minDate || ev.date > maxDate) return;
+                (ev.attendees || []).forEach(a => {
+                    if (!extraGroupPts[a.athlete]) extraGroupPts[a.athlete] = { usg: 0, yoga: 0, comp: 0, sc: 0 };
+                    const pts = Number(a.pts || 0);
+                    if (ev.ptsTarget === 'hydration') extraGroupPts[a.athlete].usg += pts;
+                    else if (ev.ptsTarget === 'recovery') extraGroupPts[a.athlete].yoga += pts;
+                    else if (ev.ptsTarget === 'comp') extraGroupPts[a.athlete].comp += pts;
+                    else extraGroupPts[a.athlete].sc += pts;
                 });
             });
 
@@ -9094,6 +9354,7 @@
                     if (grp.usg) d.hydrationPts = Math.min(100 * weekLimit, (d.hydrationPts || 0) + grp.usg);
                     if (grp.yoga) d.recoveryPts = Math.min(13 * weekLimit, (d.recoveryPts || 0) + grp.yoga);
                     if (grp.comp) d.compPts = Math.min(20 * weekLimit, (d.compPts || 0) + grp.comp);
+                    if (grp.sc) d.scPts = Math.min(162 * weekLimit, (d.scPts || 0) + grp.sc);
                     d.score = Math.round((d.scPts + d.recoveryPts + d.compPts + d.hydrationPts) * 100) / 100;
                 }
                 const evs = byAthlete[d.name];
